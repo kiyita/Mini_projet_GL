@@ -34,8 +34,13 @@ public class Ville {
 
     //METHODES
 
-    public String  toString(){
-        return pays + " " + hotel;
+
+    @Override
+    public String toString() {
+        return "Ville{" +
+                "pays='" + pays + '\'' +
+                ", hotel='" + hotel + '\'' +
+                '}';
     }
 
     @Override
@@ -48,4 +53,5 @@ public class Ville {
     public int hashCode() {
         return Objects.hash(pays, hotel);
     }
+
 }

@@ -1,5 +1,7 @@
 package GL;
 
+import java.util.Objects;
+
 public class Reservation {
     final int num_reservation;
     String statut;
@@ -42,5 +44,29 @@ public class Reservation {
 
     public String getStatut() {
         return statut;
+    }
+
+    //METHODES
+
+
+    @Override
+    public String toString() {
+        return "Reservation{" +
+                "num_reservation=" + num_reservation +
+                ", statut='" + statut + '\'' +
+                ", cirucit=" + cirucit +
+                ", Client=" + Client +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Reservation that)) return false;
+        return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(cirucit, that.cirucit) && Objects.equals(Client, that.Client);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(num_reservation, statut, cirucit, Client);
     }
 }

@@ -60,25 +60,25 @@ public abstract class Personne {
     }
 
     public void setMdp(String mdp) {
-        /// FAUDRA FAIRE UN HASH
+        // FAUDRA FAIRE UN HASH
         this.mdp = mdp;
     }
+
     @Override
     public String toString(){
         return "( nom" + nom+ ",prenom" + prenom + ",adresse"+adresse+", telephone"+telephone +")";
     }
+
     @Override
     public boolean equals(Object o) {
-        if (this == o ){
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()){
-            return false;
-        }
-        else return false;
+        if (!(o instanceof Personne personne)) return false;
+        return telephone == personne.telephone && Objects.equals(nom, personne.nom) && Objects.equals(prenom, personne.prenom) && Objects.equals(adresse, personne.adresse) && Objects.equals(mdp, personne.mdp);
     }
+
     @Override
     public int hashCode() {
         return Objects.hash(nom, prenom, adresse,  telephone, mdp);
     }
+
+
 }

@@ -4,11 +4,11 @@ import java.util.Objects;
 
 public class Agent extends Personne {
 
-    final int id_agent;
+    final String id_agent;
 
     //CONSTRUCTEURS
 
-    public Agent(int id_agent, String nom, String prenom, String adresse, int telephone, String mdp) {
+    public Agent(String id_agent, String nom, String prenom, String adresse, int telephone, String mdp) {
         super(nom, prenom, adresse, telephone, mdp);
         this.id_agent = id_agent;
     }
@@ -37,10 +37,9 @@ public class Agent extends Personne {
 
     //GETTERS
 
-    public int getId_agent() {
+    public String getId_agent() {
         return id_agent;
     }
-
 
 
     //METHODES

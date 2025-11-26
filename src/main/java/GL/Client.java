@@ -4,11 +4,11 @@ import java.util.Objects;
 
 public class Client extends Personne {
 
-    final int id_client;
+    final String id_client;
 
     //CONSTRUCTEURS
 
-    public Client(int id_client, String nom, String prenom, String adresse, int telephone, String mdp) {
+    public Client(String id_client, String nom, String prenom, String adresse, int telephone, String mdp) {
         super(nom, prenom, adresse, telephone, mdp);
         this.id_client = id_client;
     }
@@ -37,7 +37,7 @@ public class Client extends Personne {
 
     //GETTERS
 
-    public int getId_client() {
+    public String getId_client() {
         return id_client;
     }
 

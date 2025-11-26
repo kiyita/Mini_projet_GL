@@ -1,4 +1,4 @@
-package GL;
+package gestionnaire;
 
 import java.util.ArrayList;
 import java.util.Objects;

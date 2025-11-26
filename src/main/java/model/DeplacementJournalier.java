@@ -1,4 +1,4 @@
-package GL;
+package model;
 
 
 import java.time.LocalTime;

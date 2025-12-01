@@ -64,10 +64,6 @@ public abstract class Personne {
         this.mdp = mdp;
     }
 
-    @Override
-    public String toString(){
-        return "( nom" + nom+ ",prenom" + prenom + ",adresse"+adresse+", telephone"+telephone +")";
-    }
 
     @Override
     public boolean equals(Object o) {

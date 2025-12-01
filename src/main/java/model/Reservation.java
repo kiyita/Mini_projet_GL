@@ -4,34 +4,34 @@ import java.util.Objects;
 
 public class Reservation {
     final int num_reservation;
-    String statut;
-    Circuit cirucit;
+    boolean statut;
+    Circuit circuit;
     Client Client;
 
-    public Reservation(int num_reservation, String statut, Circuit cirucit) {
+    public Reservation(int num_reservation, boolean statut, Circuit cirucit) {
         this.num_reservation = num_reservation;
         this.statut = statut;
-        this.cirucit = cirucit;
+        this.circuit = cirucit;
     }
 
     //SETTERS
 
-    public void setCirucit(Circuit cirucit) {
-        this.cirucit = cirucit;
+    public void setCirucit(Circuit circuit) {
+        this.circuit = circuit;
     }
 
     public void setClient(Client client) {
         Client = client;
     }
 
-    public void setStatut(String statut) {
+    public void setStatut(boolean statut) {
         this.statut = statut;
     }
     //GETTERS
 
 
     public Circuit getCirucit() {
-        return cirucit;
+        return circuit;
     }
 
     public Client getClient() {
@@ -42,7 +42,7 @@ public class Reservation {
         return num_reservation;
     }
 
-    public String getStatut() {
+    public boolean getStatut() {
         return statut;
     }
 
@@ -54,7 +54,7 @@ public class Reservation {
         return "Reservation{" +
                 "num_reservation=" + num_reservation +
                 ", statut='" + statut + '\'' +
-                ", cirucit=" + cirucit +
+                ", cirucit=" + circuit +
                 ", Client=" + Client +
                 '}';
     }
@@ -62,11 +62,11 @@ public class Reservation {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Reservation that)) return false;
-        return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(cirucit, that.cirucit) && Objects.equals(Client, that.Client);
+        return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(circuit, that.circuit) && Objects.equals(Client, that.Client);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(num_reservation, statut, cirucit, Client);
+        return Objects.hash(num_reservation, statut, circuit, Client);
     }
 }

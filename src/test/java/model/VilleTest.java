@@ -6,6 +6,7 @@ class VilleTest {
 
     @Test
     void setPays() {
+        System.out.println("setPays");
     }
 
     @Test

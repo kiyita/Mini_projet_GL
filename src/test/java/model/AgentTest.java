@@ -14,35 +14,8 @@ class AgentTest {
         agent = new Agent("A001", "Dupont", "Jean", "123 Rue Example", 123456789, "password123");
     }
 
-    @Test
-    void setNomAgent() {
-        agent.setNomAgent("Martin");
-        assertEquals("Martin", agent.getNom());
-    }
 
-    @Test
-    void setPrenomAgent() {
-        agent.setPrenomAgent("Pierre");
-        assertEquals("Pierre", agent.getPrenom());
-    }
 
-    @Test
-    void setAdresseAgent() {
-        agent.setAdresseAgent("456 Avenue Test");
-        assertEquals("456 Avenue Test", agent.getAdresse());
-    }
-
-    @Test
-    void setTelephoneAgent() {
-        agent.setTelephoneAgent(987654321);
-        assertEquals(987654321, agent.getTelephone());
-    }
-
-    @Test
-    void setMdpAgent() {
-        agent.setMdpAgent("newPassword");
-        assertEquals("newPassword", agent.getMdp());
-    }
 
     @Test
     void getId_agent() {

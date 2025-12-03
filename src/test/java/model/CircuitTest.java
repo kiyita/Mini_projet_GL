@@ -29,7 +29,7 @@ class CircuitTest {
         deplacements = new ArrayList<>();
         dateDepart = LocalDateTime.of(2025, 12, 1, 10, 0);
         dateArrivee = LocalDateTime.of(2025, 12, 10, 10, 0);
-        circuit = new Circuit(1, villeDepart, villeArrivee, 30, deplacements, dateDepart, dateArrivee);
+        circuit = new Circuit(1, villeDepart, villeArrivee, 30, deplacements, dateDepart, dateArrivee, 50);
     }
 
     @Test
@@ -111,21 +111,22 @@ class CircuitTest {
     @Test
     void testToString() {
         String expected = "Circuit{" +
-                "id_circuit=1" +
-                "ville_depart=" + villeDepart +
-                ", ville_arrivee=" + villeArrivee +
-                ", nb_place=30" +
-                ", suite_deplacements=" + deplacements +
-                ", date_depart=" + dateDepart +
-                ", date_arrivee=" + dateArrivee +
+                "id_circuit=" + circuit.id_circuit +
+                "ville_depart=" + circuit.ville_depart +
+                ", ville_arrivee=" + circuit.ville_arrivee +
+                ", nb_place=" + circuit.nb_place +
+                ", suite_deplacements=" + circuit.suite_deplacements +
+                ", date_depart=" + circuit.date_depart +
+                ", date_arrivee=" + circuit.date_arrivee +
+                ", prix_personne=" + circuit.prix_personne +
                 '}';
         assertEquals(expected, circuit.toString());
     }
 
     @Test
     void testEquals() {
-        Circuit circuit2 = new Circuit(1, villeDepart, villeArrivee, 30, deplacements, dateDepart, dateArrivee);
-        Circuit circuit3 = new Circuit(1, villeDepart, villeArrivee, 20, deplacements, dateDepart, dateArrivee);
+        Circuit circuit2 = new Circuit(1, villeDepart, villeArrivee, 30, deplacements, dateDepart, dateArrivee, 50);
+        Circuit circuit3 = new Circuit(1, villeDepart, villeArrivee, 20, deplacements, dateDepart, dateArrivee, 50);
         
         assertEquals(circuit, circuit2);
         assertNotEquals(circuit, circuit3);
@@ -135,7 +136,7 @@ class CircuitTest {
 
     @Test
     void testHashCode() {
-        Circuit circuit2 = new Circuit(1, villeDepart, villeArrivee, 30, deplacements, dateDepart, dateArrivee);
+        Circuit circuit2 = new Circuit(1, villeDepart, villeArrivee, 30, deplacements, dateDepart, dateArrivee,50);
         assertEquals(circuit.hashCode(), circuit2.hashCode());
     }
 }

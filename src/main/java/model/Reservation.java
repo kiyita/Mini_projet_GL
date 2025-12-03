@@ -6,22 +6,22 @@ public class Reservation {
     final int num_reservation;
     boolean statut;
     Circuit circuit;
-    Client Client;
+    Client client;
 
-    public Reservation(int num_reservation, boolean statut, Circuit cirucit) {
+    public Reservation(int num_reservation, boolean statut, Circuit circuit) {
         this.num_reservation = num_reservation;
         this.statut = statut;
-        this.circuit = cirucit;
+        this.circuit = circuit;
     }
 
     //SETTERS
 
-    public void setCirucit(Circuit circuit) {
+    public void setCircuit(Circuit circuit) {
         this.circuit = circuit;
     }
 
     public void setClient(Client client) {
-        Client = client;
+        this.client = client;
     }
 
     public void setStatut(boolean statut) {
@@ -30,12 +30,12 @@ public class Reservation {
     //GETTERS
 
 
-    public Circuit getCirucit() {
+    public Circuit getCircuit() {
         return circuit;
     }
 
     public Client getClient() {
-        return Client;
+        return client;
     }
 
     public int getNum_reservation() {
@@ -54,19 +54,19 @@ public class Reservation {
         return "Reservation{" +
                 "num_reservation=" + num_reservation +
                 ", statut='" + statut + '\'' +
-                ", cirucit=" + circuit +
-                ", Client=" + Client +
+                ", circuit=" + circuit +
+                ", client=" + client +
                 '}';
     }
 
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Reservation that)) return false;
-        return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(circuit, that.circuit) && Objects.equals(Client, that.Client);
+        return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(circuit, that.circuit) && Objects.equals(client, that.client);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(num_reservation, statut, circuit, Client);
+        return Objects.hash(num_reservation, statut, circuit, client);
     }
 }

@@ -8,14 +8,14 @@ public class Reservation {
     boolean statut;
     Circuit circuit;
     Client client;
-    final LocalDateTime dateReservation;
+    final LocalDateTime date_reservation;
 
     public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client) {
         this.num_reservation = num_reservation;
         this.statut = statut;
         this.circuit = circuit;
         this.client=client;
-        dateReservation = LocalDateTime.now();
+        date_reservation = LocalDateTime.now();
     }
 
     //SETTERS
@@ -50,7 +50,7 @@ public class Reservation {
         return statut;
     }
 
-    public LocalDateTime getDateReservation() {return dateReservation;}
+    public LocalDateTime getDate_reservation() {return date_reservation;}
 
     //METHODES
 
@@ -62,18 +62,19 @@ public class Reservation {
                 ", statut='" + statut + '\'' +
                 ", circuit=" + circuit +
                 ", client=" + client +
-                ", dateReservation=" + dateReservation +
+                ", dateReservation=" + date_reservation +
                 '}';
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(Object o) {//on ne teste pas la date de la reservation
         if (!(o instanceof Reservation that)) return false;
         return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(circuit, that.circuit) && Objects.equals(client, that.client) ;
     }
 
     @Override
-    public int hashCode() {
+    public int hashCode() {//on ne teste pas la date de la reservation
+
         return Objects.hash(num_reservation, statut, circuit, client);
     }
 }

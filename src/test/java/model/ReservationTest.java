@@ -60,12 +60,12 @@ class ReservationTest {
         assert(test==true);
     }
 
+    //pas de test de getDate_reservation car on ne peut pas connaitre le localdatetime.now()
+    // qui a ete fait au moment de l'instanciation
+
     @Test
     void setCircuit() {
-        Hotel h3 = new Hotel("nomhotel", "adresse", 1);
-        Hotel h4 = new Hotel("nomhotel2", "adresse2", 1);
-        Ville v3 = new Ville("pays3", h3, "nomville");
-        Ville v4 = new Ville("pays4", h4, "nomville2");
+
         Circuit c2 = new Circuit(2, v1, v2, 30, deplacements, dateDepart, dateArrivee, 50);
         r1.setCircuit(c2);
         assert (c2.equals(r1.getCircuit()));
@@ -94,7 +94,7 @@ class ReservationTest {
                 ", statut='" + true + '\'' +
                 ", circuit=" + c1 +
                 ", client=" + iencli +
-                ", dateReservation=" + r1.getDateReservation() +
+                ", dateReservation=" + r1.getDate_reservation() +
                 '}';
         assertEquals(chaine, r1.toString());
     }

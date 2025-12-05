@@ -10,12 +10,13 @@ public abstract class Personne {
     String mdp;
 
 
+
     public Personne(String nom, String prenom, String adresse, int telephone, String mdp) {
         this.nom = nom;
         this.prenom = prenom;
         this.adresse = adresse;
         this.telephone = telephone;
-        this.mdp = mdp;
+        this.mdp = Personne.encrytper(mdp);
     }
 
     //GETTERS
@@ -61,7 +62,7 @@ public abstract class Personne {
 
     public void setMdp(String mdp) {
         // FAUDRA FAIRE UN HASH
-        this.mdp = mdp;
+        this.mdp = Personne.encrytper(mdp);
     }
 
 
@@ -74,6 +75,26 @@ public abstract class Personne {
     @Override
     public int hashCode() {
         return Objects.hash(nom, prenom, adresse,  telephone, mdp);
+    }
+
+
+    //cryptage cesar
+    public static String encrytper(String mdp_a_crypter){
+        String mdp_crypte="";
+        for (int i=0; i<mdp_a_crypter.length();i++){
+            int c=mdp_a_crypter.charAt(i)+13;
+            mdp_crypte=mdp_crypte+(char)c;
+        }
+        return mdp_crypte;
+    }
+
+    public static String decrypter(String mdp_a_decrypter){
+        String mdp_decrypte="";
+        for (int i=0; i<mdp_a_decrypter.length();i++)  {
+            int c=mdp_a_decrypter.charAt(i)-13;
+            mdp_decrypte=mdp_decrypte+(char)c;
+        }
+        return mdp_decrypte;
     }
 
 

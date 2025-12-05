@@ -1,5 +1,6 @@
 package model;
 
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Reservation {
@@ -7,11 +8,14 @@ public class Reservation {
     boolean statut;
     Circuit circuit;
     Client client;
+    final LocalDateTime dateReservation;
 
-    public Reservation(int num_reservation, boolean statut, Circuit circuit) {
+    public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client) {
         this.num_reservation = num_reservation;
         this.statut = statut;
         this.circuit = circuit;
+        this.client=client;
+        dateReservation = LocalDateTime.now();
     }
 
     //SETTERS
@@ -46,6 +50,8 @@ public class Reservation {
         return statut;
     }
 
+    public LocalDateTime getDateReservation() {return dateReservation;}
+
     //METHODES
 
 
@@ -56,13 +62,14 @@ public class Reservation {
                 ", statut='" + statut + '\'' +
                 ", circuit=" + circuit +
                 ", client=" + client +
+                ", dateReservation=" + dateReservation +
                 '}';
     }
 
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Reservation that)) return false;
-        return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(circuit, that.circuit) && Objects.equals(client, that.client);
+        return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(circuit, that.circuit) && Objects.equals(client, that.client) ;
     }
 
     @Override

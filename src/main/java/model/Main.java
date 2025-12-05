@@ -7,21 +7,22 @@ import java.sql.Statement;
 public class Main {
 
     public static void main(String[] args) {
+        accueil();
+        choix_accueil();
+    }
 
-        try (Connection conn = TestConnexion.getConnection()) {
+    public static void accueil() {
+        System.out.println("============================================");
+        System.out.println("===== BIENVENUE SUR YUUMITOUR OPERATOR =====");
+        System.out.println("============================================");
+        System.out.println("      |\\      _,,,---,,_");
+        System.out.println("ZZZzz /,`.-'`'    -.  ;-;;,_");
+        System.out.println("     |,4-  ) )-,_. ,\\ (  `'-'");
+        System.out.println("    '---''(_/--'  `-'\\_)  Hiiii ");
+    }
 
-            System.out.println("Connexion MySQL réussie !");
-
-            Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery("SELECT NOW() AS temps");
-
-            if (rs.next()) {
-                System.out.println("Heure serveur : " + rs.getString("temps"));
-            }
-
-        } catch (Exception e) {
-            System.err.println("Erreur de connexion !");
-            e.printStackTrace();
-        }
+    public static void choix_accueil() {
+        System.out.println("=========================================");
+        System.out.println("=========================================");
     }
 }

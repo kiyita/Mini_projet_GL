@@ -12,11 +12,12 @@ public class Circuit {
     ArrayList<DeplacementJournalier> suite_deplacements;
     LocalDateTime date_depart;
     LocalDateTime date_arrivee;
+    int prix_personne;
 
     //CONSTRUCTEURS
 
 
-    public Circuit(int id_circuit, Ville ville_depart, Ville ville_arrivee, int nb_place, ArrayList<DeplacementJournalier> suite_deplacements, LocalDateTime date_depart, LocalDateTime date_arrivee) {
+    public Circuit(int id_circuit, Ville ville_depart, Ville ville_arrivee, int nb_place, ArrayList<DeplacementJournalier> suite_deplacements, LocalDateTime date_depart, LocalDateTime date_arrivee,  int prix_personne) {
         this.id_circuit = id_circuit;
         this.ville_depart = ville_depart;
         this.ville_arrivee = ville_arrivee;
@@ -24,6 +25,7 @@ public class Circuit {
         this.suite_deplacements = suite_deplacements;
         this.date_depart = date_depart;
         this.date_arrivee = date_arrivee;
+        this.prix_personne = prix_personne;
     }
 
     //SETTERS
@@ -54,6 +56,8 @@ public class Circuit {
     public void setDate_arrivee(LocalDateTime date_arrivee) {
         this.date_arrivee = date_arrivee;
     }
+
+    public void setPrix_personne(int prix_personne) {this.prix_personne = prix_personne;}
 
 
     //GETTERS
@@ -86,6 +90,9 @@ public class Circuit {
         return date_arrivee;
     }
 
+    public int getPrix_personne() {
+        return prix_personne;
+    }
 
     //METHODES
 
@@ -99,18 +106,19 @@ public class Circuit {
                 ", suite_deplacements=" + suite_deplacements +
                 ", date_depart=" + date_depart +
                 ", date_arrivee=" + date_arrivee +
+                ", prix_personne=" + prix_personne +
                 '}';
     }
 
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Circuit circuit)) return false;
-        return nb_place == circuit.nb_place && Objects.equals(ville_depart, circuit.ville_depart) && Objects.equals(ville_arrivee, circuit.ville_arrivee) && Objects.equals(suite_deplacements, circuit.suite_deplacements) && Objects.equals(date_depart, circuit.date_depart) && Objects.equals(date_arrivee, circuit.date_arrivee) && Objects.equals(id_circuit, circuit.id_circuit);
+        return nb_place == circuit.nb_place && Objects.equals(ville_depart, circuit.ville_depart) && Objects.equals(ville_arrivee, circuit.ville_arrivee) && Objects.equals(suite_deplacements, circuit.suite_deplacements) && Objects.equals(date_depart, circuit.date_depart) && Objects.equals(date_arrivee, circuit.date_arrivee) && Objects.equals(id_circuit, circuit.id_circuit)&& Objects.equals(prix_personne, circuit.prix_personne);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id_circuit, ville_depart, ville_arrivee, nb_place, suite_deplacements, date_depart, date_arrivee);
+        return Objects.hash(id_circuit, ville_depart, ville_arrivee, nb_place, suite_deplacements, date_depart, date_arrivee, prix_personne);
     }
 
 

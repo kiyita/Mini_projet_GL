@@ -45,7 +45,7 @@ class ClientTest {
                 ", prenom='" + "prenom" + '\'' +
                 ", adresse='" + "adresse" + '\'' +
                 ", telephone=" + 6 +
-                ", mdp='" + "mdp" + '\'' +
+                ", mdp='" + Personne.encrytper("mdp") + '\'' +
                 '}';
         String test = c1.toString();
         assertEquals(test,chaine);

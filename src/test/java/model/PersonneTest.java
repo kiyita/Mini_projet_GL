@@ -42,7 +42,7 @@ class PersonneTest {
     @Test
     void getMdp() {
         String test = p1.getMdp();
-        assertEquals("mdp", test);
+        assertEquals(Personne.encrytper("mdp"), test);
     }
 
     @Test
@@ -72,7 +72,7 @@ class PersonneTest {
     @Test
     void setMdp() {
         p1.setMdp("mdp2");
-        assertEquals("mdp2", p1.getMdp());
+        assertEquals(Personne.encrytper("mdp2"), p1.getMdp());
     }
 
     @Test

@@ -41,7 +41,7 @@ class AgentTest {
 
     @Test
     void testToString() {
-        String expected = "Agent{id_agent=A001, nom='Dupont', prenom='Jean', adresse='123 Rue Example', telephone=123456789, mdp='password123'}";
+        String expected = "Agent{id_agent=A001, nom='Dupont', prenom='Jean', adresse='123 Rue Example', telephone=123456789, mdp='"+Personne.encrytper("password123")+"'}";
         assertEquals(expected, agent.toString());
     }
 }

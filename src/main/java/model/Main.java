@@ -13,21 +13,10 @@ public class Main {
     // liées aux autres classes par la suite
 
     public static void main(String[] args) {
+        Personne est_connecte = null;
         accueil();
-        int choix = choix_accueil();
-        System.out.println("Vous avez choisi l'option: " + choix);
-        if  (choix == 5) {
-            return;
-        }
-        if (choix == 3) {
-            SystemeComptes.connexion();
-        }
-        if (choix == 4) {
-            SystemeComptes.inscription();
-        }
-        if  (choix == 1) {
-            choix_circuit();
-        }
+        int choix = propositions_accueil(est_connecte);
+        choix_utilisateur(choix, est_connecte);
     }
 
     public static void accueil() {
@@ -40,15 +29,47 @@ public class Main {
         System.out.println("    '---''(_/--'  `-'\\_)  Hiiii ");
     }
 
-    public static int choix_accueil() {
-        //choix initial, si l'utilisateur n'est pas connecté
+    public static void choix_utilisateur(int choix, Personne est_connecte) {
+        System.out.println("Vous avez choisi l'option: " + choix);
+        if  (choix == 5) {
+            return;
+        }
+        if (choix == 3 && est_connecte == null) {
+            est_connecte = SystemeComptes.connexion();
+            
+        }
+        if (choix == 4 && est_connecte == null) {
+            est_connecte = SystemeComptes.inscription();
+        }
+        if  (choix == 1) {
+            GestionCircuits.filtrage_circuits();
+        }
+        if  (choix == 2) {
+            GestionCircuits.creation_circuit();
+        }
+        if (choix == 4 && est_connecte != null) {
+            SystemeComptes.afficher_reservations(est_connecte);
+        }
+        if (choix == 3 && est_connecte != null) {
+            SystemeComptes.deconnexion();
+        }
+    }
+
+    public static int propositions_accueil(Personne est_connecte) {
+        //choix initial de l'utilisateur
         System.out.println("============================================");
         System.out.println("=========== Faites votre choix! ============");
         System.out.println("============================================");
         System.out.println("1. Rechercher un circuit existant");
         System.out.println("2. Créer un nouveau circuit");
-        System.out.println("3. Se connecter");
-        System.out.println("4. S'inscrire");
+        if (est_connecte == null) {
+            System.out.println("3. Se connecter");
+            System.out.println("4. S'inscrire");
+        }
+        else {
+            System.out.println("3. Se déconnecter");
+            System.out.println("4. Voir mes réservations");
+        }
         System.out.println("5. Quitter l'application");
         Scanner scanner = new Scanner(System.in);
         int choix = -1;
@@ -66,12 +87,4 @@ public class Main {
         }
         return choix;
     }
-
-    public static void choix_circuit() {
-        //lance les choix pour le circuits -> filtrage réalisé avec GestionCircuits
-        //Est ce qu'on pose les questions ici ou dans GestionCircuits ?
-        System.out.println("choix_circuit");
-        GestionCircuits.filtrage_circuits();
-    }
-
 }

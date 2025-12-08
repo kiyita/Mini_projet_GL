@@ -1,21 +1,32 @@
-package model;
+package gestionnaire;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class TestConnexion {
 
+public class GestionBDD {
     private static final String HOST = "localhost";
     private static final int PORT = 3306;
     private static final String DB_NAME = "rouchouze_bihet_projet_gl";
     private static final String USER = "yuumi_top";
     private static final String PASSWORD = "UwU";
-
     private static final String URL =
             "jdbc:mysql://" + HOST + ":" + PORT + "/" + DB_NAME +
                     "?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";
+    
+    private static Connection connexion = null;
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        if (connexion == null || connexion.isClosed()) {
+            connexion = DriverManager.getConnection(URL, USER, PASSWORD);
+        }
+        return connexion;
+    }
+
+    public static void closeConnection() throws SQLException {
+        if (connexion != null && !connexion.isClosed()) {
+            connexion.close();
+            connexion = null;
+        }
     }
 }

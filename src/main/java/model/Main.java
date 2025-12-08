@@ -30,16 +30,18 @@ public class Main {
     }
 
     public static void choix_utilisateur(int choix, Personne est_connecte) {
+        //filtre le choix de l'utilisateur et appelle les méthodes correspondantes
         System.out.println("Vous avez choisi l'option: " + choix);
         if  (choix == 5) {
             return;
         }
         if (choix == 3 && est_connecte == null) {
             est_connecte = SystemeComptes.connexion();
-            
+            choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
         }
         if (choix == 4 && est_connecte == null) {
             est_connecte = SystemeComptes.inscription();
+            choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
         }
         if  (choix == 1) {
             GestionCircuits.filtrage_circuits();
@@ -56,7 +58,7 @@ public class Main {
     }
 
     public static int propositions_accueil(Personne est_connecte) {
-        //choix initial de l'utilisateur
+        //propositions faites à l'utilisateur à l'accueil et récupération de son choix
         System.out.println("============================================");
         System.out.println("=========== Faites votre choix! ============");
         System.out.println("============================================");

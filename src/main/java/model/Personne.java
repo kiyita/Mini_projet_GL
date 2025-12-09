@@ -61,7 +61,7 @@ public abstract class Personne {
     }
 
     public void setMdp(String mdp) {
-        // FAUDRA FAIRE UN HASH
+        // faut verifier qu'on n'ai aps d'inertion sql et que le mdp ne comporte pas de ' ou de "
         this.mdp = Personne.encrytper(mdp);
     }
 
@@ -80,6 +80,10 @@ public abstract class Personne {
 
     //cryptage cesar
     public static String encrytper(String mdp_a_crypter){
+
+        //on decale que les lettres pas les symboles et ca boucle sur les lettre genre z+1 = a
+
+
         String mdp_crypte="";
         for (int i=0; i<mdp_a_crypter.length();i++){
             int c=mdp_a_crypter.charAt(i)+13;

@@ -50,7 +50,8 @@ public class Main {
             GestionCircuits.creation_circuit();
         }
         if (choix == 4 && est_connecte != null) {
-            SystemeComptes.afficher_reservations(est_connecte);
+            //SystemeComptes.afficher_reservations(est_connecte);
+            System.out.println();
         }
         if (choix == 3 && est_connecte != null) {
             SystemeComptes.deconnexion();

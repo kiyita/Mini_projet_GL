@@ -9,7 +9,7 @@ public class Ville {
 
     //CONSTRUCTEURS
 
-    Ville(String pays, Hotel hotel,  String nom) {
+    public Ville(String pays, Hotel hotel,  String nom) {
         this.pays = pays;
         this.hotel = hotel;
         this.nom = nom;

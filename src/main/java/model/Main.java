@@ -33,30 +33,33 @@ public class Main {
     public static void choix_utilisateur(int choix, Personne est_connecte) {
         //filtre le choix de l'utilisateur et appelle les méthodes correspondantes
         System.out.println("Vous avez choisi l'option: " + choix);
-        if  (choix == 5) {
+        if  (choix == 6) {
             return;
         }
-        if (choix == 3 && est_connecte == null) {
+        else if (choix == 3 && est_connecte == null) {
             est_connecte = SystemeComptes.connexion();
             choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
         }
-        if (choix == 4 && est_connecte == null) {
+        else if (choix == 4 && est_connecte == null) {
             est_connecte = SystemeComptes.inscription();
             choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
         }
-        if  (choix == 1) {
+        else if  (choix == 1) {
             ArrayList<Circuit> circuits = GestionCircuits.filtrage_circuits();
             GestionCircuits.affichage_circuits(circuits);
         }
-        if  (choix == 2) {
+        else if  (choix == 2) {
             GestionCircuits.creation_circuit();
         }
-        if (choix == 4 && est_connecte != null) {
-            //SystemeComptes.afficher_reservations(est_connecte);
+        else if (choix == 4 && est_connecte != null) {
+            SystemeComptes.afficher_reservations(est_connecte);
             System.out.println();
         }
-        if (choix == 3 && est_connecte != null) {
+        else if (choix == 3 && est_connecte != null) {
             SystemeComptes.deconnexion();
+        }
+        else if(choix == 5 ){
+            SystemeComptes.calculer_stats_utilisateurs();
         }
     }
 
@@ -75,15 +78,16 @@ public class Main {
             System.out.println("3. Se déconnecter");
             System.out.println("4. Voir mes réservations");
         }
-        System.out.println("5. Quitter l'application");
+        System.out.println("5. Regarder les statistiques");
+        System.out.println("6. Quitter l'application");
         Scanner scanner = new Scanner(System.in);
         int choix = -1;
-        while (choix < 1 || choix > 5) {
+        while (choix < 1 || choix > 6) {
             System.out.print("Votre choix: ");
             if (scanner.hasNextInt()) {
                 choix = scanner.nextInt();
-                if (choix < 1 || choix > 5) {
-                    System.out.println("Choix invalide. Veuillez entrer un nombre entre 1 et 5.");
+                if (choix < 1 || choix > 6) {
+                    System.out.println("Choix invalide. Veuillez entrer un nombre entre 1 et 6.");
                 }
             } else {
                 scanner.nextLine();

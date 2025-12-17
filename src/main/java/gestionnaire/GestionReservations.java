@@ -1,5 +1,7 @@
 package gestionnaire;
 
+import model.Personne;
+
 public class GestionReservations {
 
     //CONSTRUCTEUR
@@ -21,7 +23,7 @@ public class GestionReservations {
         //méthode pour gérer la procédure de réservation
     }
 
-    public static void paiement_restant() {
+    public static void paiement_restant(Personne p) {
         //méthode pour gérer le paiement du reste du montant
     }
 

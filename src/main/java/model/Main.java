@@ -8,6 +8,8 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Scanner;
+import model.Client;
+import model.Agent;
 
 public class Main {
     // Va gérer tout ce qui est accueil et choix par l'utilisateur pour appeler les méthodes
@@ -33,33 +35,81 @@ public class Main {
     public static void choix_utilisateur(int choix, Personne est_connecte) {
         //filtre le choix de l'utilisateur et appelle les méthodes correspondantes
         System.out.println("Vous avez choisi l'option: " + choix);
-        if  (choix == 6) {
-            return;
+        
+        // Menu non connecté
+        if (est_connecte == null) {
+            if (choix == 1) {
+                ArrayList<Circuit> circuits = GestionCircuits.filtrage_circuits();
+                GestionCircuits.affichage_circuits(circuits);
+                choix_utilisateur(propositions_accueil(null), null);
+            }
+            else if (choix == 2) {
+                est_connecte = SystemeComptes.connexion();
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 3) {
+                est_connecte = SystemeComptes.inscription();
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 4) {
+                return;
+            }
         }
-        else if (choix == 3 && est_connecte == null) {
-            est_connecte = SystemeComptes.connexion();
-            choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+        // Menu client connecté
+        else if (est_connecte instanceof Client) {
+            if (choix == 1) {
+                ArrayList<Circuit> circuits = GestionCircuits.filtrage_circuits();
+                GestionCircuits.affichage_circuits(circuits);
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 2) {
+                SystemeComptes.deconnexion();
+                choix_utilisateur(propositions_accueil(null), null);
+            }
+            else if (choix == 3) {
+                SystemeComptes.afficher_reservations(est_connecte);
+                System.out.println();
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 4) {
+                // Payer acompte en cours
+                GestionReservations.paiement_restant(est_connecte);
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 5) {
+                return;
+            }
         }
-        else if (choix == 4 && est_connecte == null) {
-            est_connecte = SystemeComptes.inscription();
-            choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
-        }
-        else if  (choix == 1) {
-            ArrayList<Circuit> circuits = GestionCircuits.filtrage_circuits();
-            GestionCircuits.affichage_circuits(circuits);
-        }
-        else if  (choix == 2) {
-            GestionCircuits.creation_circuit();
-        }
-        else if (choix == 4 && est_connecte != null) {
-            SystemeComptes.afficher_reservations(est_connecte);
-            System.out.println();
-        }
-        else if (choix == 3 && est_connecte != null) {
-            SystemeComptes.deconnexion();
-        }
-        else if(choix == 5 ){
-            SystemeComptes.calculer_stats_utilisateurs();
+        // Menu agent connecté
+        else if (est_connecte instanceof Agent) {
+            if (choix == 1) {
+                ArrayList<Circuit> circuits = GestionCircuits.filtrage_circuits();
+                GestionCircuits.affichage_circuits(circuits);
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 2) {
+                SystemeComptes.deconnexion();
+                choix_utilisateur(propositions_accueil(null), null);
+            }
+            else if (choix == 3) {
+                GestionCircuits.creation_circuit();
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 4) {
+                GestionCircuits.modification_circuit();
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 5) {
+                GestionCircuits.suppression_circuit();
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 6) {
+                SystemeComptes.calculer_stats_utilisateurs();
+                choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
+            }
+            else if (choix == 7) {
+                return;
+            }
         }
     }
 
@@ -69,25 +119,45 @@ public class Main {
         System.out.println("=========== Faites votre choix! ============");
         System.out.println("============================================");
         System.out.println("1. Rechercher un circuit existant");
-        System.out.println("2. Créer un nouveau circuit");
+        
         if (est_connecte == null) {
-            System.out.println("3. Se connecter");
-            System.out.println("4. S'inscrire");
+            // Menu non connecté
+            System.out.println("2. Se connecter");
+            System.out.println("3. S'inscrire");
+            System.out.println("4. Quitter l'application");
+            return obtenirChoix(4);
         }
-        else {
-            System.out.println("3. Se déconnecter");
-            System.out.println("4. Voir mes réservations");
+        else if (est_connecte instanceof Client) {
+            // Menu client connecté
+            System.out.println("2. Se déconnecter");
+            System.out.println("3. Voir mes réservations");
+            System.out.println("4. Payer acompte en cours");
+            System.out.println("5. Quitter l'application");
+            return obtenirChoix(5);
         }
-        System.out.println("5. Regarder les statistiques");
-        System.out.println("6. Quitter l'application");
+        else if (est_connecte instanceof Agent) {
+            // Menu agent connecté
+            System.out.println("2. Se déconnecter");
+            System.out.println("3. Créer un circuit");
+            System.out.println("4. Modifier un circuit");
+            System.out.println("5. Supprimer un circuit");
+            System.out.println("6. Regarder les statistiques");
+            System.out.println("7. Quitter l'application");
+            return obtenirChoix(7);
+        }
+        
+        return -1;
+    }
+    
+    private static int obtenirChoix(int max) {
         Scanner scanner = new Scanner(System.in);
         int choix = -1;
-        while (choix < 1 || choix > 6) {
+        while (choix < 1 || choix > max) {
             System.out.print("Votre choix: ");
             if (scanner.hasNextInt()) {
                 choix = scanner.nextInt();
-                if (choix < 1 || choix > 6) {
-                    System.out.println("Choix invalide. Veuillez entrer un nombre entre 1 et 6.");
+                if (choix < 1 || choix > max) {
+                    System.out.println("Choix invalide. Veuillez entrer un nombre entre 1 et " + max + ".");
                 }
             } else {
                 scanner.nextLine();

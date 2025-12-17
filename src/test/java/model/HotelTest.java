@@ -16,13 +16,13 @@ class HotelTest {
 
     @Test
     void getNom() {
-        String test = h1.getNom();
+        String test = h1.getNomVille();
         assertEquals("nom", test);
     }
 
     @Test
     void getAdresse() {
-        String test = h1.getAdresse();
+        String test = h1.getNomHotel();
         assertEquals("adresse", test);
     }
 
@@ -34,14 +34,14 @@ class HotelTest {
 
     @Test
     void setNom() {
-        h1.setNom("nom2");
-        assertEquals("nom2", h1.getNom());
+        h1.setNomVille("nom2");
+        assertEquals("nom2", h1.getNomVille());
     }
 
     @Test
     void setAdresse() {
-        h1.setAdresse("adresse2");
-        assertEquals("adresse2", h1.getAdresse());
+        h1.setNomHotel("adresse2");
+        assertEquals("adresse2", h1.getNomHotel());
     }
 
     @Test

@@ -15,6 +15,10 @@ public class Ville {
         this.nom = nom;
     }
 
+    public Ville(String nom) {
+        this.nom = nom;
+    }
+
     //SETTERS
 
     public void setPays(String pays) {

@@ -32,8 +32,4 @@ public class GestionReservations {
     public static void supprimer_reservation_impayee() {
         //méthode pour supprimer les réservations impayées
     }
-
-    public static void calculer_stats() {
-        //méthode pour calculer les statistiques de réservation
-    }
 }

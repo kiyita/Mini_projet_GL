@@ -6,26 +6,30 @@ public class Hotel {
 
     //ATTRIBUTS
 
-    private String nom;
-    private String adresse;
+    private String nom_ville;
+    private String nom_hotel;
     private int nb_etoiles;
 
     //CONSTRUCTEURS
 
-    public Hotel(String nom, String adresse, int nb_etoiles) {
-        this.nom = nom;
-        this.adresse = adresse;
+    public Hotel(String nom_ville, String nom_hotel, int nb_etoiles) {
+        this.nom_ville = nom_ville;
+        this.nom_hotel = nom_hotel;
         this.nb_etoiles = nb_etoiles;
+    }
+
+    public Hotel(String nom_ville) {
+        this.nom_ville = nom_ville;
     }
 
     //GETTERS
 
-    public String getNom() {
-        return nom;
+    public String getNomVille() {
+        return nom_ville;
     }
 
-    public String getAdresse() {
-        return adresse;
+    public String getNomHotel() {
+        return nom_hotel;
     }
 
     public int getNb_etoiles() {
@@ -34,12 +38,12 @@ public class Hotel {
 
     //SETTERS
 
-    public void setNom(String nom) {
-        this.nom = nom;
+    public void setNomVille(String nom_ville) {
+        this.nom_ville = nom_ville;
     }
 
-    public void setAdresse(String adresse) {
-        this.adresse = adresse;
+    public void setNomHotel(String nom_hotel) {
+        this.nom_hotel = nom_hotel;
     }
 
     public void setNb_etoiles(int nb_etoiles) {
@@ -51,8 +55,8 @@ public class Hotel {
     @Override
     public String toString() {
         return "Hotel{" +
-                "nom='" + nom + '\'' +
-                ", adresse='" + adresse + '\'' +
+                "nom='" + nom_ville + '\'' +
+                ", nom_hotel='" + nom_hotel + '\'' +
                 ", nb_etoiles=" + nb_etoiles +
                 '}';
     }
@@ -60,11 +64,11 @@ public class Hotel {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Hotel hotel)) return false;
-        return nb_etoiles == hotel.nb_etoiles && Objects.equals(nom, hotel.nom) && Objects.equals(adresse, hotel.adresse);
+        return nb_etoiles == hotel.nb_etoiles && Objects.equals(nom_ville, hotel.nom_ville) && Objects.equals(nom_hotel, hotel.nom_hotel);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nom, adresse, nb_etoiles);
+        return Objects.hash(nom_ville, nom_hotel, nb_etoiles);
     }
 }

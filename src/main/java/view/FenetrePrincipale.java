@@ -1,4 +1,217 @@
 package view;
 
-public class FenetrePrincipale {
+import javax.swing.*;
+import java.awt.*;
+import model.Personne;
+import model.Client;
+import model.Agent;
+
+public class FenetrePrincipale extends JFrame {
+    private CardLayout cardLayout;
+    private JPanel panelContainer;
+    private Personne utilisateurConnecte;
+    private JLabel labelUtilisateur;
+    private JLabel sousTitre;
+    private JPanel panelBoutons;
+    private JPanel panelAccueil;
+    
+    public FenetrePrincipale() {
+        setTitle("YuumiTour Operator");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(800, 600);
+        setLocationRelativeTo(null);
+        
+        // Créer le CardLayout pour switcher entre panels
+        cardLayout = new CardLayout();
+        panelContainer = new JPanel(cardLayout);
+        
+        // Ajouter le panel d'accueil
+        panelAccueil = creerPanelAccueil();
+        panelContainer.add(panelAccueil, "ACCUEIL");
+        FenetreConnexion panelConnexion = new FenetreConnexion(this);
+        panelContainer.add(panelConnexion, "CONNEXION");
+        
+        add(panelContainer);
+        
+        // Initialiser l'affichage avec les boutons non connecté
+        mettreAJourAffichageUtilisateur();
+        
+        setVisible(true);
+    }
+    
+    private JPanel creerPanelAccueil() {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(new Color(240, 248, 255));
+
+        // Panel du haut avec l'info utilisateur
+        JPanel panelHaut = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 10));
+        panelHaut.setBackground(new Color(200, 220, 255));
+        labelUtilisateur = new JLabel("Non connecté");
+        labelUtilisateur.setFont(new Font("Arial", Font.PLAIN, 12));
+        panelHaut.add(labelUtilisateur);
+        panel.add(panelHaut, BorderLayout.NORTH);
+
+        // Panel titre + label utilisateur
+        JPanel panelTitre = new JPanel(new GridLayout(2, 1));
+        panelTitre.setBackground(new Color(240, 248, 255));
+
+        JLabel titre = new JLabel("BIENVENUE SUR YUUMITOUR OPERATOR");
+        titre.setFont(new Font("Arial", Font.BOLD, 24));
+        titre.setHorizontalAlignment(JLabel.CENTER);
+
+        sousTitre = new JLabel("Non connecté");  // Change ici
+        sousTitre.setFont(new Font("Arial", Font.PLAIN, 14));
+        sousTitre.setHorizontalAlignment(JLabel.CENTER);
+
+        panelTitre.add(titre);
+        panelTitre.add(sousTitre);
+        panel.add(panelTitre, BorderLayout.PAGE_START);
+
+        // Container pour les boutons (sera mis à jour dynamiquement)
+        panelBoutons = new JPanel();
+        panel.add(panelBoutons, BorderLayout.CENTER);
+
+        return panel;
+    }
+    
+    // Créer les boutons pour un utilisateur non connecté
+    private void creerBoutonsNonConnecte() {
+        panelBoutons.removeAll();
+        panelBoutons.setLayout(new GridLayout(4, 1, 10, 10));
+        panelBoutons.setBorder(BorderFactory.createEmptyBorder(20, 100, 20, 100));
+        panelBoutons.setBackground(new Color(240, 248, 255));
+
+        JButton btnCircuits = new JButton("Rechercher un circuit");
+        JButton btnConnexion = new JButton("Se connecter");
+        JButton btnInscription = new JButton("S'inscrire");
+        JButton btnQuitter = new JButton("Quitter l'application");
+
+        btnCircuits.addActionListener(e -> afficherPanel("CIRCUITS"));
+        btnConnexion.addActionListener(e -> afficherPanel("CONNEXION"));
+        btnInscription.addActionListener(e -> afficherPanel("INSCRIPTION"));
+        btnQuitter.addActionListener(e -> System.exit(0));
+
+        panelBoutons.add(btnCircuits);
+        panelBoutons.add(btnConnexion);
+        panelBoutons.add(btnInscription);
+        panelBoutons.add(btnQuitter);
+        
+        panelBoutons.revalidate();
+        panelBoutons.repaint();
+    }
+    
+    // Créer les boutons pour un agent
+    private void creerBoutonsAgent() {
+        panelBoutons.removeAll();
+        panelBoutons.setLayout(new GridLayout(7, 1, 10, 10));
+        panelBoutons.setBorder(BorderFactory.createEmptyBorder(20, 100, 20, 100));
+        panelBoutons.setBackground(new Color(240, 248, 255));
+
+        JButton btnCircuits = new JButton("Rechercher un circuit");
+        JButton btnDeconnexion = new JButton("Se déconnecter");
+        JButton btnCreer = new JButton("Créer un circuit");
+        JButton btnModifier = new JButton("Modifier un circuit");
+        JButton btnSupprimer = new JButton("Supprimer un circuit");
+        JButton btnStats = new JButton("Regarder les statistiques");
+        JButton btnQuitter = new JButton("Quitter l'application");
+
+        btnCircuits.addActionListener(e -> afficherPanel("CIRCUITS"));
+        btnDeconnexion.addActionListener(e -> deconnecter());
+        btnCreer.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnModifier.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnSupprimer.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnStats.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnQuitter.addActionListener(e -> System.exit(0));
+
+        panelBoutons.add(btnCircuits);
+        panelBoutons.add(btnDeconnexion);
+        panelBoutons.add(btnCreer);
+        panelBoutons.add(btnModifier);
+        panelBoutons.add(btnSupprimer);
+        panelBoutons.add(btnStats);
+        panelBoutons.add(btnQuitter);
+        
+        panelBoutons.revalidate();
+        panelBoutons.repaint();
+    }
+    
+    // Créer les boutons pour un client
+    private void creerBoutonsClient() {
+        panelBoutons.removeAll();
+        panelBoutons.setLayout(new GridLayout(5, 1, 10, 10));
+        panelBoutons.setBorder(BorderFactory.createEmptyBorder(20, 100, 20, 100));
+        panelBoutons.setBackground(new Color(240, 248, 255));
+
+        JButton btnCircuits = new JButton("Rechercher un circuit");
+        JButton btnDeconnexion = new JButton("Se déconnecter");
+        JButton btnReservations = new JButton("Voir mes réservations");
+        JButton btnPayer = new JButton("Payer un acompte en cours");
+        JButton btnQuitter = new JButton("Quitter l'application");
+
+        btnCircuits.addActionListener(e -> afficherPanel("CIRCUITS"));
+        btnDeconnexion.addActionListener(e -> deconnecter());
+        btnReservations.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnPayer.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnQuitter.addActionListener(e -> System.exit(0));
+
+        panelBoutons.add(btnCircuits);
+        panelBoutons.add(btnDeconnexion);
+        panelBoutons.add(btnReservations);
+        panelBoutons.add(btnPayer);
+        panelBoutons.add(btnQuitter);
+        
+        panelBoutons.revalidate();
+        panelBoutons.repaint();
+    }
+    
+    // Méthode pour afficher un panel spécifique
+    public void afficherPanel(String nomPanel) {
+        cardLayout.show(panelContainer, nomPanel);
+    }
+    
+    // Méthode pour ajouter un panel
+    public void ajouterPanel(String nom, JPanel panel) {
+        panelContainer.add(panel, nom);
+    }
+    
+    // Méthode pour obtenir l'utilisateur connecté
+    public Personne getUtilisateur() {
+        return utilisateurConnecte;
+    }
+    
+    // Méthode pour définir l'utilisateur connecté et mettre à jour l'affichage
+    public void setUtilisateur(Personne utilisateur) {
+        this.utilisateurConnecte = utilisateur;
+        mettreAJourAffichageUtilisateur();
+    }
+    
+    // Mettre à jour l'affichage en fonction de l'utilisateur connecté
+    private void mettreAJourAffichageUtilisateur() {
+        if (utilisateurConnecte == null) {
+            labelUtilisateur.setText("Non connecté");
+            sousTitre.setText("Non connecté");
+            creerBoutonsNonConnecte();
+        } else if (utilisateurConnecte instanceof Client) {
+            Client client = (Client) utilisateurConnecte;
+            labelUtilisateur.setText("Bonjour " + client.getPrenom() + " (" + client.getId_client() + ")");
+            sousTitre.setText("Bonjour " + client.getPrenom() + " (" + client.getId_client() + ")");
+            creerBoutonsClient();
+        } else if (utilisateurConnecte instanceof Agent) {
+            Agent agent = (Agent) utilisateurConnecte;
+            labelUtilisateur.setText("Bonjour " + agent.getPrenom() + " (" + agent.getId_agent() + ")");
+            sousTitre.setText("Bonjour " + agent.getPrenom() + " (" + agent.getId_agent() + ")");
+            creerBoutonsAgent();
+        }
+    }
+    
+    // Déconnecter l'utilisateur
+    private void deconnecter() {
+        utilisateurConnecte = null;
+        mettreAJourAffichageUtilisateur();
+        afficherPanel("ACCUEIL");
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new FenetrePrincipale());
+    }
 }

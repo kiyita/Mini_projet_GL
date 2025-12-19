@@ -30,6 +30,47 @@ public class SystemeComptes {
         return "SystemeComptes{}";
     }
 
+    public static Personne connexionGUI(String id_client, String mdp) {
+        // Version GUI de la connexion qui prend les paramètres en entrée
+        try {
+            Connection conn = GestionBDD.getConnection();
+            
+            // Chiffrer le mot de passe avant la comparaison
+            String mdp_chiffre = Personne.encrytper(mdp);
+            
+            // Requête pour vérifier l'identifiant et le mot de passe
+            String query = "SELECT id_personne, nom, prenom, adresse, telephone, mot_de_passe FROM personne WHERE id_personne = ? AND mot_de_passe = ?";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, id_client);
+            stmt.setString(2, mdp_chiffre);
+            
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                // Les identifiants sont valides
+                String nom = rs.getString("nom");
+                String prenom = rs.getString("prenom");
+                String adresse = rs.getString("adresse");
+                int telephone = rs.getInt("telephone");
+                
+                // Déterminer si c'est un Client (c) ou un Agent (a) selon l'ID
+                if (id_client.startsWith("c")) {
+                    Client client = new Client(id_client, nom, prenom, adresse, telephone, mdp);
+                    return client;
+                } else {
+                    Agent agent = new Agent(id_client, nom, prenom, adresse, telephone, mdp);
+                    return agent;
+                }
+            } else {
+                return null;
+            }
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
     public static Personne connexion() {
         //méthode pour la connexion des utilisateurs
         System.out.println("Entrez votre identifiant client :");

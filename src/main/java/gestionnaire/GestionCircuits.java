@@ -1,6 +1,8 @@
 package gestionnaire;
 
 import model.Circuit;
+import model.Main;
+import model.Personne;
 import model.Hotel;
 import model.Ville;
 import model.DeplacementJournalier;
@@ -14,6 +16,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.concurrent.TimeUnit;
 
 public class GestionCircuits {
 
@@ -137,14 +140,18 @@ public class GestionCircuits {
                 LocalDateTime dateArrive;
 
                 if (dateDepart.contains(" ")) {
+                    // Format with time: "2025-12-01 10:30:00"
                     datePartance = LocalDateTime.parse(dateDepart.replace(" ", "T"));
                 } else {
+                    // Format date only: "2025-12-01" - add midnight time
                     datePartance = LocalDateTime.parse(dateDepart + "T00:00:00");
                 }
 
                 if (dateArrivee.contains(" ")) {
+                    // Format with time: "2025-12-01 10:30:00"
                     dateArrive = LocalDateTime.parse(dateArrivee.replace(" ", "T"));
                 } else {
+                    // Format date only: "2025-12-01" - add midnight time
                     dateArrive = LocalDateTime.parse(dateArrivee + "T00:00:00");
                 }
                 
@@ -170,7 +177,7 @@ public class GestionCircuits {
 
 /////////////////////////////////////////////////////////////////////////////////////
 
-    public static void affichage_circuits(ArrayList<Circuit> circuits) {
+    public static void affichage_circuits(ArrayList<Circuit> circuits, Personne p) {
         //méthode pour afficher et faire choisir parmis les circuits filtrés
         System.out.println("Affichage des circuits filtrés:");
         for (Circuit circuit : circuits) {
@@ -179,7 +186,7 @@ public class GestionCircuits {
                         " | Places: " + circuit.getNb_place() + " | Prix: " + circuit.getPrix_personne() + "€");
         }
 
-        System.out.println("Entrez l'ID du circuit que vous souhaitez choisir, ou 0 pour revenir au menu principal:");
+        System.out.println("Entrez l'ID du circuit que vous souhaitez regarder plus en détail ou réserver, ou 0 pour revenir au menu principal:");
         String choix_circuit = new Scanner(System.in).nextLine();
         if (choix_circuit.equals("0")) {
             return;
@@ -191,8 +198,52 @@ public class GestionCircuits {
                 for (Circuit circuit : circuits) {
                     if (circuit.getId_circuit() == id_choisi) {
                         trouve = true;
-                        affichage_details_circuit(id_choisi);
-                        break;
+
+                        System.out.println("\n Voulez-vous réserver ce circuit ? (Y/N)");
+                        Scanner scanner2 = new Scanner(System.in);
+                        String reserver = "Zehahahahahaha";
+                        while (!reserver.equals("Y") && !reserver.equals("y") && !reserver.equals("O") && !reserver.equals("oui") && !reserver.equals("n") && !reserver.equals("N") && !reserver.equals("non")) {
+                            System.out.print("Votre choix: ");
+                            if (scanner2.hasNextLine()) {
+                                reserver = scanner2.nextLine();
+                                if (!reserver.equals("Y") && !reserver.equals("y") && !reserver.equals("O") && !reserver.equals("oui") && !reserver.equals("n") && !reserver.equals("N") && !reserver.equals("non")) {
+                                    System.out.println("Choix invalide. Vous devez répondre Y ou N ");
+                                }
+                            }
+                        }
+
+
+                        if(reserver.equals("n") || reserver.equals("N") || reserver.equals("non")){
+                            //on veut juste l'afficher en detail
+                            affichage_details_circuit(id_choisi);
+                            break;
+                        }
+                        else{
+                            //on veut le reserver
+                            if(p==null){//on n'est pas connecté
+
+
+
+                                System.out.println("Vous n'est pas connecté, vous ne pouvez pas reserver le circuit.\n " +
+                                        "Nous vous renvoyons vers le menu principal");
+
+                                TimeUnit.SECONDS.sleep(2);
+                                Main.main(null);
+
+                            }
+                            else{
+                                //on est connecte
+                                GestionReservations.procedure_reservation(p,id_choisi);
+                            }
+
+
+
+
+                        }
+
+
+
+
                     }
                 }
                 if (!trouve) {
@@ -200,6 +251,8 @@ public class GestionCircuits {
                 }
             } catch (NumberFormatException e) {
                 System.out.println("ID de circuit invalide");
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
             }
         }
     }
@@ -232,15 +285,15 @@ public class GestionCircuits {
 
         try {
             Connection conn = GestionBDD.getConnection();
-            
+
             // villes départ et arrive
             String ville_depart_circuit = liste_deplacements.get(0).getVille_depart().getNom();
             String ville_arrivee_circuit = liste_deplacements.get(liste_deplacements.size() - 1).getVille_arrivee().getNom();
-            
+
             // dates départ et arrivée
             LocalDateTime date_depart_circuit = liste_deplacements.get(0).getDate_depart();
             LocalDateTime date_arrivee_circuit = liste_deplacements.get(liste_deplacements.size() - 1).getDate_arrivee();
-            
+
             // insertion
             String circuitQuery = "INSERT INTO circuit (ville_depart, ville_arrivee, nb_place, date_depart, date_arrivee, prix_personne) VALUES (?, ?, ?, ?, ?, ?)";
             PreparedStatement circuitStmt = conn.prepareStatement(circuitQuery, PreparedStatement.RETURN_GENERATED_KEYS);
@@ -251,14 +304,14 @@ public class GestionCircuits {
             circuitStmt.setObject(5, date_arrivee_circuit);
             circuitStmt.setDouble(6, prix_personne);
             circuitStmt.executeUpdate();
-            
+
             // récup id circuit
             ResultSet generatedKeys = circuitStmt.getGeneratedKeys();
             int id_circuit = 0;
             if (generatedKeys.next()) {
                 id_circuit = generatedKeys.getInt(1);
             }
-            
+
             String displaceQuery = "INSERT INTO deplacementjournalier (num_journee, heure_depart, ville_depart, heure_arrivee, ville_arrivee, circuit_id_circuit) VALUES (?, ?, ?, ?, ?, ?)";
             for (DeplacementJournalier deplacement : liste_deplacements) {
                 PreparedStatement displaceStmt = conn.prepareStatement(displaceQuery);
@@ -270,9 +323,9 @@ public class GestionCircuits {
                 displaceStmt.setInt(6, id_circuit);
                 displaceStmt.executeUpdate();
             }
-            
+
             System.out.println("Circuit créé avec succès (ID: " + id_circuit + ")");
-            
+
         } catch (SQLException e) {
             System.out.println("Erreur lors de la création du circuit");
             e.printStackTrace();
@@ -295,7 +348,7 @@ public class GestionCircuits {
                 PreparedStatement checkStmt = conn.prepareStatement(checkQuery);
                 checkStmt.setString(1, ville_depart);
                 ResultSet rs = checkStmt.executeQuery();
-                
+
                 ville_depart_type = new Ville(ville_depart);
                 if (!rs.next()) {
                     System.out.println("La ville '" + ville_depart + "' n'existe pas.");
@@ -315,7 +368,7 @@ public class GestionCircuits {
             //ville d'arrivée
             System.out.println("Ville d'arrivée:");
             String ville_arrivee = new Scanner(System.in).nextLine();
-            // vérif si ville existe, sinon créer 
+            // vérif si ville existe, sinon créer
             try {
                 Connection conn = GestionBDD.getConnection();
                 String checkQuery = "SELECT nom, pays, hotel_nom_ville FROM ville WHERE nom = ?";
@@ -371,7 +424,7 @@ public class GestionCircuits {
             hotel_nom_ville = scanner.nextLine();
         }
 
-        try {//pas fonctionnel encore, à finir
+        try {
             Connection conn = GestionBDD.getConnection();
             String query = "INSERT INTO ville (nom, pays, hotel_nom_ville) VALUES (?, ?, ?)";
             PreparedStatement stmt = conn.prepareStatement(query);
@@ -380,7 +433,7 @@ public class GestionCircuits {
             stmt.setString(3, hotel_nom_ville);
             stmt.executeUpdate();
             System.out.println("Ville créée avec succès");
-            return new Ville(pays, new Hotel(hotel_nom_ville), nom_ville);
+            return new Ville(pays, new Hotel(nom_ville), hotel_nom_ville);
         } catch (SQLException e) {
             System.out.println("Erreur lors de la création de la ville");
             e.printStackTrace();
@@ -434,10 +487,10 @@ public class GestionCircuits {
             String query = "SELECT id_circuit, ville_depart, ville_arrivee, date_depart, date_arrivee, prix_personne FROM circuit ORDER BY date_depart";
             PreparedStatement stmt = conn.prepareStatement(query);
             ResultSet rs = stmt.executeQuery();
-            
+
             while (rs.next()) {
-                System.out.println("ID: " + rs.getInt("id_circuit") + " | " + 
-                        rs.getString("ville_depart") + " -> " + rs.getString("ville_arrivee") + 
+                System.out.println("ID: " + rs.getInt("id_circuit") + " | " +
+                        rs.getString("ville_depart") + " -> " + rs.getString("ville_arrivee") +
                         " | Départ: " + rs.getString("date_depart") + " | Prix: " + rs.getInt("prix_personne") + "€");
             }
         } catch (SQLException e) {
@@ -452,7 +505,7 @@ public class GestionCircuits {
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setInt(1, Integer.parseInt(id_circuit));
             ResultSet rs = stmt.executeQuery();
-            
+
             System.out.println("Journées du circuit:");
             while (rs.next()) {
                 System.out.println("Journée " + rs.getInt("num_journee"));
@@ -507,10 +560,10 @@ public class GestionCircuits {
             String query = "SELECT id_circuit, ville_depart, ville_arrivee, date_depart, date_arrivee, prix_personne FROM circuit ORDER BY date_depart";
             PreparedStatement stmt = conn.prepareStatement(query);
             ResultSet rs = stmt.executeQuery();
-            
+
             while (rs.next()) {
-                System.out.println("ID: " + rs.getInt("id_circuit") + " | " + 
-                        rs.getString("ville_depart") + " -> " + rs.getString("ville_arrivee") + 
+                System.out.println("ID: " + rs.getInt("id_circuit") + " | " +
+                        rs.getString("ville_depart") + " -> " + rs.getString("ville_arrivee") +
                         " | Départ: " + rs.getString("date_depart") + " | Prix: " + rs.getInt("prix_personne") + "€");
             }
         } catch (SQLException e) {
@@ -561,7 +614,7 @@ public class GestionCircuits {
         System.out.println("Affichage des détails du circuit ID: " + id_circuit);
         try {
             Connection conn = GestionBDD.getConnection();
-            
+
             String circuitQuery = "SELECT c.id_circuit, c.ville_depart, c.ville_arrivee, c.nb_place, " +
                     "c.date_depart, c.date_arrivee, c.prix_personne, " +
                     "v_depart.nom AS ville_depart_nom, v_depart.pays AS pays_depart, " +
@@ -583,7 +636,7 @@ public class GestionCircuits {
                 System.out.println("Date arrivée: " + circuitRs.getString("date_arrivee"));
                 System.out.println("Places disponibles: " + circuitRs.getInt("nb_place"));
                 System.out.println("Prix par personne: " + circuitRs.getInt("prix_personne") + "€");
-                
+
                 String displaceQuery = "SELECT num_journee, ville_depart, ville_arrivee " +
                         "FROM deplacementjournalier WHERE circuit_id_circuit = ? ORDER BY num_journee";
                 
@@ -633,7 +686,7 @@ public class GestionCircuits {
         System.out.println("Affichage des détails de la journée ID: " + id_journee);
         try {
             Connection conn = GestionBDD.getConnection();
-            
+
             String displaceQuery = "SELECT num_journee, heure_depart, ville_depart, heure_arrivee, ville_arrivee " +
                     "FROM deplacementjournalier WHERE id_journee = ?";
             

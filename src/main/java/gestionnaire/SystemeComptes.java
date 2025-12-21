@@ -63,6 +63,8 @@ public class SystemeComptes {
                 // Déterminer si c'est un Client (C) ou un Agent (A) selon l'ID
                 if (id_client.startsWith("c")) {
                     Client client = new Client(id_client, nom, prenom, adresse, telephone, mdp);
+                    GestionReservations.supprimer_reservation_impayee(client.getId_client());
+                    GestionReservations.verifier_paiement_acomptes(client.getId_client());
                     return client;
                 } else {
                     Agent agent = new Agent(id_client, nom, prenom, adresse, telephone, mdp);
@@ -198,25 +200,52 @@ public class SystemeComptes {
                 ps.setString(1, c.getId_client());
                 ResultSet rs=ps.executeQuery();
 
+                ArrayList<Integer> reservations_pas_payees = new ArrayList<Integer>();
+
                 ArrayList<String> dico_resultat = new ArrayList<String>();
                 while (rs.next()) {
-                    System.out.println("Je suis dans le while");
                     int id = rs.getInt("id_reservation");
                     int statut = rs.getInt("statut");
                     int id_circuit = rs.getInt("circuit");
                     int nb_places_reservees = rs.getInt("nb_places_reservees");
+                    int reste_a_payer = rs.getInt("montant_restant");
                     if(statut==1){
-                        dico_resultat.add("Reservation numero "+id+" déjà payée. Vous avez réservé " + nb_places_reservees+
-                                " places pour le circuit numero "+ id_circuit+ "\n");
+                        dico_resultat.add("Reservation numero "+id+", circuit numéro "+id_circuit+" : déjà payée. Vous avez réservé " + nb_places_reservees+
+                                " places pour ce circuit.\n");
                     }
                     else{
-                        dico_resultat.add("Reservation numero "+id+" pas encore complètement payée. Vous avez réservé "
-                                +nb_places_reservees+" places pour le circuit numero "+ id_circuit+"\n");
+                        reservations_pas_payees.add(id);
+                        dico_resultat.add("Reservation numero "+id+", circuit numéro "+id_circuit+" : il reste "+reste_a_payer+" euros a payer. Vous avez réservé "
+                                +nb_places_reservees+" places pour ce circuit.\n");
                     }
 
                 }
 
                 System.out.println(dico_resultat);
+                if(!reservations_pas_payees.isEmpty()){
+                    System.out.println("Voici donc les numéros des réservations que vous n'avez pas payé.\n" +
+                            reservations_pas_payees +
+                            "\nVoulez vous les payer maintenant ? \n" +
+                            "Si oui entrez le numéro de la réservation que vous voulez payer.\n" +
+                            "Si non, entrez 0.");
+
+                    Scanner scanner = new Scanner(System.in);
+                    int id_reserv = -1;
+
+                    while (id_reserv!=0 && !reservations_pas_payees.contains(id_reserv)) {
+                        if (scanner.hasNextInt()) {
+                            id_reserv = scanner.nextInt();
+                        } else {
+                            scanner.nextLine();
+                            System.out.println("Entrée invalide. Veuillez entrer un nombre.");
+                        }
+                    }
+                    if(id_reserv!=0){
+                        GestionReservations.paiement_restant(id_reserv);
+                    }
+
+
+                }
             }
             catch (SQLException e) {
                 System.out.println("Erreur  : "+ e.getMessage());

@@ -55,7 +55,7 @@ class HotelTest {
         String test = h1.toString();
         String chaine = "Hotel{" +
                 "nom='" + "nom" + '\'' +
-                ", adresse='" + "adresse" + '\'' +
+                ", nom_hotel='" + "adresse" + '\'' +
                 ", nb_etoiles=" + 1 +
                 '}';
         assertEquals(chaine, test);

@@ -35,12 +35,12 @@ public class Main {
     public static void choix_utilisateur(int choix, Personne est_connecte) {
         //filtre le choix de l'utilisateur et appelle les méthodes correspondantes
         System.out.println("Vous avez choisi l'option: " + choix);
-        
+
         // Menu non connecté
         if (est_connecte == null) {
             if (choix == 1) {
                 ArrayList<Circuit> circuits = GestionCircuits.filtrage_circuits();
-                GestionCircuits.affichage_circuits(circuits);
+                GestionCircuits.affichage_circuits(circuits, est_connecte);
                 choix_utilisateur(propositions_accueil(null), null);
             }
             else if (choix == 2) {
@@ -59,7 +59,7 @@ public class Main {
         else if (est_connecte instanceof Client) {
             if (choix == 1) {
                 ArrayList<Circuit> circuits = GestionCircuits.filtrage_circuits();
-                GestionCircuits.affichage_circuits(circuits);
+                GestionCircuits.affichage_circuits(circuits,est_connecte);
                 choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
             }
             else if (choix == 2) {
@@ -73,10 +73,11 @@ public class Main {
             }
             else if (choix == 4) {
                 // Payer acompte en cours
-                GestionReservations.paiement_restant(est_connecte);
+                //GestionReservations.paiement_restant(est_connecte);
                 choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
             }
             else if (choix == 5) {
+                /// /////////////////////quand on fait 5 on ne se deco pas mais on revient au debut du menu
                 return;
             }
         }
@@ -84,7 +85,7 @@ public class Main {
         else if (est_connecte instanceof Agent) {
             if (choix == 1) {
                 ArrayList<Circuit> circuits = GestionCircuits.filtrage_circuits();
-                GestionCircuits.affichage_circuits(circuits);
+                GestionCircuits.affichage_circuits(circuits,est_connecte);
                 choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
             }
             else if (choix == 2) {
@@ -119,7 +120,7 @@ public class Main {
         System.out.println("=========== Faites votre choix! ============");
         System.out.println("============================================");
         System.out.println("1. Rechercher un circuit existant");
-        
+
         if (est_connecte == null) {
             // Menu non connecté
             System.out.println("2. Se connecter");
@@ -145,10 +146,10 @@ public class Main {
             System.out.println("7. Quitter l'application");
             return obtenirChoix(7);
         }
-        
+
         return -1;
     }
-    
+
     private static int obtenirChoix(int max) {
         Scanner scanner = new Scanner(System.in);
         int choix = -1;
@@ -167,3 +168,6 @@ public class Main {
         return choix;
     }
 }
+
+
+

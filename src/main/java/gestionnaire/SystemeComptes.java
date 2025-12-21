@@ -153,6 +153,47 @@ public class SystemeComptes {
         }
     }
 
+    public static Personne inscriptionGUI(String nom, String prenom, String adresse, int telephone, String mdp, String type_utilisateur) {
+        // Version GUI de l'inscription qui prend les paramètres en entrée
+        try {
+            Connection conn = GestionBDD.getConnection();
+            
+            // Chiffrer le mot de passe avant de l'insérer
+            String mdp_chiffre = Personne.encrytper(mdp);
+
+            // Générer un nouvel identifiant unique pour la personne
+            String id_personne = SystemeComptes.genererIdPersonne(type_utilisateur);
+
+            if (id_personne == null) {
+                return null;
+            }
+            
+            // Requête pour insérer le nouvel utilisateur
+            String query = "INSERT INTO personne (id_personne, nom, prenom, adresse, telephone, mot_de_passe) VALUES (?, ?, ?, ?, ?, ?)";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, id_personne);
+            stmt.setString(2, nom);
+            stmt.setString(3, prenom);
+            stmt.setString(4, adresse);
+            stmt.setInt(5, telephone);
+            stmt.setString(6, mdp_chiffre);
+            
+            stmt.executeUpdate();
+
+            if (type_utilisateur.equalsIgnoreCase("c")) {
+                Client client = new Client(id_personne, nom, prenom, adresse, telephone, mdp);
+                return client;
+            } else {
+                Agent agent = new Agent(id_personne, nom, prenom, adresse, telephone, mdp);
+                return agent;
+            }
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
     public static Personne inscription() {
         //méthode pour la création de compte utilisateur
         System.out.println("Entrez votre nom :");

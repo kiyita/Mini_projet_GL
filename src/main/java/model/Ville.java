@@ -3,9 +3,9 @@ package model;
 import java.util.Objects;
 
 public class Ville {
+    String nom;
     String pays;
     Hotel hotel;
-    String nom;
 
     //CONSTRUCTEURS
 
@@ -16,6 +16,11 @@ public class Ville {
     }
 
     public Ville(String nom) {
+        this.nom = nom;
+    }
+
+    public Ville(String nom, String pays) {
+        this.pays = pays;
         this.nom = nom;
     }
 

@@ -32,6 +32,8 @@ public class FenetrePrincipale extends JFrame {
         panelContainer.add(panelConnexion, "CONNEXION");
         FenetreInscription panelInscription = new FenetreInscription(this);
         panelContainer.add(panelInscription, "INSCRIPTION");
+        FenetreCircuit panelCircuits = new FenetreCircuit(this);
+        panelContainer.add(panelCircuits, "CIRCUITS");
         
         add(panelContainer);
         

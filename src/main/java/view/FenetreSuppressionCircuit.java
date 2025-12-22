@@ -78,6 +78,14 @@ public class FenetreSuppressionCircuit extends JDialog {
         if (confirm == JOptionPane.YES_OPTION) {
             try {
                 Connection conn = GestionBDD.getConnection();
+                
+                // Supprimer d'abord tous les déplacements journaliers associés au circuit
+                String deleteDeplacementsQuery = "DELETE FROM deplacementjournalier WHERE circuit_id_circuit = ?";
+                PreparedStatement deleteDeplacementsStmt = conn.prepareStatement(deleteDeplacementsQuery);
+                deleteDeplacementsStmt.setInt(1, id_circuit_selectionne);
+                deleteDeplacementsStmt.executeUpdate();
+                
+                // Puis supprimer le circuit
                 String deleteQuery = "DELETE FROM circuit WHERE id_circuit = ?";
                 PreparedStatement deleteStmt = conn.prepareStatement(deleteQuery);
                 deleteStmt.setInt(1, id_circuit_selectionne);

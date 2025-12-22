@@ -25,10 +25,7 @@ public class SystemeComptes {
 
     //METHODES
 
-    @Override
-    public String toString() {
-        return "SystemeComptes{}";
-    }
+
 
     public static Personne connexion() {
         //méthode pour la connexion des utilisateurs

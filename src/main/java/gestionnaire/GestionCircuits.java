@@ -22,10 +22,7 @@ public class GestionCircuits {
 
     //METHODES
 
-    @Override
-    public String toString() {
-        return "GestionCircuits{}";
-    }
+
 
 /////////////////////////////////////////////////////////////////////////////////////
 

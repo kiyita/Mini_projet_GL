@@ -19,27 +19,19 @@ public class GestionReservations {
 
     //METHODES
 
-    @Override
-    public String toString() {
-        return "GestionReservations{}";
-    }
 
 
     public static void procedure_reservation(Personne p, int id_circuit) {
-        //méthode pour gérer la procédure de réservation
+        //méthode pour gérer la procédure de réservation avec le paiement
 
 
-        //il me faut id_circuit, id client , nb de places reservees a demander,
-
-        //statut pas paye de base, date de reservation est aujourdhui
-
-        if (p instanceof Client) {
+        if (p instanceof Client) {//si on est un agent, on ne peut pas reserver de circuit
             Client c = (Client) p;
-
 
             try {
                 Connection conn = GestionBDD.getConnection();
 
+                //on recupere le nombre de places associees au circuit
                 String requete1 = "select nb_place from Circuit where id_circuit=?;";
                 PreparedStatement ps1 = conn.prepareStatement(requete1);
                 ps1.setInt(1, id_circuit);
@@ -47,18 +39,21 @@ public class GestionReservations {
                 rs1.next();
                 int nb_places_circuit = rs1.getInt(1);
 
-
+                //on recupere le nombre de places deja prises pour le circuit
                 String requete2 = "select sum(nb_places_reservees) from Circuit join reservation on circuit.id_circuit = reservation.circuit where id_circuit=?;";
                 PreparedStatement ps2 = conn.prepareStatement(requete2);
                 ps2.setInt(1, id_circuit);
                 ResultSet rs2 = ps2.executeQuery();
                 rs2.next();
                 int nb_places_prises = rs2.getInt(1);
+
+                //on regarde combien il reste de places dispo
                 int nb_places_restantes = nb_places_circuit - nb_places_prises;
 
                 if(nb_places_restantes!=0){
-                    System.out.println("Combien de places voulez vous reserver pour ce circuit ? Il reste " + nb_places_restantes + " places.");
 
+                    //choix du nombre de places voulues
+                    System.out.println("Combien de places voulez vous reserver pour ce circuit ? Il reste " + nb_places_restantes + " places.");
                     Scanner scanner = new Scanner(System.in);
                     int choix = -1;
                     while (choix < 1 || choix > nb_places_restantes) {
@@ -74,9 +69,8 @@ public class GestionReservations {
                         }
                     }
 
-
+                    //on regarde combien de circuits la personne a reserve et entierement paye pour appliquer une reduction
                     String requete4 = "select count(circuit) from reservation where client = ? and statut=1;";
-                    //on regarde combien de circuit la personne a reserve et entierement paye
                     PreparedStatement ps4 = conn.prepareStatement(requete4);
                     ps4.setString(1, c.getId_client());
                     ResultSet rs4 = ps4.executeQuery();
@@ -85,15 +79,15 @@ public class GestionReservations {
 
 
                     //procedure de paiement
-
-
-
+                    //combien le circuit coute pour une personne
                     String requete3 = "select prix_personne from Circuit where id_circuit=?;";
                     PreparedStatement ps3 = conn.prepareStatement(requete3);
                     ps3.setInt(1, id_circuit);
                     ResultSet rs3 = ps3.executeQuery();
                     rs3.next();
                     int prix_personne = rs3.getInt(1);
+
+                    //combien ca coute pour le nombre de places prises
                     float prix_total = prix_personne * choix;
 
 
@@ -194,14 +188,12 @@ public class GestionReservations {
 
 
                 }
-
-                else{
+                else{//s'il ne reste plus aucune place disponible
                     System.out.println("Il n'y a plus de places restantes pour ce circuit. Vous ne pouvez donc pas le réserver");
                 }
 
 
             } catch (SQLException e) {
-
                 System.out.println("Erreur : " + e.getMessage());
             }
         }

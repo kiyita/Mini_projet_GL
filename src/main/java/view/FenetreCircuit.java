@@ -15,7 +15,8 @@ public class FenetreCircuit extends JPanel {
     private JTextField champPaysArrivee;
     private JTextField champVilleArrivee;
     private JTextField champNbPersonnes;
-    private JTextArea areaResultats;
+    private JList<String> listeCircuits;
+    private JTextArea areaDetails;
     private ArrayList<Circuit> circuitsResultats;
 
     public FenetreCircuit(FenetrePrincipale fenetrePrincipale) {
@@ -65,15 +66,29 @@ public class FenetreCircuit extends JPanel {
         panelFiltres.add(new JLabel("Nb personnes :"));
         panelFiltres.add(champNbPersonnes);
         
-        JPanel panelCenter = new JPanel(new BorderLayout());
-        panelCenter.add(panelFiltres, BorderLayout.NORTH);
+        JPanel panelCenter = new JPanel(new GridLayout(1, 2, 10, 10));
+        panelCenter.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         
-        // Zone de résultats
-        areaResultats = new JTextArea();
-        areaResultats.setEditable(false);
-        areaResultats.setFont(new Font("Monospaced", Font.PLAIN, 12));
-        JScrollPane scrollPane = new JScrollPane(areaResultats);
-        panelCenter.add(scrollPane, BorderLayout.CENTER);
+        // Panneau gauche : filtres et liste de circuits
+        JPanel panelGauche = new JPanel(new BorderLayout());
+        panelGauche.add(panelFiltres, BorderLayout.NORTH);
+        
+        // Liste des circuits
+        listeCircuits = new JList<>();
+        listeCircuits.setFont(new Font("Arial", Font.PLAIN, 12));
+        listeCircuits.addListSelectionListener(e -> afficherDetailsCircuitSelectionne());
+        JScrollPane scrollListe = new JScrollPane(listeCircuits);
+        panelGauche.add(scrollListe, BorderLayout.CENTER);
+        
+        panelCenter.add(panelGauche);
+        
+        // Panneau droit : détails du circuit
+        areaDetails = new JTextArea();
+        areaDetails.setEditable(false);
+        areaDetails.setFont(new Font("Arial", Font.PLAIN, 12));
+        areaDetails.setText("Sélectionnez un circuit pour voir ses détails");
+        JScrollPane scrollDetails = new JScrollPane(areaDetails);
+        panelCenter.add(scrollDetails);
         
         add(panelCenter, BorderLayout.CENTER);
         
@@ -83,14 +98,17 @@ public class FenetreCircuit extends JPanel {
         
         JButton btnRechercher = new JButton("Rechercher");
         JButton btnReinitialiser = new JButton("Réinitialiser");
+        JButton btnVoirDetails = new JButton("Voir les détails complets");
         JButton btnRetour = new JButton("Retour");
         
         btnRechercher.addActionListener(e -> effectuerRecherche());
         btnReinitialiser.addActionListener(e -> reinitialiserFiltres());
+        btnVoirDetails.addActionListener(e -> ouvrirDetailsComplets());
         btnRetour.addActionListener(e -> fenetrePrincipale.afficherPanel("ACCUEIL"));
         
         panelBoutons.add(btnRechercher);
         panelBoutons.add(btnReinitialiser);
+        panelBoutons.add(btnVoirDetails);
         panelBoutons.add(btnRetour);
         add(panelBoutons, BorderLayout.SOUTH);
     }
@@ -116,35 +134,107 @@ public class FenetreCircuit extends JPanel {
         
         try {
             circuitsResultats = GestionCircuits.filtrage_circuitsGUI(dateDepart, dateArrivee, paysDepart, villeDepart, paysArrivee, villeArrivee, nbPersonnes);
-            afficherResultats();
+            afficherListeCircuits();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Erreur lors de la recherche: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
     
-    private void afficherResultats() {
-        StringBuilder sb = new StringBuilder();
-        
+    private void afficherListeCircuits() {
         if (circuitsResultats.isEmpty()) {
-            sb.append("Aucun circuit trouvé avec ces critères.");
+            String[] vide = {"Aucun circuit trouvé"};
+            listeCircuits.setListData(vide);
+            areaDetails.setText("Aucun circuit ne correspond à vos critères.");
         } else {
-            sb.append(String.format("%-5s | %-15s | %-15s | %-6s | %-20s | %-10s%n", 
-                "ID", "Départ", "Arrivée", "Places", "Date départ", "Prix"));
-            sb.append("================================================================\n");
-            
-            for (Circuit c : circuitsResultats) {
-                sb.append(String.format("%-5s | %-15s | %-15s | %-6d | %-20s | %-10d€%n",
+            String[] items = new String[circuitsResultats.size()];
+            for (int i = 0; i < circuitsResultats.size(); i++) {
+                Circuit c = circuitsResultats.get(i);
+                items[i] = String.format("ID: %d | %s → %s | %s | %d€",
                     c.getId_circuit(),
                     c.getVille_depart().getNom(),
                     c.getVille_arrivee().getNom(),
-                    c.getNb_place(),
                     c.getDate_depart(),
                     c.getPrix_personne()
-                ));
+                );
             }
+            listeCircuits.setListData(items);
+            areaDetails.setText("Sélectionnez un circuit pour voir ses détails");
+        }
+    }
+    
+    private void afficherDetailsCircuitSelectionne() {
+        int index = listeCircuits.getSelectedIndex();
+        if (index >= 0 && index < circuitsResultats.size()) {
+            Circuit c = circuitsResultats.get(index);
+            StringBuilder sb = new StringBuilder();
+            sb.append("=== DÉTAILS DU CIRCUIT #").append(c.getId_circuit()).append(" ===\n\n");
+            sb.append("Départ: ").append(c.getVille_depart().getNom())
+                .append(" (").append(c.getVille_depart().getPays()).append(")\n");
+            sb.append("Arrivée: ").append(c.getVille_arrivee().getNom())
+                .append(" (").append(c.getVille_arrivee().getPays()).append(")\n\n");
+            sb.append("Date départ: ").append(c.getDate_depart()).append("\n");
+            sb.append("Date arrivée: ").append(c.getDate_arrivee()).append("\n\n");
+            sb.append("Places disponibles: ").append(c.getNb_place()).append("\n");
+            sb.append("Prix par personne: ").append(c.getPrix_personne()).append("€\n");
+            sb.append("Nombre de journées: ").append(c.getSuite_deplacements().size()).append("\n");
+            areaDetails.setText(sb.toString());
+        }
+    }
+    
+    private void ouvrirDetailsComplets() {
+        int index = listeCircuits.getSelectedIndex();
+        if (index >= 0 && index < circuitsResultats.size()) {
+            Circuit c = circuitsResultats.get(index);
+            JDialog dialogDetails = new JDialog();
+            dialogDetails.setTitle("Détails Circuit #" + c.getId_circuit());
+            dialogDetails.setSize(600, 500);
+            dialogDetails.setLocationRelativeTo(fenetrePrincipale);
+            dialogDetails.setModal(true);
+            
+            JTextArea areaDetailsComplets = new JTextArea();
+            areaDetailsComplets.setEditable(false);
+            areaDetailsComplets.setFont(new Font("Arial", Font.PLAIN, 12));
+            areaDetailsComplets.setText(genererDetailsComplets(c));
+            
+            dialogDetails.add(new JScrollPane(areaDetailsComplets), BorderLayout.CENTER);
+            
+            JPanel panelBoutonsDialog = new JPanel();
+            JButton btnFermer = new JButton("Fermer");
+            btnFermer.addActionListener(e -> dialogDetails.dispose());
+            panelBoutonsDialog.add(btnFermer);
+            dialogDetails.add(panelBoutonsDialog, BorderLayout.SOUTH);
+            
+            dialogDetails.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(this, "Veuillez sélectionner un circuit", "Erreur", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private String genererDetailsComplets(Circuit c) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== DÉTAILS COMPLETS DU CIRCUIT #").append(c.getId_circuit()).append(" ===\n\n");
+        sb.append("INFORMATIONS GÉNÉRALES\n");
+        sb.append("======================\n");
+        sb.append("Départ: ").append(c.getVille_depart().getNom())
+            .append(" (").append(c.getVille_depart().getPays()).append(")\n");
+        sb.append("Arrivée: ").append(c.getVille_arrivee().getNom())
+            .append(" (").append(c.getVille_arrivee().getPays()).append(")\n");
+        sb.append("Date départ: ").append(c.getDate_depart()).append("\n");
+        sb.append("Date arrivée: ").append(c.getDate_arrivee()).append("\n");
+        sb.append("Places disponibles: ").append(c.getNb_place()).append("\n");
+        sb.append("Prix par personne: ").append(c.getPrix_personne()).append("€\n\n");
+        
+        sb.append("JOURNÉES DU CIRCUIT\n");
+        sb.append("==================\n");
+        for (int i = 0; i < c.getSuite_deplacements().size(); i++) {
+            sb.append("\nJournée ").append(i + 1).append(":\n");
+            sb.append("  Départ: ").append(c.getSuite_deplacements().get(i).getVille_depart().getNom())
+                .append(" à ").append(c.getSuite_deplacements().get(i).getDate_depart()).append("\n");
+            sb.append("  Arrivée: ").append(c.getSuite_deplacements().get(i).getVille_arrivee().getNom())
+                .append(" à ").append(c.getSuite_deplacements().get(i).getDate_arrivee()).append("\n");
         }
         
-        areaResultats.setText(sb.toString());
+        return sb.toString();
     }
     
     private void reinitialiserFiltres() {
@@ -155,7 +245,8 @@ public class FenetreCircuit extends JPanel {
         champPaysArrivee.setText("");
         champVilleArrivee.setText("");
         champNbPersonnes.setText("");
-        areaResultats.setText("");
+        areaDetails.setText("Sélectionnez un circuit pour voir ses détails");
+        listeCircuits.setListData(new String[0]);
         circuitsResultats.clear();
     }
 }

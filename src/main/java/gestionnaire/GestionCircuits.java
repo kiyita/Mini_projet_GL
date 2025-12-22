@@ -703,6 +703,68 @@ public static ArrayList<Circuit> filtrage_circuitsGUI(String date_depart, String
 
 /////////////////////////////////////////////////////////////////////////////////////
 
+public static Circuit obtenirDetailsCircuit(int id_circuit) {
+    try {
+        Connection conn = GestionBDD.getConnection();
+
+        String circuitQuery = "SELECT c.id_circuit, c.ville_depart, c.ville_arrivee, c.nb_place, " +
+                "c.date_depart, c.date_arrivee, c.prix_personne, " +
+                "v_depart.nom AS ville_depart_nom, v_depart.pays AS pays_depart, " +
+                "v_arrivee.nom AS ville_arrivee_nom, v_arrivee.pays AS pays_arrivee " +
+                "FROM circuit c " +
+                "JOIN ville v_depart ON c.ville_depart = v_depart.nom " +
+                "JOIN ville v_arrivee ON c.ville_arrivee = v_arrivee.nom " +
+                "WHERE c.id_circuit = ?";
+        
+        PreparedStatement circuitStmt = conn.prepareStatement(circuitQuery);
+        circuitStmt.setInt(1, id_circuit);
+        ResultSet circuitRs = circuitStmt.executeQuery();
+        
+        if (circuitRs.next()) {
+            String ville_dep_nom = circuitRs.getString("ville_depart_nom");
+            String ville_arr_nom = circuitRs.getString("ville_arrivee_nom");
+            String pays_dep = circuitRs.getString("pays_depart");
+            String pays_arr = circuitRs.getString("pays_arrivee");
+            int nb_place = circuitRs.getInt("nb_place");
+            LocalDateTime date_dep = circuitRs.getTimestamp("date_depart").toLocalDateTime();
+            LocalDateTime date_arr = circuitRs.getTimestamp("date_arrivee").toLocalDateTime();
+            int prix_personne = circuitRs.getInt("prix_personne");
+
+            Ville v_depart = new Ville(pays_dep, null, ville_dep_nom);
+            Ville v_arrivee = new Ville(pays_arr, null, ville_arr_nom);
+
+            ArrayList<DeplacementJournalier> deplacements = new ArrayList<>();
+            String displaceQuery = "SELECT num_journee, ville_depart, ville_arrivee, heure_depart, heure_arrivee " +
+                    "FROM deplacementjournalier WHERE circuit_id_circuit = ? ORDER BY num_journee";
+            
+            PreparedStatement displaceStmt = conn.prepareStatement(displaceQuery);
+            displaceStmt.setInt(1, id_circuit);
+            ResultSet displaceRs = displaceStmt.executeQuery();
+            
+            while (displaceRs.next()) {
+                int jour = displaceRs.getInt("num_journee");
+                String ville_dep_j = displaceRs.getString("ville_depart");
+                String ville_arr_j = displaceRs.getString("ville_arrivee");
+                LocalDateTime heure_dep = displaceRs.getTimestamp("heure_depart").toLocalDateTime();
+                LocalDateTime heure_arr = displaceRs.getTimestamp("heure_arrivee").toLocalDateTime();
+
+                DeplacementJournalier dj = new DeplacementJournalier(jour, jour, heure_dep, heure_arr, 
+                    new Ville(ville_dep_j), new Ville(ville_arr_j));
+                deplacements.add(dj);
+            }
+
+            return new Circuit(id_circuit, v_depart, v_arrivee, nb_place, deplacements, date_dep, date_arr, prix_personne);
+        }
+        
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return null;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////
+
     public static void affichage_details_circuit(Integer id_circuit) {
         //méthode pour afficher les détails d'un circuit et choix de voir les détails d'une journée
         System.out.println("Affichage des détails du circuit ID: " + id_circuit);

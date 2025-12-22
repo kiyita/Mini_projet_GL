@@ -63,7 +63,7 @@ public class FenetrePrincipale extends JFrame {
         titre.setFont(new Font("Arial", Font.BOLD, 24));
         titre.setHorizontalAlignment(JLabel.CENTER);
 
-        sousTitre = new JLabel("Non connecté");  // Change ici
+        sousTitre = new JLabel("Non connecté");
         sousTitre.setFont(new Font("Arial", Font.PLAIN, 14));
         sousTitre.setHorizontalAlignment(JLabel.CENTER);
 
@@ -121,9 +121,9 @@ public class FenetrePrincipale extends JFrame {
 
         btnCircuits.addActionListener(e -> afficherPanel("CIRCUITS"));
         btnDeconnexion.addActionListener(e -> deconnecter());
-        btnCreer.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
-        btnModifier.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
-        btnSupprimer.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnCreer.addActionListener(e -> ouvrirCreationCircuit());
+        btnModifier.addActionListener(e -> ouvrirModificationCircuit());
+        btnSupprimer.addActionListener(e -> ouvrirSuppressionCircuit());
         btnStats.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
         btnQuitter.addActionListener(e -> System.exit(0));
 
@@ -166,6 +166,24 @@ public class FenetrePrincipale extends JFrame {
         
         panelBoutons.revalidate();
         panelBoutons.repaint();
+    }
+    
+    // Ouvrir le dialog de création de circuit
+    private void ouvrirCreationCircuit() {
+        FenetreCreationCircuit dialog = new FenetreCreationCircuit(this);
+        dialog.setVisible(true);
+    }
+    
+    // Ouvrir le dialog de modification de circuit
+    private void ouvrirModificationCircuit() {
+        FenetreModificationCircuit dialog = new FenetreModificationCircuit(this);
+        dialog.setVisible(true);
+    }
+    
+    // Ouvrir le dialog de suppression de circuit
+    private void ouvrirSuppressionCircuit() {
+        FenetreSuppressionCircuit dialog = new FenetreSuppressionCircuit(this);
+        dialog.setVisible(true);
     }
     
     // Méthode pour afficher un panel spécifique

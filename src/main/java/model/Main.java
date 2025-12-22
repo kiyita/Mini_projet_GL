@@ -1,10 +1,12 @@
 package model;
+import gestionnaire.GestionBDD;
 import gestionnaire.SystemeComptes;
 import gestionnaire.GestionReservations;
 import gestionnaire.GestionCircuits;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -52,6 +54,11 @@ public class Main {
                 choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
             }
             else if (choix == 4) {
+                try{
+                    GestionBDD.closeConnection();
+                }catch (SQLException e){
+                    System.out.println("Erreur lors de la fermeture de l'accès à la base de données, "+e.getMessage());
+                }
                 return;
             }
         }
@@ -77,7 +84,12 @@ public class Main {
                 choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
             }
             else if (choix == 5) {
-                /// /////////////////////quand on fait 5 on ne se deco pas mais on revient au debut du menu
+                /// /////////quand on fait 5 on se fait déconnecter mais on ne sort pas de l'appli
+                try{
+                    GestionBDD.closeConnection();
+                }catch (SQLException e){
+                    System.out.println("Erreur lors de la fermeture de l'accès à la base de données, "+e.getMessage());
+                }
                 return;
             }
         }
@@ -109,6 +121,11 @@ public class Main {
                 choix_utilisateur(propositions_accueil(est_connecte), est_connecte);
             }
             else if (choix == 7) {
+                try{
+                    GestionBDD.closeConnection();
+                }catch (SQLException e){
+                    System.out.println("Erreur lors de la fermeture de l'accès à la base de données, "+e.getMessage());
+                }
                 return;
             }
         }

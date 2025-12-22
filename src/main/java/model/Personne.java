@@ -78,24 +78,43 @@ public abstract class Personne {
     }
 
 
-    //cryptage cesar
+    //cryptage presque cesar
     public static String encrytper(String mdp_a_crypter){
 
         //on decale que les lettres pas les symboles et ca boucle sur les lettre genre z+1 = a
+        //cesar de 10
 
-
+        int decalage=10;
         String mdp_crypte="";
         for (int i=0; i<mdp_a_crypter.length();i++){
-            int c=mdp_a_crypter.charAt(i)+13;
+            int c = mdp_a_crypter.charAt(i);
+            if(c>=65 && c<=90){//lettre majuscule
+                c=(c-65+decalage)%26 +65;
+            }
+            else if(c>=97 && c<=122){//lettre minuscule
+                c=(c-97+decalage)%26 +97;
+            }
+            //si ce n'est pas une lettre on n'y touche pas
             mdp_crypte=mdp_crypte+(char)c;
         }
         return mdp_crypte;
     }
 
     public static String decrypter(String mdp_a_decrypter){
+
+        int decalage=10;
+
         String mdp_decrypte="";
         for (int i=0; i<mdp_a_decrypter.length();i++)  {
-            int c=mdp_a_decrypter.charAt(i)-13;
+
+            int c = mdp_a_decrypter.charAt(i);
+
+            if(c>=65 && c<=90){//lettre majuscule
+                c=(c-65-decalage+26)%26 +65;
+            }
+            else if(c>=97 && c<=122){//lettre minuscule
+                c=(c-97-decalage+26)%26 +97;
+            }
             mdp_decrypte=mdp_decrypte+(char)c;
         }
         return mdp_decrypte;

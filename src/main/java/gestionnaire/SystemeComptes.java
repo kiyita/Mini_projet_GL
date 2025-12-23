@@ -1,19 +1,15 @@
 package gestionnaire;
 
-import com.mysql.cj.conf.ConnectionUrlParser;
 import model.Client;
 import model.Personne;
 import model.Agent;
 
-import javax.xml.transform.Result;
 import java.sql.*;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Scanner;
 
 public class SystemeComptes {
@@ -71,58 +67,6 @@ public class SystemeComptes {
         }
     }
 
-    public static Personne connexion() {
-        //méthode pour la connexion des utilisateurs
-        System.out.println("Entrez votre identifiant client :");
-        String id_client = new java.util.Scanner(System.in).nextLine();
-        System.out.println("Entrez votre mot de passe:");
-        String mdp = new java.util.Scanner(System.in).nextLine();
-        
-        try {
-            Connection conn = GestionBDD.getConnection();
-            
-            // Chiffrer le mot de passe avant la comparaison
-            String mdp_chiffre = Personne.encrytper(mdp);
-            
-            // Requête pour vérifier l'identifiant et le mot de passe
-            String query = "SELECT id_personne, nom, prenom, adresse, telephone, mot_de_passe FROM personne WHERE id_personne = ? AND mot_de_passe = ?";
-            PreparedStatement stmt = conn.prepareStatement(query);
-            stmt.setString(1, id_client);
-            stmt.setString(2, mdp_chiffre);
-            
-            ResultSet rs = stmt.executeQuery();
-            
-            if (rs.next()) {
-                // Les identifiants sont valides
-                String nom = rs.getString("nom");
-                String prenom = rs.getString("prenom");
-                String adresse = rs.getString("adresse");
-                int telephone = rs.getInt("telephone");
-
-                System.out.println("Connexion réussie pour: " + id_client);
-                
-                // Déterminer si c'est un Client (C) ou un Agent (A) selon l'ID
-                if (id_client.startsWith("c")) {
-                    Client client = new Client(id_client, nom, prenom, adresse, telephone, mdp);
-                    GestionReservations.supprimer_reservation_impayee(client.getId_client());
-                    GestionReservations.verifier_paiement_acomptes(client.getId_client());
-                    return client;
-                } else {
-                    Agent agent = new Agent(id_client, nom, prenom, adresse, telephone, mdp);
-                    return agent;
-                }
-            } else {
-                System.out.println("Erreur : identifiant ou mot de passe incorrect");
-                return null;
-            }
-            
-        } catch (SQLException e) {
-            System.out.println("Erreur lors de la connexion à la base de données");
-            return null;
-        }
-
-    }
-
     public static String genererIdPersonne(String type_utilisateur) {
         //méthode pour générer un identifiant unique pour chaque utilisateur
         try {
@@ -137,7 +81,7 @@ public class SystemeComptes {
 
             ResultSet rs = stmt.executeQuery();
 
-            int maxNumber = 100; // Numéro de départ si aucun ID n'existe
+            int maxNumber = 1; // Numéro de départ si aucun ID n'existe
 
             if (rs.next()) {
                 String lastId = rs.getString("id_personne");
@@ -153,6 +97,60 @@ public class SystemeComptes {
             System.out.println("Erreur lors de la génération de l'identifiant");
             return null;
         }
+    }
+
+    // Méthode GUI pour déconnexion
+    public static boolean deconnexionGUI() {
+        //réinitialise la connexion en gros
+        return true;
+    }
+
+    // Méthode GUI pour afficher les réservations d'un client
+    public static ArrayList<model.Reservation> afficherReservationsGUI(String id_client) {
+        ArrayList<model.Reservation> reservations = new ArrayList<>();
+        try {
+            Connection conn = GestionBDD.getConnection();
+            
+            String query = "SELECT r.id_reservation, r.id_client, r.id_circuit, r.date_reservation, r.statut, " +
+                          "c.id_circuit, c.ville_depart, c.ville_arrivee, c.date_depart, c.prix_personne " +
+                          "FROM reservation r " +
+                          "JOIN circuit c ON r.id_circuit = c.id_circuit " +
+                          "WHERE r.id_client = ? " +
+                          "ORDER BY r.date_reservation DESC";
+            
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, id_client);
+            
+            ResultSet rs = stmt.executeQuery();
+            
+            while (rs.next()) {
+                int id_reservation = rs.getInt("id_reservation");
+                String id_circuit_str = rs.getString("id_circuit");
+                java.time.LocalDate date_reservation = rs.getDate("date_reservation").toLocalDate();
+                boolean statut = rs.getBoolean("statut");
+                
+                // Récupérer les infos du circuit
+                String ville_depart = rs.getString("ville_depart");
+                String ville_arrivee = rs.getString("ville_arrivee");
+                java.time.LocalDateTime date_depart = rs.getTimestamp("date_depart").toLocalDateTime();
+                int prix_personne = rs.getInt("prix_personne");
+                
+                // Créer l'objet Reservation
+                model.Ville v_depart = new model.Ville(ville_depart);
+                model.Ville v_arrivee = new model.Ville(ville_arrivee);
+                model.Circuit circuit = new model.Circuit(Integer.parseInt(id_circuit_str), v_depart, v_arrivee, 0, new ArrayList<>(), date_depart, date_depart, prix_personne);
+                
+                // Créer un Client minimal pour la Reservation
+                model.Client client = new model.Client(id_client, "", "", "", 0, "");
+                model.Reservation reservation = new model.Reservation(id_reservation, statut, circuit, client);
+                reservations.add(reservation);
+            }
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return reservations;
     }
 
     public static Personne inscriptionGUI(String nom, String prenom, String adresse, int telephone, String mdp, String type_utilisateur) {
@@ -195,150 +193,6 @@ public class SystemeComptes {
             return null;
         }
     }
-
-    public static Personne inscription() {
-        //méthode pour la création de compte utilisateur
-        System.out.println("Entrez votre nom :");
-        String nom = new java.util.Scanner(System.in).nextLine();
-
-        System.out.println("Entrez votre prenom :");
-        String prenom = new java.util.Scanner(System.in).nextLine();
-
-        System.out.println("Entrez votre adresse :");
-        String adresse = new java.util.Scanner(System.in).nextLine();
-
-        System.out.println("Entrez votre téléphone :");
-        int telephone = Integer.parseInt(new java.util.Scanner(System.in).nextLine());
-
-        System.out.println("Entrez un mot de passe :");
-        String mdp = new java.util.Scanner(System.in).nextLine();
-
-        System.out.println("Etes vous un client ou un agent ? (c/a)");
-        String type_utilisateur = new java.util.Scanner(System.in).nextLine();
-        
-        try {
-            Connection conn = GestionBDD.getConnection();
-            
-            // Chiffrer le mot de passe avant de l'insérer
-            String mdp_chiffre = Personne.encrytper(mdp);
-
-            // Générer un nouvel identifiant unique pour la personne
-            String id_personne = SystemeComptes.genererIdPersonne(type_utilisateur);
-
-            if (id_personne == null) {
-                System.out.println("Erreur : impossible de générer un identifiant");
-                return null;
-            }
-            System.out.println("Votre identifiant généré est : " + id_personne);
-            
-            // Requête pour insérer le nouvel utilisateur
-            String query = "INSERT INTO personne (id_personne, nom, prenom, adresse, telephone, mot_de_passe) VALUES (?, ?, ?, ?, ?, ?)";
-            PreparedStatement stmt = conn.prepareStatement(query);
-            stmt.setString(1, id_personne);
-            stmt.setString(2, nom);
-            stmt.setString(3, prenom);
-            stmt.setString(4, adresse);
-            stmt.setInt(5, telephone);
-            stmt.setString(6, mdp_chiffre);
-            
-            stmt.executeUpdate();
-            System.out.println("Inscription réussie pour: " + prenom + " " + nom);
-            System.out.println("Votre identifiant est: " + id_personne);
-            
-
-            if (type_utilisateur.equalsIgnoreCase("c")) {
-                // Créer et retourner un objet Client
-                Client client = new Client(id_personne, nom, prenom, adresse, telephone, mdp);
-                return client;
-            }
-            else {
-                // Créer et retourner un objet Agent
-                Agent agent = new Agent(id_personne, nom, prenom, adresse, telephone, mdp);
-                return agent;
-            }
-            
-        } catch (SQLException e) {
-            System.out.println("Erreur lors de la connexion à la base de données");
-            e.printStackTrace();
-            return null;
-        }
-    }
-
-    public static Personne deconnexion() {
-        //méthode pour la déconnexion des utilisateurs
-        System.out.println("Deconnexion effectuée");
-        return null;
-    }
-
-    public static void afficher_reservations(Personne p) {
-        //méthode pour afficher les réservations d'un utilisateur
-        if (p instanceof Client){
-            Client c = (Client) p;
-            //aller chercher dans la BDD dans la table Reservation toutes les occurences qui ont p pour clienttry {
-            try {
-                Connection conn = GestionBDD.getConnection();
-                String requete = "select * from Reservation where client = ? ;";
-                PreparedStatement ps = conn.prepareStatement(requete);
-                ps.setString(1, c.getId_client());
-                ResultSet rs=ps.executeQuery();
-
-                ArrayList<Integer> reservations_pas_payees = new ArrayList<Integer>();
-
-                ArrayList<String> dico_resultat = new ArrayList<String>();
-                while (rs.next()) {
-                    int id = rs.getInt("id_reservation");
-                    int statut = rs.getInt("statut");
-                    int id_circuit = rs.getInt("circuit");
-                    int nb_places_reservees = rs.getInt("nb_places_reservees");
-                    int reste_a_payer = rs.getInt("montant_restant");
-                    if(statut==1){
-                        dico_resultat.add("Reservation numero "+id+", circuit numéro "+id_circuit+" : déjà payée. Vous avez réservé " + nb_places_reservees+
-                                " places pour ce circuit.\n");
-                    }
-                    else{
-                        reservations_pas_payees.add(id);
-                        dico_resultat.add("Reservation numero "+id+", circuit numéro "+id_circuit+" : il reste "+reste_a_payer+" euros a payer. Vous avez réservé "
-                                +nb_places_reservees+" places pour ce circuit.\n");
-                    }
-
-                }
-
-                System.out.println(dico_resultat);
-                if(!reservations_pas_payees.isEmpty()){
-                    System.out.println("Voici donc les numéros des réservations que vous n'avez pas payé.\n" +
-                            reservations_pas_payees +
-                            "\nVoulez vous les payer maintenant ? \n" +
-                            "Si oui entrez le numéro de la réservation que vous voulez payer.\n" +
-                            "Si non, entrez 0.");
-
-                    Scanner scanner = new Scanner(System.in);
-                    int id_reserv = -1;
-
-                    while (id_reserv!=0 && !reservations_pas_payees.contains(id_reserv)) {
-                        if (scanner.hasNextInt()) {
-                            id_reserv = scanner.nextInt();
-                        } else {
-                            scanner.nextLine();
-                            System.out.println("Entrée invalide. Veuillez entrer un nombre.");
-                        }
-                    }
-                    if(id_reserv!=0){
-                        GestionReservations.paiement_restant(id_reserv);
-                    }
-
-
-                }
-            }
-            catch (SQLException e) {
-                System.out.println("Erreur  : "+ e.getMessage());
-            }
-        }
-        else{
-            System.out.println("Vous n'etes pas un client mais un Agent, vous n'etes pas cense pouvoir arriver la ");
-        }
-
-    }
-
 
 
     public static int mois() {
@@ -408,8 +262,6 @@ public class SystemeComptes {
             calculer_stats_utilisateurs();
         }
     }
-
-
 
     public static void calculer_stats_utilisateurs() {
         //méthode pour calculer les statistiques des utilisateurs

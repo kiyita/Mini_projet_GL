@@ -7,6 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import gestionnaire.GestionBDD;
+import gestionnaire.GestionCircuits;
 
 public class FenetreSuppressionCircuit extends JDialog {
     private JComboBox<String> comboCircuits;
@@ -76,29 +77,13 @@ public class FenetreSuppressionCircuit extends JDialog {
 
         int confirm = JOptionPane.showConfirmDialog(this, "Êtes-vous sûr de vouloir supprimer ce circuit?", "Confirmation", JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
-            try {
-                Connection conn = GestionBDD.getConnection();
-                
-                // Supprimer d'abord tous les déplacements journaliers associés au circuit
-                String deleteDeplacementsQuery = "DELETE FROM deplacementjournalier WHERE circuit_id_circuit = ?";
-                PreparedStatement deleteDeplacementsStmt = conn.prepareStatement(deleteDeplacementsQuery);
-                deleteDeplacementsStmt.setInt(1, id_circuit_selectionne);
-                deleteDeplacementsStmt.executeUpdate();
-                
-                // Puis supprimer le circuit
-                String deleteQuery = "DELETE FROM circuit WHERE id_circuit = ?";
-                PreparedStatement deleteStmt = conn.prepareStatement(deleteQuery);
-                deleteStmt.setInt(1, id_circuit_selectionne);
-                int rowsAffected = deleteStmt.executeUpdate();
-
-                if (rowsAffected > 0) {
-                    JOptionPane.showMessageDialog(this, "Circuit supprimé avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
-                    validee = true;
-                    setVisible(false);
-                }
-            } catch (SQLException e) {
+            // Appeler la méthode métier de GestionCircuits
+            if (GestionCircuits.suppression_circuitGUI(id_circuit_selectionne)) {
+                JOptionPane.showMessageDialog(this, "Circuit supprimé avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
+                validee = true;
+                setVisible(false);
+            } else {
                 JOptionPane.showMessageDialog(this, "Erreur lors de la suppression!", "Erreur", JOptionPane.ERROR_MESSAGE);
-                e.printStackTrace();
             }
         }
     }

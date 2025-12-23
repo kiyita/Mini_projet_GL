@@ -114,7 +114,7 @@ public static ArrayList<Circuit> filtrage_circuitsGUI(String date_depart, String
 
     // Méthode GUI pour créer un circuit
     public static boolean creation_circuitGUI(int nb_places, double prix_personne,
-                                              ArrayList<DeplacementJournalier> liste_deplacements) {
+        ArrayList<DeplacementJournalier> liste_deplacements) {
         try {
             Connection conn = GestionBDD.getConnection();
 
@@ -190,10 +190,11 @@ public static ArrayList<Circuit> filtrage_circuitsGUI(String date_depart, String
 
     // Méthode GUI pour modifier un déplacement d'un circuit
     public static boolean modification_circuitGUI(int id_circuit, int num_journee,
-                                                  DeplacementJournalier nouveau_deplacement) {
+        DeplacementJournalier nouveau_deplacement) {
         try {
             Connection conn = GestionBDD.getConnection();
 
+            // Mettre à jour la journée
             String updateQuery = "UPDATE deplacementjournalier SET heure_depart = ?, ville_depart = ?, " +
                     "heure_arrivee = ?, ville_arrivee = ? WHERE circuit_id_circuit = ? AND num_journee = ?";
             PreparedStatement stmt = conn.prepareStatement(updateQuery);
@@ -205,10 +206,165 @@ public static ArrayList<Circuit> filtrage_circuitsGUI(String date_depart, String
             stmt.setInt(6, num_journee);
 
             int rowsAffected = stmt.executeUpdate();
+            
+            // Si modification réussie, vérifier si c'est la première ou dernière journée
+            if (rowsAffected > 0) {
+                // Récupérer le nombre total de journées du circuit
+                String countQuery = "SELECT MAX(num_journee) as nb_journees FROM deplacementjournalier WHERE circuit_id_circuit = ?";
+                PreparedStatement countStmt = conn.prepareStatement(countQuery);
+                countStmt.setInt(1, id_circuit);
+                ResultSet rs = countStmt.executeQuery();
+                
+                int nb_journees = 0;
+                if (rs.next()) {
+                    nb_journees = rs.getInt("nb_journees");
+                }
+                
+                // Si c'est la première journée, mettre à jour le circuit (ville_depart, date_depart)
+                if (num_journee == 1) {
+                    String updateCircuitQuery = "UPDATE circuit SET ville_depart = ?, date_depart = ? WHERE id_circuit = ?";
+                    PreparedStatement updateCircuitStmt = conn.prepareStatement(updateCircuitQuery);
+                    updateCircuitStmt.setString(1, nouveau_deplacement.getVille_depart().getNom());
+                    updateCircuitStmt.setObject(2, nouveau_deplacement.getDate_depart());
+                    updateCircuitStmt.setInt(3, id_circuit);
+                    updateCircuitStmt.executeUpdate();
+                }
+                
+                // Si c'est la dernière journée, mettre à jour le circuit (ville_arrivee, date_arrivee)
+                if (num_journee == nb_journees) {
+                    String updateCircuitQuery = "UPDATE circuit SET ville_arrivee = ?, date_arrivee = ? WHERE id_circuit = ?";
+                    PreparedStatement updateCircuitStmt = conn.prepareStatement(updateCircuitQuery);
+                    updateCircuitStmt.setString(1, nouveau_deplacement.getVille_arrivee().getNom());
+                    updateCircuitStmt.setObject(2, nouveau_deplacement.getDate_arrivee());
+                    updateCircuitStmt.setInt(3, id_circuit);
+                    updateCircuitStmt.executeUpdate();
+                }
+            }
+            
             return rowsAffected > 0;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
+    }
+
+    // Méthode GUI pour créer une ville et son hôtel
+    public static Ville creation_villeGUI(String nom_ville, String pays, String nom_hotel, int nb_etoiles) {
+        try {
+            Connection conn = GestionBDD.getConnection();
+            
+            // Créer l'hôtel en base de données EN PREMIER (EXACT comme dans FenetreCreationHotel)
+            String queryHotel = "INSERT INTO hotel (nom_ville, nom_hotel, nb_etoiles) VALUES (?, ?, ?)";
+            PreparedStatement stmtHotel = conn.prepareStatement(queryHotel, PreparedStatement.RETURN_GENERATED_KEYS);
+            stmtHotel.setString(1, nom_ville);
+            stmtHotel.setString(2, nom_hotel);
+            stmtHotel.setInt(3, nb_etoiles);
+            stmtHotel.executeUpdate();
+
+            // Créer la ville en base de données APRÈS l'hôtel (clé étrangère)
+            String queryVille = "INSERT INTO ville (nom, pays, hotel_nom_ville) VALUES (?, ?, ?)";
+            PreparedStatement stmtVille = conn.prepareStatement(queryVille);
+            stmtVille.setString(1, nom_ville);
+            stmtVille.setString(2, pays);
+            stmtVille.setString(3, nom_ville);  // Doit être le nom_ville (nom de la ville) (clé étrangère vers hotel.nom_ville)
+            stmtVille.executeUpdate();
+
+            // Créer et retourner l'objet Ville
+            model.Hotel hotel = new model.Hotel(nom_ville, nom_hotel, nb_etoiles);
+            return new Ville(pays, hotel, nom_ville);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    // Méthode GUI pour vérifier et charger une ville
+    public static Ville verifierEtChargerVilleGUI(String nomVille) {
+        try {
+            Connection conn = GestionBDD.getConnection();
+            String checkQuery = "SELECT nom, pays, hotel_nom_ville FROM ville WHERE nom = ?";
+            PreparedStatement checkStmt = conn.prepareStatement(checkQuery);
+            checkStmt.setString(1, nomVille);
+            ResultSet rs = checkStmt.executeQuery();
+
+            if (rs.next()) {
+                // La ville existe, la charger
+                String pays_ville = rs.getString("pays");
+                String hotel_ville = rs.getString("hotel_nom_ville");
+                return new Ville(pays_ville, new model.Hotel(hotel_ville), nomVille);
+            } else {
+                // La ville n'existe pas
+                return null;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    // Méthode GUI pour récupérer tous les circuits
+    public static ArrayList<Circuit> obtenirTousLesCircuitsGUI() {
+        ArrayList<Circuit> circuits = new ArrayList<>();
+        try {
+            Connection conn = GestionBDD.getConnection();
+            String query = "SELECT id_circuit, ville_depart, ville_arrivee, date_depart, prix_personne FROM circuit ORDER BY date_depart";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                int id_circuit = rs.getInt("id_circuit");
+                String ville_depart = rs.getString("ville_depart");
+                String ville_arrivee = rs.getString("ville_arrivee");
+                LocalDateTime date_depart = rs.getTimestamp("date_depart").toLocalDateTime();
+                int prix_personne = rs.getInt("prix_personne");
+
+                Ville v_depart = new Ville(ville_depart);
+                Ville v_arrivee = new Ville(ville_arrivee);
+                
+                Circuit circuit = new Circuit(id_circuit, v_depart, v_arrivee, 0, new ArrayList<>(), date_depart, date_depart, prix_personne);
+                circuits.add(circuit);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return circuits;
+    }
+
+    // Méthode GUI pour récupérer les journées d'un circuit
+    public static ArrayList<Integer> obtenirJourneesCircuitGUI(int id_circuit) {
+        ArrayList<Integer> journees = new ArrayList<>();
+        try {
+            Connection conn = GestionBDD.getConnection();
+            String query = "SELECT num_journee FROM deplacementjournalier WHERE circuit_id_circuit = ? ORDER BY num_journee";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setInt(1, id_circuit);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                journees.add(rs.getInt("num_journee"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return journees;
+    }
+
+    // Méthode GUI pour récupérer la date d'une journée d'un circuit
+    public static java.time.LocalDate obtenirDateJourneeGUI(int id_circuit, int num_journee) {
+        try {
+            Connection conn = GestionBDD.getConnection();
+            String query = "SELECT DATE(heure_depart) as date_journee FROM deplacementjournalier WHERE circuit_id_circuit = ? AND num_journee = ? LIMIT 1";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setInt(1, id_circuit);
+            stmt.setInt(2, num_journee);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getDate("date_journee").toLocalDate();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return java.time.LocalDate.now(); // Retourner la date du jour par défaut
     }
 }

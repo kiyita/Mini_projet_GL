@@ -2,13 +2,10 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.time.LocalDate;
-import gestionnaire.GestionBDD;
+import java.util.ArrayList;
 import gestionnaire.GestionCircuits;
+import model.Circuit;
 import model.DeplacementJournalier;
 
 public class FenetreModificationCircuit extends JDialog {
@@ -60,36 +57,19 @@ public class FenetreModificationCircuit extends JDialog {
     }
 
     private void chargerCircuits() {
-        try {
-            Connection conn = GestionBDD.getConnection();
-            String query = "SELECT id_circuit, ville_depart, ville_arrivee, date_depart, prix_personne FROM circuit ORDER BY date_depart";
-            PreparedStatement stmt = conn.prepareStatement(query);
-            ResultSet rs = stmt.executeQuery();
-
-            while (rs.next()) {
-                String item = "ID: " + rs.getInt("id_circuit") + " | " +
-                        rs.getString("ville_depart") + " -> " + rs.getString("ville_arrivee");
-                comboCircuits.addItem(item);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        ArrayList<Circuit> circuits = GestionCircuits.obtenirTousLesCircuitsGUI();
+        for (Circuit circuit : circuits) {
+            String item = "ID: " + circuit.getId_circuit() + " | " +
+                    circuit.getVille_depart().getNom() + " -> " + circuit.getVille_arrivee().getNom();
+            comboCircuits.addItem(item);
         }
     }
 
     private void chargerJournees() {
         comboJournees.removeAllItems();
-        try {
-            Connection conn = GestionBDD.getConnection();
-            String query = "SELECT num_journee FROM deplacementjournalier WHERE circuit_id_circuit = ? ORDER BY num_journee";
-            PreparedStatement stmt = conn.prepareStatement(query);
-            stmt.setInt(1, id_circuit_selectionne);
-            ResultSet rs = stmt.executeQuery();
-
-            while (rs.next()) {
-                comboJournees.addItem("Journée " + rs.getInt("num_journee"));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        ArrayList<Integer> journees = GestionCircuits.obtenirJourneesCircuitGUI(id_circuit_selectionne);
+        for (Integer journee : journees) {
+            comboJournees.addItem("Journée " + journee);
         }
     }
 
@@ -100,9 +80,12 @@ public class FenetreModificationCircuit extends JDialog {
         }
 
         int num_journee_selectionnee = comboJournees.getSelectedIndex() + 1;
+        
+        // Récupérer la date de la journée depuis la base de données
+        LocalDate date_journee = GestionCircuits.obtenirDateJourneeGUI(id_circuit_selectionne, num_journee_selectionnee);
 
         // Ouvrir un dialog pour modifier la journée
-        FenetreCreationJournee dialogModifJournee = new FenetreCreationJournee(this, num_journee_selectionnee, null);
+        FenetreCreationJournee dialogModifJournee = new FenetreCreationJournee(this, num_journee_selectionnee, date_journee);
         if (dialogModifJournee.estValidee()) {
             DeplacementJournalier nouveauDeplacement = dialogModifJournee.getDeplacementCreee();
 

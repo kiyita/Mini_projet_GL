@@ -2,12 +2,9 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import gestionnaire.GestionBDD;
+import java.util.ArrayList;
 import gestionnaire.GestionCircuits;
+import model.Circuit;
 
 public class FenetreSuppressionCircuit extends JDialog {
     private JComboBox<String> comboCircuits;
@@ -52,20 +49,12 @@ public class FenetreSuppressionCircuit extends JDialog {
     }
 
     private void chargerCircuits() {
-        try {
-            Connection conn = GestionBDD.getConnection();
-            String query = "SELECT id_circuit, ville_depart, ville_arrivee, date_depart, prix_personne FROM circuit ORDER BY date_depart";
-            PreparedStatement stmt = conn.prepareStatement(query);
-            ResultSet rs = stmt.executeQuery();
-
-            while (rs.next()) {
-                String item = "ID: " + rs.getInt("id_circuit") + " | " +
-                        rs.getString("ville_depart") + " -> " + rs.getString("ville_arrivee") +
-                        " | Départ: " + rs.getString("date_depart") + " | Prix: " + rs.getInt("prix_personne") + "€";
-                comboCircuits.addItem(item);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        ArrayList<Circuit> circuits = GestionCircuits.obtenirTousLesCircuitsGUI();
+        for (Circuit circuit : circuits) {
+            String item = "ID: " + circuit.getId_circuit() + " | " +
+                    circuit.getVille_depart().getNom() + " -> " + circuit.getVille_arrivee().getNom() +
+                    " | Départ: " + circuit.getDate_depart() + " | Prix: " + circuit.getPrix_personne() + "€";
+            comboCircuits.addItem(item);
         }
     }
 

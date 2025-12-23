@@ -111,11 +111,11 @@ public class SystemeComptes {
         try {
             Connection conn = GestionBDD.getConnection();
             
-            String query = "SELECT r.id_reservation, r.id_client, r.id_circuit, r.date_reservation, r.statut, " +
+            String query = "SELECT r.id_reservation, r.client, r.circuit, r.date_reservation, r.statut, " +
                           "c.id_circuit, c.ville_depart, c.ville_arrivee, c.date_depart, c.prix_personne " +
                           "FROM reservation r " +
-                          "JOIN circuit c ON r.id_circuit = c.id_circuit " +
-                          "WHERE r.id_client = ? " +
+                          "JOIN circuit c ON r.circuit = c.id_circuit " +
+                          "WHERE r.client = ? " +
                           "ORDER BY r.date_reservation DESC";
             
             PreparedStatement stmt = conn.prepareStatement(query);
@@ -125,7 +125,7 @@ public class SystemeComptes {
             
             while (rs.next()) {
                 int id_reservation = rs.getInt("id_reservation");
-                String id_circuit_str = rs.getString("id_circuit");
+                String id_circuit_str = rs.getString("circuit");
                 java.time.LocalDate date_reservation = rs.getDate("date_reservation").toLocalDate();
                 boolean statut = rs.getBoolean("statut");
                 

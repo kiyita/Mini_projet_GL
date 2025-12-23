@@ -223,7 +223,6 @@ public class FenetrePrincipale extends JFrame {
     
     // Mettre à jour l'affichage en fonction de l'utilisateur connecté
     private void mettreAJourAffichageUtilisateur() {
-        panelReservations = null;  // Réinitialiser le panel réservations
         if (utilisateurConnecte == null) {
             labelUtilisateur.setText("Non connecté");
             sousTitre.setText("Non connecté");

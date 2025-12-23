@@ -13,16 +13,16 @@ import java.util.Scanner;
 import model.Client;
 import model.Agent;
 
+import javax.swing.*;
+
 public class Main {
     // Va gérer tout ce qui est accueil et choix par l'utilisateur pour appeler les méthodes
     // liées aux autres classes par la suite
 
     public static void main(String[] args) {
-        Personne est_connecte = null;
-        accueil();
-        int choix = propositions_accueil(est_connecte);
-        choix_utilisateur(choix, est_connecte);
-    }
+    // Lancer l'interface graphique au lieu du menu texte
+    SwingUtilities.invokeLater(() -> new view.FenetrePrincipale());
+}
 
     public static void accueil() {
         System.out.println("============================================");

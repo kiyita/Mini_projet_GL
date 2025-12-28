@@ -5,6 +5,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.ArrayList;
 import gestionnaire.SystemeComptes;
+import gestionnaire.GestionReservations;
 import model.Reservation;
 import model.Client;
 
@@ -12,6 +13,7 @@ public class FenetreReservations extends JPanel {
     private FenetrePrincipale fenetrePrincipale;
     private JTable tableReservations;
     private ArrayList<Reservation> reservations;
+    private JButton btnPayer;
 
     public FenetreReservations(FenetrePrincipale fenetrePrincipale) {
         this.fenetrePrincipale = fenetrePrincipale;
@@ -40,6 +42,9 @@ public class FenetreReservations extends JPanel {
         tableReservations = new JTable(modele);
         tableReservations.setFont(new Font("Arial", Font.PLAIN, 12));
         
+        // Ajouter un listener pour la sélection
+        tableReservations.getSelectionModel().addListSelectionListener(e -> mettreAJourBoutonPayer());
+        
         JScrollPane scrollPane = new JScrollPane(tableReservations);
         add(scrollPane, BorderLayout.CENTER);
         
@@ -48,13 +53,14 @@ public class FenetreReservations extends JPanel {
         panelBoutons.setBackground(new Color(240, 248, 255));
         
         JButton btnActualiser = new JButton("Actualiser");
-        JButton btnPayer = new JButton("Payer acompte");
+        btnPayer = new JButton("Payer acompte");
+        btnPayer.setEnabled(false);  // Désactiver au départ
         JButton btnAnnuler = new JButton("Annuler réservation");
         JButton btnRetour = new JButton("Retour");
         
         btnActualiser.addActionListener(e -> chargerReservations());
-        btnPayer.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction paiement non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
-        btnAnnuler.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction annulation non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnPayer.addActionListener(e -> payerAcompte());
+        btnAnnuler.addActionListener(e -> annulerReservation());
         btnRetour.addActionListener(e -> fenetrePrincipale.afficherPanel("ACCUEIL"));
         
         panelBoutons.add(btnActualiser);
@@ -91,6 +97,57 @@ public class FenetreReservations extends JPanel {
             }
         } else {
             modele.setRowCount(0);
+        }
+    }
+    
+    private void mettreAJourBoutonPayer() {
+        int selectedRow = tableReservations.getSelectedRow();
+        if (selectedRow >= 0 && selectedRow < reservations.size()) {
+            Reservation reservation = reservations.get(selectedRow);
+            // Activer le bouton si la réservation n'est pas complètement payée
+            btnPayer.setEnabled(!reservation.getStatut());
+        } else {
+            btnPayer.setEnabled(false);
+        }
+    }
+    
+    private void payerAcompte() {
+        int selectedRow = tableReservations.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Veuillez sélectionner une réservation", "Erreur", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        Reservation reservation = reservations.get(selectedRow);
+        
+        // Vérifier si la réservation est déjà complètement payée
+        if (reservation.getStatut()) {
+            JOptionPane.showMessageDialog(this, "Cette réservation est déjà complètement payée !", "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        
+        // Appeler la méthode de paiement du reste
+        boolean succes = GestionReservations.paiement_restantGUI(reservation.getNum_reservation());
+        
+        if (succes) {
+            chargerReservations();
+        }
+    }
+    
+    private void annulerReservation() {
+        int selectedRow = tableReservations.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Veuillez sélectionner une réservation à annuler", "Erreur", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        Reservation reservation = reservations.get(selectedRow);
+        
+        // Appeler la méthode d'annulation du gestionnaire
+        boolean succes = GestionReservations.annuler_reservationGUI(reservation.getNum_reservation());
+        
+        if (succes) {
+            chargerReservations();
         }
     }
 }

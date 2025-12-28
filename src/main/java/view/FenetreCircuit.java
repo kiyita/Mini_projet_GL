@@ -4,7 +4,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 import gestionnaire.GestionCircuits;
+import gestionnaire.GestionReservations;
 import model.Circuit;
+import model.Personne;
+import model.Client;
 
 public class FenetreCircuit extends JPanel {
     private FenetrePrincipale fenetrePrincipale;
@@ -18,6 +21,7 @@ public class FenetreCircuit extends JPanel {
     private JList<String> listeCircuits;
     private JTextArea areaDetails;
     private ArrayList<Circuit> circuitsResultats;
+    private JButton btnReserver;
 
     public FenetreCircuit(FenetrePrincipale fenetrePrincipale) {
         this.fenetrePrincipale = fenetrePrincipale;
@@ -76,7 +80,10 @@ public class FenetreCircuit extends JPanel {
         // Liste des circuits
         listeCircuits = new JList<>();
         listeCircuits.setFont(new Font("Arial", Font.PLAIN, 12));
-        listeCircuits.addListSelectionListener(e -> afficherDetailsCircuitSelectionne());
+        listeCircuits.addListSelectionListener(e -> {
+            afficherDetailsCircuitSelectionne();
+            mettreAJourBoutonReserver();
+        });
         JScrollPane scrollListe = new JScrollPane(listeCircuits);
         panelGauche.add(scrollListe, BorderLayout.CENTER);
         
@@ -99,16 +106,20 @@ public class FenetreCircuit extends JPanel {
         JButton btnRechercher = new JButton("Rechercher");
         JButton btnReinitialiser = new JButton("Réinitialiser");
         JButton btnVoirDetails = new JButton("Voir les détails complets");
+        btnReserver = new JButton("Réserver");
+        btnReserver.setVisible(false);  // Masquer au départ
         JButton btnRetour = new JButton("Retour");
         
         btnRechercher.addActionListener(e -> effectuerRecherche());
         btnReinitialiser.addActionListener(e -> reinitialiserFiltres());
         btnVoirDetails.addActionListener(e -> ouvrirDetailsComplets());
+        btnReserver.addActionListener(e -> reserverCircuit());
         btnRetour.addActionListener(e -> fenetrePrincipale.afficherPanel("ACCUEIL"));
         
         panelBoutons.add(btnRechercher);
         panelBoutons.add(btnReinitialiser);
         panelBoutons.add(btnVoirDetails);
+        panelBoutons.add(btnReserver);
         panelBoutons.add(btnRetour);
         add(panelBoutons, BorderLayout.SOUTH);
     }
@@ -178,6 +189,45 @@ public class FenetreCircuit extends JPanel {
             sb.append("Prix par personne: ").append(c.getPrix_personne()).append("€\n");
             sb.append("Nombre de journées: ").append(c.getSuite_deplacements().size()).append("\n");
             areaDetails.setText(sb.toString());
+        }
+    }
+    
+    private void mettreAJourBoutonReserver() {
+        int selectedIndex = listeCircuits.getSelectedIndex();
+        btnReserver.setVisible(selectedIndex >= 0);
+    }
+    
+    private void reserverCircuit() {
+        int selectedIndex = listeCircuits.getSelectedIndex();
+        if (selectedIndex >= 0 && selectedIndex < circuitsResultats.size()) {
+            // Vérifier si l'utilisateur est connecté
+            Personne utilisateur = fenetrePrincipale.getUtilisateur();
+            if (utilisateur == null) {
+                int option = JOptionPane.showConfirmDialog(this, 
+                    "Vous devez être connecté pour réserver un circuit.\nVoulez-vous vous connecter ?", 
+                    "Connexion requise", 
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.INFORMATION_MESSAGE);
+                if (option == JOptionPane.YES_OPTION) {
+                    fenetrePrincipale.afficherPanel("CONNEXION");
+                }
+                return;
+            }
+            
+            // Vérifier que l'utilisateur est un Client (pas un Agent)
+            if (!(utilisateur instanceof Client)) {
+                JOptionPane.showMessageDialog(this, 
+                    "Vous devez être connecté en tant que client pour réserver un circuit.\n" +
+                    "Veuillez vous déconnecter et vous reconnecter avec un compte client.", 
+                    "Accès refusé", 
+                    JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            
+            // L'utilisateur est un client connecté, ouvrir la fenêtre de réservation
+            Circuit circuitSelectionne = circuitsResultats.get(selectedIndex);
+            FenetreReservationCircuit fenetre = new FenetreReservationCircuit((JFrame) SwingUtilities.getWindowAncestor(this), utilisateur, circuitSelectionne);
+            fenetre.setVisible(true);
         }
     }
     

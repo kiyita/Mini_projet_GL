@@ -128,7 +128,7 @@ public class FenetrePrincipale extends JFrame {
         btnCreer.addActionListener(e -> ouvrirCreationCircuit());
         btnModifier.addActionListener(e -> ouvrirModificationCircuit());
         btnSupprimer.addActionListener(e -> ouvrirSuppressionCircuit());
-        btnStats.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnStats.addActionListener(e -> ouvrirStatistiques());
         btnQuitter.addActionListener(e -> System.exit(0));
 
         panelBoutons.add(btnCircuits);
@@ -153,19 +153,16 @@ public class FenetrePrincipale extends JFrame {
         JButton btnCircuits = new JButton("Rechercher un circuit");
         JButton btnDeconnexion = new JButton("Se déconnecter");
         JButton btnReservations = new JButton("Voir mes réservations");
-        JButton btnPayer = new JButton("Payer un acompte en cours");
         JButton btnQuitter = new JButton("Quitter l'application");
 
         btnCircuits.addActionListener(e -> afficherPanel("CIRCUITS"));
         btnDeconnexion.addActionListener(e -> deconnecter());
         btnReservations.addActionListener(e -> ouvrirReservations());
-        btnPayer.addActionListener(e -> ouvrirReservations());
         btnQuitter.addActionListener(e -> System.exit(0));
 
         panelBoutons.add(btnCircuits);
         panelBoutons.add(btnDeconnexion);
         panelBoutons.add(btnReservations);
-        panelBoutons.add(btnPayer);
         panelBoutons.add(btnQuitter);
         
         panelBoutons.revalidate();
@@ -187,6 +184,12 @@ public class FenetrePrincipale extends JFrame {
     // Ouvrir la suppression de circuit
     private void ouvrirSuppressionCircuit() {
         FenetreSuppressionCircuit dialog = new FenetreSuppressionCircuit(this);
+        dialog.setVisible(true);
+    }
+    
+    // Ouvrir les statistiques
+    private void ouvrirStatistiques() {
+        FenetreStatistiques dialog = new FenetreStatistiques(this, this);
         dialog.setVisible(true);
     }
     

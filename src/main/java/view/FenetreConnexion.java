@@ -3,6 +3,7 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 import gestionnaire.SystemeComptes;
+import gestionnaire.GestionReservations;
 import model.Personne;
 import model.Client;
 import model.Agent;
@@ -73,6 +74,14 @@ public class FenetreConnexion extends JPanel {
             if (utilisateur != null) {
                 fenetrePrincipale.setUtilisateur(utilisateur);
                 JOptionPane.showMessageDialog(this, "Connexion réussie!", "Succès", JOptionPane.INFORMATION_MESSAGE);
+                
+                // Si c'est un client, vérifier et supprimer les réservations impayées
+                if (utilisateur instanceof Client) {
+                    Client client = (Client) utilisateur;
+                    GestionReservations.supprimer_reservation_impayeeGUI(client.getId_client());
+                    GestionReservations.verifier_paiement_acomptesGUI(client.getId_client());
+                }
+                
                 fenetrePrincipale.afficherPanel("ACCUEIL");
             } else {
                 JOptionPane.showMessageDialog(this, "Identifiants incorrects!", "Erreur", JOptionPane.ERROR_MESSAGE);

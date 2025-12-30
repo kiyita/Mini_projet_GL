@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.Objects;
 
 public class Reservation {
@@ -14,8 +15,24 @@ public class Reservation {
         this.num_reservation = num_reservation;
         this.statut = statut;
         this.circuit = circuit;
-        this.client=client;
+        this.client = client;
         date_reservation = LocalDateTime.now();
+    }
+
+    public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client, LocalDateTime date_reservation) {
+        this.num_reservation = num_reservation;
+        this.statut = statut;
+        this.circuit = circuit;
+        this.client = client;
+        this.date_reservation = date_reservation;
+    }
+
+    public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client, LocalDate date_reservation) {
+        this.num_reservation = num_reservation;
+        this.statut = statut;
+        this.circuit = circuit;
+        this.client = client;
+        this.date_reservation = date_reservation.atStartOfDay();
     }
 
     //SETTERS

@@ -5,6 +5,7 @@ import java.awt.*;
 import model.Personne;
 import model.Client;
 import model.Agent;
+import gestionnaire.SystemeComptes;
 
 public class FenetrePrincipale extends JFrame {
     private CardLayout cardLayout;
@@ -14,6 +15,7 @@ public class FenetrePrincipale extends JFrame {
     private JLabel sousTitre;
     private JPanel panelBoutons;
     private JPanel panelAccueil;
+    private FenetreReservations panelReservations;
     
     public FenetrePrincipale() {
         setTitle("YuumiTour Operator");
@@ -34,6 +36,8 @@ public class FenetrePrincipale extends JFrame {
         panelContainer.add(panelInscription, "INSCRIPTION");
         FenetreCircuit panelCircuits = new FenetreCircuit(this);
         panelContainer.add(panelCircuits, "CIRCUITS");
+        panelReservations = new FenetreReservations(this);
+        panelContainer.add(panelReservations, "RESERVATIONS");
         
         add(panelContainer);
         
@@ -71,7 +75,7 @@ public class FenetrePrincipale extends JFrame {
         panelTitre.add(sousTitre);
         panel.add(panelTitre, BorderLayout.PAGE_START);
 
-        // Container pour les boutons (sera mis à jour dynamiquement)
+        // Container pour les boutons
         panelBoutons = new JPanel();
         panel.add(panelBoutons, BorderLayout.CENTER);
 
@@ -124,7 +128,7 @@ public class FenetrePrincipale extends JFrame {
         btnCreer.addActionListener(e -> ouvrirCreationCircuit());
         btnModifier.addActionListener(e -> ouvrirModificationCircuit());
         btnSupprimer.addActionListener(e -> ouvrirSuppressionCircuit());
-        btnStats.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnStats.addActionListener(e -> ouvrirStatistiques());
         btnQuitter.addActionListener(e -> System.exit(0));
 
         panelBoutons.add(btnCircuits);
@@ -149,41 +153,54 @@ public class FenetrePrincipale extends JFrame {
         JButton btnCircuits = new JButton("Rechercher un circuit");
         JButton btnDeconnexion = new JButton("Se déconnecter");
         JButton btnReservations = new JButton("Voir mes réservations");
-        JButton btnPayer = new JButton("Payer un acompte en cours");
         JButton btnQuitter = new JButton("Quitter l'application");
 
         btnCircuits.addActionListener(e -> afficherPanel("CIRCUITS"));
         btnDeconnexion.addActionListener(e -> deconnecter());
-        btnReservations.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
-        btnPayer.addActionListener(e -> JOptionPane.showMessageDialog(this, "Fonction non implémentée", "Info", JOptionPane.INFORMATION_MESSAGE));
+        btnReservations.addActionListener(e -> ouvrirReservations());
         btnQuitter.addActionListener(e -> System.exit(0));
 
         panelBoutons.add(btnCircuits);
         panelBoutons.add(btnDeconnexion);
         panelBoutons.add(btnReservations);
-        panelBoutons.add(btnPayer);
         panelBoutons.add(btnQuitter);
         
         panelBoutons.revalidate();
         panelBoutons.repaint();
     }
     
-    // Ouvrir le dialog de création de circuit
+    // Ouvrir la création de circuit
     private void ouvrirCreationCircuit() {
         FenetreCreationCircuit dialog = new FenetreCreationCircuit(this);
         dialog.setVisible(true);
     }
     
-    // Ouvrir le dialog de modification de circuit
+    // Ouvrir la modification de circuit
     private void ouvrirModificationCircuit() {
         FenetreModificationCircuit dialog = new FenetreModificationCircuit(this);
         dialog.setVisible(true);
     }
     
-    // Ouvrir le dialog de suppression de circuit
+    // Ouvrir la suppression de circuit
     private void ouvrirSuppressionCircuit() {
         FenetreSuppressionCircuit dialog = new FenetreSuppressionCircuit(this);
         dialog.setVisible(true);
+    }
+    
+    // Ouvrir les statistiques
+    private void ouvrirStatistiques() {
+        FenetreStatistiques dialog = new FenetreStatistiques(this, this);
+        dialog.setVisible(true);
+    }
+    
+    // Ouvrir les réservations
+    private void ouvrirReservations() {
+        if (utilisateurConnecte instanceof Client) {
+            panelReservations.chargerReservations();
+            afficherPanel("RESERVATIONS");
+        } else {
+            JOptionPane.showMessageDialog(this, "Vous devez être client pour accéder à vos réservations!", "Erreur", JOptionPane.ERROR_MESSAGE);
+        }
     }
     
     // Méthode pour afficher un panel spécifique
@@ -228,6 +245,8 @@ public class FenetrePrincipale extends JFrame {
     
     // Déconnecter l'utilisateur
     private void deconnecter() {
+        // Appeler la méthode métier de SystemeComptes
+        SystemeComptes.deconnexionGUI();
         utilisateurConnecte = null;
         mettreAJourAffichageUtilisateur();
         afficherPanel("ACCUEIL");

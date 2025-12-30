@@ -2,12 +2,8 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import gestionnaire.GestionBDD;
+import gestionnaire.GestionCircuits;
 import model.Ville;
-import model.Hotel;
 
 public class FenetreCreationVille extends JDialog {
     private JTextField champNom;
@@ -70,35 +66,18 @@ public class FenetreCreationVille extends JDialog {
             String nom_hotel = champNomHotel.getText().trim();
             int etoiles = Integer.parseInt(champNbEtoiles.getText().trim());
 
-            Connection conn = GestionBDD.getConnection();
+            // Appeler la méthode métier de GestionCircuits
+            villeCreee = GestionCircuits.creation_villeGUI(nom_ville, pays, nom_hotel, etoiles);
             
-            // Créer l'hôtel en base de données EN PREMIER (EXACT comme dans FenetreCreationHotel)
-            String queryHotel = "INSERT INTO hotel (nom_ville, nom_hotel, nb_etoiles) VALUES (?, ?, ?)";
-            PreparedStatement stmtHotel = conn.prepareStatement(queryHotel, PreparedStatement.RETURN_GENERATED_KEYS);
-            stmtHotel.setString(1, nom_ville);
-            stmtHotel.setString(2, nom_hotel);
-            stmtHotel.setInt(3, etoiles);
-            stmtHotel.executeUpdate();
-
-            // Créer la ville en base de données APRÈS l'hôtel (clé étrangère)
-            String queryVille = "INSERT INTO ville (nom, pays, hotel_nom_ville) VALUES (?, ?, ?)";
-            PreparedStatement stmtVille = conn.prepareStatement(queryVille);
-            stmtVille.setString(1, nom_ville);
-            stmtVille.setString(2, pays);
-            stmtVille.setString(3, nom_ville);  // Doit être le nom_ville (clé étrangère vers hotel.nom_ville)
-            stmtVille.executeUpdate();
-
-            // Créer l'objet Ville
-            Hotel hotel = new Hotel(nom_ville, nom_hotel, etoiles);
-            villeCreee = new Ville(pays, hotel, nom_ville);
-            validee = true;
-            JOptionPane.showMessageDialog(this, "Ville et hôtel créés avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
-            setVisible(false);
+            if (villeCreee != null) {
+                validee = true;
+                JOptionPane.showMessageDialog(this, "Ville et hôtel créés avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
+                setVisible(false);
+            } else {
+                JOptionPane.showMessageDialog(this, "Erreur lors de la création de la ville/hôtel!", "Erreur", JOptionPane.ERROR_MESSAGE);
+            }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Le nombre d'étoiles doit être un nombre entier!", "Erreur", JOptionPane.ERROR_MESSAGE);
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Erreur lors de la création de la ville/hôtel: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
         }
     }
 

@@ -2,18 +2,13 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import gestionnaire.GestionBDD;
+import gestionnaire.GestionCircuits;
 import model.DeplacementJournalier;
 import model.Ville;
-import model.Hotel;
 
 public class FenetreCreationJournee extends JDialog {
     private JTextField champVilleDepart;
@@ -108,38 +103,26 @@ public class FenetreCreationJournee extends JDialog {
     }
 
     private Ville verifierEtChargerVille(String nomVille) {
-        try {
-            Connection conn = GestionBDD.getConnection();
-            String checkQuery = "SELECT nom, pays, hotel_nom_ville FROM ville WHERE nom = ?";
-            PreparedStatement checkStmt = conn.prepareStatement(checkQuery);
-            checkStmt.setString(1, nomVille);
-            ResultSet rs = checkStmt.executeQuery();
-
-            if (!rs.next()) {
-                // La ville n'existe pas, proposer la création
-                int choix = JOptionPane.showConfirmDialog(this, 
-                    "La ville '" + nomVille + "' n'existe pas.\nVoulez-vous la créer?",
-                    "Ville non trouvée", JOptionPane.YES_NO_OPTION);
-                
-                if (choix == JOptionPane.YES_OPTION) {
-                    // Créer la ville via un dialog
-                    FenetreCreationVille dialogVille = new FenetreCreationVille(this);
-                    // Pré-remplir le nom de la ville
-                    dialogVille.setNomVille(nomVille);
-                    return dialogVille.getVilleCreee();
-                } else {
-                    return null; // Annulation
-                }
+        // Appeler la méthode métier de GestionCircuits
+        Ville ville = GestionCircuits.verifierEtChargerVilleGUI(nomVille);
+        
+        if (ville == null) {
+            // La ville n'existe pas, proposer la création
+            int choix = JOptionPane.showConfirmDialog(this, 
+                "La ville '" + nomVille + "' n'existe pas.\nVoulez-vous la créer?",
+                "Ville non trouvée", JOptionPane.YES_NO_OPTION);
+            
+            if (choix == JOptionPane.YES_OPTION) {
+                // Créer la ville via un dialog
+                FenetreCreationVille dialogVille = new FenetreCreationVille(this);
+                // Pré-remplir le nom de la ville
+                dialogVille.setNomVille(nomVille);
+                return dialogVille.getVilleCreee();
             } else {
-                // La ville existe, la charger (EXACT comme dans creation_journee())
-                String pays_ville = rs.getString("pays");
-                String hotel_ville = rs.getString("hotel_nom_ville");
-                return new Ville(pays_ville, new Hotel(hotel_ville), nomVille);
+                return null; // Annulation
             }
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Erreur lors de la vérification de la ville: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
-            return null;
+        } else {
+            return ville;
         }
     }
 

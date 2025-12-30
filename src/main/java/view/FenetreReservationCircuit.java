@@ -1,0 +1,78 @@
+package view;
+
+import javax.swing.*;
+import java.awt.*;
+import gestionnaire.GestionReservations;
+import model.Client;
+import model.Circuit;
+import model.Personne;
+
+public class FenetreReservationCircuit extends JDialog {
+    private Personne utilisateur;
+    private Circuit circuit;
+    private JLabel labelCircuit;
+    private JLabel labelPlacesDisponibles;
+    private JLabel labelPrix;
+
+    public FenetreReservationCircuit(JFrame parent, Personne utilisateur, Circuit circuit) {
+        super(parent, "Réserver un circuit", true);
+        this.utilisateur = utilisateur;
+        this.circuit = circuit;
+        setSize(500, 300);
+        setLocationRelativeTo(parent);
+        creerInterface();
+    }
+
+    private void creerInterface() {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
+        // Panneau d'informations sur le circuit
+        JPanel panelInfo = new JPanel(new GridLayout(4, 1, 10, 10));
+        panelInfo.setBorder(BorderFactory.createTitledBorder("Détails du circuit"));
+
+        labelCircuit = new JLabel("Circuit : " + circuit.getVille_depart().getNom() + " → " + circuit.getVille_arrivee().getNom());
+        labelCircuit.setFont(new Font("Arial", Font.BOLD, 14));
+
+        JLabel labelDates = new JLabel("Dates : " + circuit.getDate_depart() + " à " + circuit.getDate_arrivee());
+        labelDates.setFont(new Font("Arial", Font.PLAIN, 12));
+
+        labelPlacesDisponibles = new JLabel("Places disponibles : " + circuit.getNb_place());
+        labelPlacesDisponibles.setFont(new Font("Arial", Font.PLAIN, 12));
+
+        labelPrix = new JLabel("Prix par personne : " + circuit.getPrix_personne() + "€");
+        labelPrix.setFont(new Font("Arial", Font.PLAIN, 12));
+
+        panelInfo.add(labelCircuit);
+        panelInfo.add(labelDates);
+        panelInfo.add(labelPlacesDisponibles);
+        panelInfo.add(labelPrix);
+
+        panel.add(panelInfo, BorderLayout.NORTH);
+
+        // Panneau des boutons
+        JPanel panelBoutons = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
+        
+        JButton btnConfirmerReservation = new JButton("Confirmer la réservation");
+        JButton btnAnnuler = new JButton("Annuler");
+
+        btnConfirmerReservation.addActionListener(e -> confirmerReservation());
+        btnAnnuler.addActionListener(e -> dispose());
+
+        panelBoutons.add(btnConfirmerReservation);
+        panelBoutons.add(btnAnnuler);
+
+        panel.add(panelBoutons, BorderLayout.SOUTH);
+
+        add(panel);
+    }
+
+    private void confirmerReservation() {
+        // Appeler la méthode GUI de GestionReservations
+        boolean succes = GestionReservations.procedure_reservationGUI(utilisateur, circuit.getId_circuit());
+        
+        if (succes) {
+            dispose();
+        }
+    }
+}

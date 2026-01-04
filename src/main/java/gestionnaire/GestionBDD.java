@@ -35,7 +35,7 @@ public class GestionBDD {
             connexion = null;
         }
     }
-
+/*
     //base de donnees speciale pour effectuer les tests
     public static Connection getConnectionTest() throws SQLException {
         if (connexionTest == null || connexionTest.isClosed()) {
@@ -49,6 +49,6 @@ public class GestionBDD {
             connexionTest.close();
             connexionTest = null;
         }
-    }
+    }*/
 
 }

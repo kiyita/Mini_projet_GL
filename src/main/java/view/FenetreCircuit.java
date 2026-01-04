@@ -114,7 +114,7 @@ public class FenetreCircuit extends JPanel {
         btnRechercher.addActionListener(e -> effectuerRecherche(co));
         btnReinitialiser.addActionListener(e -> reinitialiserFiltres());
         btnVoirDetails.addActionListener(e -> ouvrirDetailsComplets());
-        btnReserver.addActionListener(e -> reserverCircuit());
+        btnReserver.addActionListener(e -> reserverCircuit(co));
         btnRetour.addActionListener(e -> fenetrePrincipale.afficherPanel("ACCUEIL"));
         
         panelBoutons.add(btnRechercher);
@@ -198,7 +198,7 @@ public class FenetreCircuit extends JPanel {
         btnReserver.setVisible(selectedIndex >= 0);
     }
     
-    private void reserverCircuit() {
+    private void reserverCircuit(Connection co) {
         int selectedIndex = listeCircuits.getSelectedIndex();
         if (selectedIndex >= 0 && selectedIndex < circuitsResultats.size()) {
             // Vérifier si l'utilisateur est connecté
@@ -227,7 +227,7 @@ public class FenetreCircuit extends JPanel {
             
             // L'utilisateur est un client connecté, ouvrir la fenêtre de réservation
             Circuit circuitSelectionne = circuitsResultats.get(selectedIndex);
-            FenetreReservationCircuit fenetre = new FenetreReservationCircuit((JFrame) SwingUtilities.getWindowAncestor(this), utilisateur, circuitSelectionne);
+            FenetreReservationCircuit fenetre = new FenetreReservationCircuit((JFrame) SwingUtilities.getWindowAncestor(this), utilisateur, circuitSelectionne, co);
             fenetre.setVisible(true);
         }
     }

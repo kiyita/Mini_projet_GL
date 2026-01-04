@@ -128,7 +128,7 @@ public class FenetreReservations extends JPanel {
         }
         
         // Appeler la méthode de paiement du reste
-        boolean succes = GestionReservations.paiement_restantGUI(reservation.getNum_reservation());
+        boolean succes = GestionReservations.paiement_restantGUI(reservation.getNum_reservation(), co);
         
         if (succes) {
             chargerReservations(co);
@@ -145,7 +145,7 @@ public class FenetreReservations extends JPanel {
         Reservation reservation = reservations.get(selectedRow);
         
         // Appeler la méthode d'annulation du gestionnaire
-        boolean succes = GestionReservations.annuler_reservationGUI(reservation.getNum_reservation());
+        boolean succes = GestionReservations.annuler_reservationGUI(reservation.getNum_reservation(), co);
         
         if (succes) {
             chargerReservations(co);

@@ -2,6 +2,8 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
+
 import gestionnaire.GestionReservations;
 import model.Client;
 import model.Circuit;
@@ -14,16 +16,16 @@ public class FenetreReservationCircuit extends JDialog {
     private JLabel labelPlacesDisponibles;
     private JLabel labelPrix;
 
-    public FenetreReservationCircuit(JFrame parent, Personne utilisateur, Circuit circuit) {
+    public FenetreReservationCircuit(JFrame parent, Personne utilisateur, Circuit circuit, Connection co) {
         super(parent, "Réserver un circuit", true);
         this.utilisateur = utilisateur;
         this.circuit = circuit;
         setSize(500, 300);
         setLocationRelativeTo(parent);
-        creerInterface();
+        creerInterface(co);
     }
 
-    private void creerInterface() {
+    private void creerInterface(Connection co) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
@@ -56,7 +58,7 @@ public class FenetreReservationCircuit extends JDialog {
         JButton btnConfirmerReservation = new JButton("Confirmer la réservation");
         JButton btnAnnuler = new JButton("Annuler");
 
-        btnConfirmerReservation.addActionListener(e -> confirmerReservation());
+        btnConfirmerReservation.addActionListener(e -> confirmerReservation(co));
         btnAnnuler.addActionListener(e -> dispose());
 
         panelBoutons.add(btnConfirmerReservation);
@@ -67,9 +69,9 @@ public class FenetreReservationCircuit extends JDialog {
         add(panel);
     }
 
-    private void confirmerReservation() {
+    private void confirmerReservation(Connection co) {
         // Appeler la méthode GUI de GestionReservations
-        boolean succes = GestionReservations.procedure_reservationGUI(utilisateur, circuit.getId_circuit());
+        boolean succes = GestionReservations.procedure_reservationGUI(utilisateur, circuit.getId_circuit(), co);
         
         if (succes) {
             dispose();

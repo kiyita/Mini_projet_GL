@@ -16,10 +16,7 @@ import javax.swing.JFrame;
 
 public class SystemeComptes {
 
-    //CONSTRUCTEURS
 
-    public SystemeComptes() {
-    }
 
     //METHODES
 

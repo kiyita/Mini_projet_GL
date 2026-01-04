@@ -14,9 +14,7 @@ import java.util.Scanner;
 
 public class GestionReservations {
 
-    //CONSTRUCTEUR
-    public GestionReservations() {
-    }
+
 
     //METHODES
 
@@ -27,7 +25,7 @@ public class GestionReservations {
 
     //METHODES GUI
 
-    public static boolean procedure_reservationGUI(Personne p, int id_circuit) {
+    public static boolean procedure_reservationGUI(Personne p, int id_circuit, Connection conn) {
         //méthode GUI pour gérer la procédure de réservation
         //il me faut id_circuit, id client, nb de places reservees à demander
         //statut pas payé de base, date de réservation est aujourd'hui
@@ -36,7 +34,7 @@ public class GestionReservations {
             Client c = (Client) p;
 
             try {
-                Connection conn = GestionBDD.getConnection();
+                //Connection conn = GestionBDD.getConnection();
 
                 //on recupere le nombre de places associees au circuit
                 String requete1 = "select nb_place from Circuit where id_circuit=?;";
@@ -46,16 +44,19 @@ public class GestionReservations {
                 rs1.next();
                 int nb_places_circuit = rs1.getInt(1);
 
+                /*
+                en fait l'attribut nombre de place qui est dans la table circuit evolue au fil du temps,
+                c'est pas le nombre de place qu'on a au debut
                 //on recupere le nombre de places deja prises pour le circuit
                 String requete2 = "select sum(nb_places_reservees) from Circuit join reservation on circuit.id_circuit = reservation.circuit where id_circuit=?;";
                 PreparedStatement ps2 = conn.prepareStatement(requete2);
                 ps2.setInt(1, id_circuit);
                 ResultSet rs2 = ps2.executeQuery();
                 rs2.next();
-                int nb_places_prises = rs2.getInt(1);
+                int nb_places_prises = rs2.getInt(1);*/
 
                 //on regarde combien il reste de places dispo
-                int nb_places_restantes = nb_places_circuit - nb_places_prises;
+                int nb_places_restantes = nb_places_circuit ;//- nb_places_prises;
 
                 if (nb_places_restantes != 0) {
                     //choix du nombre de places voulues
@@ -191,10 +192,10 @@ public class GestionReservations {
         }
     }
 
-    public static boolean paiement_restantGUI(int id_reservation) {
+    public static boolean paiement_restantGUI(int id_reservation, Connection co) {
         //méthode GUI pour gérer le paiement du reste du montant
         try {
-            Connection co = GestionBDD.getConnection();
+
 
             String requete1 = "select montant_restant, date_depart from reservation join circuit on circuit.id_circuit = reservation.circuit where id_reservation=?;";
             PreparedStatement ps1 = co.prepareStatement(requete1);
@@ -233,12 +234,12 @@ public class GestionReservations {
         }
     }
 
-    public static void verifier_paiement_acomptesGUI(String id_client) {
+    public static void verifier_paiement_acomptesGUI(String id_client, Connection conn) {
         //méthode GUI pour vérifier les paiements des acomptes
         //pour envoyer une notification pour dire 'il faut que tu finisses de payer ces réservations'
 
         try {
-            Connection conn = GestionBDD.getConnection();
+
 
             String requete = "select id_reservation from Reservation where client = ? and statut=0;";
             PreparedStatement ps = conn.prepareStatement(requete);
@@ -275,11 +276,11 @@ public class GestionReservations {
         }
     }
 
-    public static void supprimer_reservation_impayeeGUI(String id_client) {
+    public static void supprimer_reservation_impayeeGUI(String id_client, Connection co) {
         //méthode GUI pour supprimer les réservations impayées
         // a appeler quand un client se connecte pour dire : "ta réservation bidule a été supprimée"
         try {
-            Connection co = GestionBDD.getConnection();
+
 
             String requete1 = "select id_reservation from reservation join circuit on circuit.id_circuit=reservation.circuit where statut=0 and TIMESTAMPDIFF(MONTH, now(), date_depart)<1 and client = ?;";
             PreparedStatement ps1 = co.prepareStatement(requete1);
@@ -311,6 +312,7 @@ public class GestionReservations {
         }
     }
 
+    /*
     public static void supprimer_reservation_impayeeGUI() {
         //méthode GUI pour supprimer toutes les réservations impayées
         //a appeler si on veut faire un gros nettoyage mais le client ne sera pas prévenu que sa réservation a été supprimée
@@ -337,12 +339,12 @@ public class GestionReservations {
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Erreur SQL : " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
-    }
+    }*/
 
-    public static boolean annuler_reservationGUI(int id_reservation) {
+    public static boolean annuler_reservationGUI(int id_reservation, Connection co) {
         //méthode GUI pour annuler une réservation
         try {
-            Connection co = GestionBDD.getConnection();
+
 
             // Afficher les informations de la réservation
             String requete_info = "SELECT r.id_reservation, r.statut, r.montant_restant, r.nb_places_reservees, r.circuit, c.id_circuit, c.ville_depart, c.ville_arrivee " +

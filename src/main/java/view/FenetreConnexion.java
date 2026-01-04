@@ -80,8 +80,8 @@ public class FenetreConnexion extends JPanel {
                 // Si c'est un client, vérifier et supprimer les réservations impayées
                 if (utilisateur instanceof Client) {
                     Client client = (Client) utilisateur;
-                    GestionReservations.supprimer_reservation_impayeeGUI(client.getId_client());
-                    GestionReservations.verifier_paiement_acomptesGUI(client.getId_client());
+                    GestionReservations.supprimer_reservation_impayeeGUI(client.getId_client(), co);
+                    GestionReservations.verifier_paiement_acomptesGUI(client.getId_client(), co);
                 }
                 
                 fenetrePrincipale.afficherPanel("ACCUEIL");

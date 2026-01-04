@@ -2,21 +2,23 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
+
 import gestionnaire.GestionCircuits;
 import gestionnaire.SystemeComptes;
 
 public class FenetreStatistiques extends JDialog {
     private FenetrePrincipale fenetrePrincipale;
 
-    public FenetreStatistiques(JFrame parent, FenetrePrincipale fenetrePrincipale) {
+    public FenetreStatistiques(JFrame parent, FenetrePrincipale fenetrePrincipale, Connection co) {
         super(parent, "Statistiques YuumiTour", true);
         this.fenetrePrincipale = fenetrePrincipale;
         setSize(600, 600);
         setLocationRelativeTo(parent);
-        creerInterface();
+        creerInterface(co);
     }
 
-    private void creerInterface() {
+    private void creerInterface(Connection co) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
@@ -41,7 +43,7 @@ public class FenetreStatistiques extends JDialog {
         JButton btnStatistiques = new JButton("Voir les statistiques");
         JButton btnFermer = new JButton("Fermer");
 
-        btnStatistiques.addActionListener(e -> afficherStatistiques(textArea));
+        btnStatistiques.addActionListener(e -> afficherStatistiques(textArea, co));
         btnFermer.addActionListener(e -> dispose());
 
         panelBoutons.add(btnStatistiques);
@@ -52,8 +54,8 @@ public class FenetreStatistiques extends JDialog {
         add(panel);
     }
 
-    private void afficherStatistiques(JTextArea textArea) {
-        String stats = SystemeComptes.calculer_stats_utilisatorsGUI((JFrame) getParent());
+    private void afficherStatistiques(JTextArea textArea, Connection co) {
+        String stats = SystemeComptes.calculer_stats_utilisatorsGUI((JFrame) getParent(), co);
         if (stats != null) {
             textArea.setText(stats);
         }

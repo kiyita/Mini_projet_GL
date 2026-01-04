@@ -2,6 +2,8 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
+
 import gestionnaire.SystemeComptes;
 import model.Agent;
 import model.Client;
@@ -16,15 +18,15 @@ public class FenetreInscription extends JPanel {
     private JPasswordField champMotDePasse;
     private JComboBox<String> comboType;
 
-    public FenetreInscription(FenetrePrincipale fenetrePrincipale) {
+    public FenetreInscription(FenetrePrincipale fenetrePrincipale, Connection co) {
         this.fenetrePrincipale = fenetrePrincipale;
         setLayout(new BorderLayout());
         setBackground(new Color(240, 248, 255));
 
-        creerInterface();
+        creerInterface(co);
     }
 
-    private void creerInterface() {
+    private void creerInterface(Connection co) {
         // Titre
         JLabel titre = new JLabel("INSCRIPTION");
         titre.setFont(new Font("Arial", Font.BOLD, 20));
@@ -65,7 +67,7 @@ public class FenetreInscription extends JPanel {
         JButton btnInscrire = new JButton("S'inscrire");
         JButton btnRetour = new JButton("Retour");
 
-        btnInscrire.addActionListener(e -> traiterInscription());
+        btnInscrire.addActionListener(e -> traiterInscription(co));
         btnRetour.addActionListener(e -> fenetrePrincipale.afficherPanel("ACCUEIL"));
 
         panelBoutons.add(btnInscrire);
@@ -73,7 +75,7 @@ public class FenetreInscription extends JPanel {
         add(panelBoutons, BorderLayout.SOUTH);
     }
 
-    private void traiterInscription() {
+    private void traiterInscription(Connection co) {
         String nom = champNom.getText();
         String prenom = champPrenom.getText();
         String adresse = champAdresse.getText();
@@ -90,7 +92,7 @@ public class FenetreInscription extends JPanel {
             int tel = Integer.parseInt(telephone);
             String type = typeCompte.equals("Client") ? "c" : "a";
 
-            Personne utilisateur = SystemeComptes.inscriptionGUI(nom, prenom, adresse, tel, motDePasse, type);
+            Personne utilisateur = SystemeComptes.inscriptionGUI(nom, prenom, adresse, tel, motDePasse, type, co);
 
             if (utilisateur != null) {
                 String idUtilisateur = "";
@@ -102,7 +104,7 @@ public class FenetreInscription extends JPanel {
                     idUtilisateur = agent.getId_agent();
                 }
                 JOptionPane.showMessageDialog(this, "Inscription réussie! Identifiant: " + idUtilisateur, "Succès", JOptionPane.INFORMATION_MESSAGE);
-                fenetrePrincipale.setUtilisateur(utilisateur);
+                fenetrePrincipale.setUtilisateur(utilisateur, co);
                 fenetrePrincipale.afficherPanel("ACCUEIL");
             } else {
                 JOptionPane.showMessageDialog(this, "Erreur lors de l'inscription!", "Erreur", JOptionPane.ERROR_MESSAGE);

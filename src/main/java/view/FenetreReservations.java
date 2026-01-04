@@ -3,6 +3,7 @@ package view;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.sql.Connection;
 import java.util.ArrayList;
 import gestionnaire.SystemeComptes;
 import gestionnaire.GestionReservations;
@@ -15,16 +16,16 @@ public class FenetreReservations extends JPanel {
     private ArrayList<Reservation> reservations;
     private JButton btnPayer;
 
-    public FenetreReservations(FenetrePrincipale fenetrePrincipale) {
+    public FenetreReservations(FenetrePrincipale fenetrePrincipale, Connection co) {
         this.fenetrePrincipale = fenetrePrincipale;
         this.reservations = new ArrayList<>();
         setLayout(new BorderLayout());
         setBackground(new Color(240, 248, 255));
         
-        creerInterface();
+        creerInterface(co);
     }
     
-    private void creerInterface() {
+    private void creerInterface(Connection co) {
         // Titre
         JLabel titre = new JLabel("MES RÉSERVATIONS");
         titre.setFont(new Font("Arial", Font.BOLD, 20));
@@ -58,9 +59,9 @@ public class FenetreReservations extends JPanel {
         JButton btnAnnuler = new JButton("Annuler réservation");
         JButton btnRetour = new JButton("Retour");
         
-        btnActualiser.addActionListener(e -> chargerReservations());
-        btnPayer.addActionListener(e -> payerAcompte());
-        btnAnnuler.addActionListener(e -> annulerReservation());
+        btnActualiser.addActionListener(e -> chargerReservations(co));
+        btnPayer.addActionListener(e -> payerAcompte(co));
+        btnAnnuler.addActionListener(e -> annulerReservation(co));
         btnRetour.addActionListener(e -> fenetrePrincipale.afficherPanel("ACCUEIL"));
         
         panelBoutons.add(btnActualiser);
@@ -70,11 +71,11 @@ public class FenetreReservations extends JPanel {
         add(panelBoutons, BorderLayout.SOUTH);
     }
     
-    public void chargerReservations() {
+    public void chargerReservations(Connection co) {
         if (fenetrePrincipale.getUtilisateur() instanceof Client) {
             Client client = (Client) fenetrePrincipale.getUtilisateur();
             // Appeler la méthode métier de SystemeComptes
-            reservations = SystemeComptes.afficherReservationsGUI(client.getId_client());
+            reservations = SystemeComptes.afficherReservationsGUI(client.getId_client(),co);
             afficherReservations();
         }
     }
@@ -111,7 +112,7 @@ public class FenetreReservations extends JPanel {
         }
     }
     
-    private void payerAcompte() {
+    private void payerAcompte(Connection co) {
         int selectedRow = tableReservations.getSelectedRow();
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this, "Veuillez sélectionner une réservation", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -130,11 +131,11 @@ public class FenetreReservations extends JPanel {
         boolean succes = GestionReservations.paiement_restantGUI(reservation.getNum_reservation());
         
         if (succes) {
-            chargerReservations();
+            chargerReservations(co);
         }
     }
     
-    private void annulerReservation() {
+    private void annulerReservation(Connection co) {
         int selectedRow = tableReservations.getSelectedRow();
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this, "Veuillez sélectionner une réservation à annuler", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -147,7 +148,7 @@ public class FenetreReservations extends JPanel {
         boolean succes = GestionReservations.annuler_reservationGUI(reservation.getNum_reservation());
         
         if (succes) {
-            chargerReservations();
+            chargerReservations(co);
         }
     }
 }

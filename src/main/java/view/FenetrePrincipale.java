@@ -2,6 +2,10 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
+import java.sql.SQLException;
+
+import gestionnaire.GestionBDD;
 import model.Personne;
 import model.Client;
 import model.Agent;
@@ -17,7 +21,7 @@ public class FenetrePrincipale extends JFrame {
     private JPanel panelAccueil;
     private FenetreReservations panelReservations;
     
-    public FenetrePrincipale() {
+    public FenetrePrincipale(Connection co) {
         setTitle("YuumiTour Operator");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 600);
@@ -30,19 +34,19 @@ public class FenetrePrincipale extends JFrame {
         // Ajouter le panel d'accueil
         panelAccueil = creerPanelAccueil();
         panelContainer.add(panelAccueil, "ACCUEIL");
-        FenetreConnexion panelConnexion = new FenetreConnexion(this);
+        FenetreConnexion panelConnexion = new FenetreConnexion(this, co);
         panelContainer.add(panelConnexion, "CONNEXION");
-        FenetreInscription panelInscription = new FenetreInscription(this);
+        FenetreInscription panelInscription = new FenetreInscription(this, co);
         panelContainer.add(panelInscription, "INSCRIPTION");
         FenetreCircuit panelCircuits = new FenetreCircuit(this);
         panelContainer.add(panelCircuits, "CIRCUITS");
-        panelReservations = new FenetreReservations(this);
+        panelReservations = new FenetreReservations(this, co);
         panelContainer.add(panelReservations, "RESERVATIONS");
         
         add(panelContainer);
         
         // Initialiser l'affichage avec les boutons non connecté
-        mettreAJourAffichageUtilisateur();
+        mettreAJourAffichageUtilisateur(co);
         
         setVisible(true);
     }
@@ -109,7 +113,7 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Créer les boutons pour un agent
-    private void creerBoutonsAgent() {
+    private void creerBoutonsAgent(Connection co) {
         panelBoutons.removeAll();
         panelBoutons.setLayout(new GridLayout(7, 1, 10, 10));
         panelBoutons.setBorder(BorderFactory.createEmptyBorder(20, 100, 20, 100));
@@ -124,11 +128,11 @@ public class FenetrePrincipale extends JFrame {
         JButton btnQuitter = new JButton("Quitter l'application");
 
         btnCircuits.addActionListener(e -> afficherPanel("CIRCUITS"));
-        btnDeconnexion.addActionListener(e -> deconnecter());
+        btnDeconnexion.addActionListener(e -> deconnecter(co));
         btnCreer.addActionListener(e -> ouvrirCreationCircuit());
         btnModifier.addActionListener(e -> ouvrirModificationCircuit());
         btnSupprimer.addActionListener(e -> ouvrirSuppressionCircuit());
-        btnStats.addActionListener(e -> ouvrirStatistiques());
+        btnStats.addActionListener(e -> ouvrirStatistiques(co));
         btnQuitter.addActionListener(e -> System.exit(0));
 
         panelBoutons.add(btnCircuits);
@@ -144,7 +148,7 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Créer les boutons pour un client
-    private void creerBoutonsClient() {
+    private void creerBoutonsClient(Connection co) {
         panelBoutons.removeAll();
         panelBoutons.setLayout(new GridLayout(5, 1, 10, 10));
         panelBoutons.setBorder(BorderFactory.createEmptyBorder(20, 100, 20, 100));
@@ -156,8 +160,8 @@ public class FenetrePrincipale extends JFrame {
         JButton btnQuitter = new JButton("Quitter l'application");
 
         btnCircuits.addActionListener(e -> afficherPanel("CIRCUITS"));
-        btnDeconnexion.addActionListener(e -> deconnecter());
-        btnReservations.addActionListener(e -> ouvrirReservations());
+        btnDeconnexion.addActionListener(e -> deconnecter(co));
+        btnReservations.addActionListener(e -> ouvrirReservations(co));
         btnQuitter.addActionListener(e -> System.exit(0));
 
         panelBoutons.add(btnCircuits);
@@ -188,15 +192,15 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Ouvrir les statistiques
-    private void ouvrirStatistiques() {
-        FenetreStatistiques dialog = new FenetreStatistiques(this, this);
+    private void ouvrirStatistiques(Connection co) {
+        FenetreStatistiques dialog = new FenetreStatistiques(this, this, co);
         dialog.setVisible(true);
     }
     
     // Ouvrir les réservations
-    private void ouvrirReservations() {
+    private void ouvrirReservations(Connection co) {
         if (utilisateurConnecte instanceof Client) {
-            panelReservations.chargerReservations();
+            panelReservations.chargerReservations(co);
             afficherPanel("RESERVATIONS");
         } else {
             JOptionPane.showMessageDialog(this, "Vous devez être client pour accéder à vos réservations!", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -219,13 +223,13 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Méthode pour définir l'utilisateur connecté et mettre à jour l'affichage
-    public void setUtilisateur(Personne utilisateur) {
+    public void setUtilisateur(Personne utilisateur, Connection co) {
         this.utilisateurConnecte = utilisateur;
-        mettreAJourAffichageUtilisateur();
+        mettreAJourAffichageUtilisateur(co);
     }
     
     // Mettre à jour l'affichage en fonction de l'utilisateur connecté
-    private void mettreAJourAffichageUtilisateur() {
+    private void mettreAJourAffichageUtilisateur(Connection co) {
         if (utilisateurConnecte == null) {
             labelUtilisateur.setText("Non connecté");
             sousTitre.setText("Non connecté");
@@ -234,25 +238,33 @@ public class FenetrePrincipale extends JFrame {
             Client client = (Client) utilisateurConnecte;
             labelUtilisateur.setText("Bonjour " + client.getPrenom() + " (" + client.getId_client() + ")");
             sousTitre.setText("Bonjour " + client.getPrenom() + " (" + client.getId_client() + ")");
-            creerBoutonsClient();
+            creerBoutonsClient(co);
         } else if (utilisateurConnecte instanceof Agent) {
             Agent agent = (Agent) utilisateurConnecte;
             labelUtilisateur.setText("Bonjour " + agent.getPrenom() + " (" + agent.getId_agent() + ")");
             sousTitre.setText("Bonjour " + agent.getPrenom() + " (" + agent.getId_agent() + ")");
-            creerBoutonsAgent();
+            creerBoutonsAgent(co);
         }
     }
     
     // Déconnecter l'utilisateur
-    private void deconnecter() {
+    private void deconnecter(Connection co) {
         // Appeler la méthode métier de SystemeComptes
         SystemeComptes.deconnexionGUI();
         utilisateurConnecte = null;
-        mettreAJourAffichageUtilisateur();
+        mettreAJourAffichageUtilisateur(co);
         afficherPanel("ACCUEIL");
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new FenetrePrincipale());
+        try{
+            Connection co = GestionBDD.getConnection();
+            SwingUtilities.invokeLater(() -> new FenetrePrincipale(co));
+
+        } catch (SQLException e) {
+            System.out.println("Impossible d'établir la connexion avec la base de données");
+            throw new RuntimeException(e);
+        }
+
     }
 }

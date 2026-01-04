@@ -33,4 +33,29 @@ class GestionBDDTest {
             throw new SQLException(e);
         }
     }
+
+    @Test
+    void getConnectionTest() throws SQLException{
+        try{
+            Connection co = GestionBDD.getConnectionTest();
+            assertNotEquals(null,co);
+            assert(!(co.isClosed()));
+
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        }
+    }
+
+    @Test
+    void closeConnectionTest() throws SQLException{
+        try{
+            Connection co = GestionBDD.getConnectionTest();
+            GestionBDD.closeConnectionTest();
+            assert((co.isClosed()));
+
+
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        }
+    }
 }

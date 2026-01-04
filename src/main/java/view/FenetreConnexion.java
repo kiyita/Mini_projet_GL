@@ -2,6 +2,8 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
+
 import gestionnaire.SystemeComptes;
 import gestionnaire.GestionReservations;
 import model.Personne;
@@ -13,15 +15,15 @@ public class FenetreConnexion extends JPanel {
     private JTextField champIdentifiant;
     private JPasswordField champMotDePasse;
 
-    public FenetreConnexion(FenetrePrincipale fenetrePrincipale) {
+    public FenetreConnexion(FenetrePrincipale fenetrePrincipale, Connection co) {
         this.fenetrePrincipale = fenetrePrincipale;
         setLayout(new BorderLayout());
         setBackground(new Color(240, 248, 255));
         
-        creerInterface();
+        creerInterface(co);
     }
     
-    private void creerInterface() {
+    private void creerInterface(Connection co) {
         // Titre
         JLabel titre = new JLabel("CONNEXION");
         titre.setFont(new Font("Arial", Font.BOLD, 20));
@@ -50,7 +52,7 @@ public class FenetreConnexion extends JPanel {
         JButton btnConnexion = new JButton("Se connecter");
         JButton btnRetour = new JButton("Retour");
         
-        btnConnexion.addActionListener(e -> traiterConnexion());
+        btnConnexion.addActionListener(e -> traiterConnexion(co));
         btnRetour.addActionListener(e -> fenetrePrincipale.afficherPanel("ACCUEIL"));
         
         panelBoutons.add(btnConnexion);
@@ -58,7 +60,7 @@ public class FenetreConnexion extends JPanel {
         add(panelBoutons, BorderLayout.SOUTH);
     }
     
-    private void traiterConnexion() {
+    private void traiterConnexion(Connection co) {
         String identifiant = champIdentifiant.getText();
         String motDePasse = new String(champMotDePasse.getPassword());
         
@@ -69,10 +71,10 @@ public class FenetreConnexion extends JPanel {
         
         try {
             // Appeler la nouvelle méthode de connexion GUI
-            Personne utilisateur = SystemeComptes.connexionGUI(identifiant, motDePasse);
+            Personne utilisateur = SystemeComptes.connexionGUI(identifiant, motDePasse,co);
             
             if (utilisateur != null) {
-                fenetrePrincipale.setUtilisateur(utilisateur);
+                fenetrePrincipale.setUtilisateur(utilisateur, co);
                 JOptionPane.showMessageDialog(this, "Connexion réussie!", "Succès", JOptionPane.INFORMATION_MESSAGE);
                 
                 // Si c'est un client, vérifier et supprimer les réservations impayées

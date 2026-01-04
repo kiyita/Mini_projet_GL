@@ -2,6 +2,7 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
 import java.util.ArrayList;
 import gestionnaire.GestionCircuits;
 import gestionnaire.GestionReservations;
@@ -23,16 +24,16 @@ public class FenetreCircuit extends JPanel {
     private ArrayList<Circuit> circuitsResultats;
     private JButton btnReserver;
 
-    public FenetreCircuit(FenetrePrincipale fenetrePrincipale) {
+    public FenetreCircuit(FenetrePrincipale fenetrePrincipale, Connection co) {
         this.fenetrePrincipale = fenetrePrincipale;
         this.circuitsResultats = new ArrayList<>();
         setLayout(new BorderLayout());
         setBackground(new Color(240, 248, 255));
         
-        creerInterface();
+        creerInterface(co);
     }
     
-    private void creerInterface() {
+    private void creerInterface(Connection co) {
         // Titre
         JLabel titre = new JLabel("RECHERCHE DE CIRCUITS");
         titre.setFont(new Font("Arial", Font.BOLD, 20));
@@ -110,7 +111,7 @@ public class FenetreCircuit extends JPanel {
         btnReserver.setVisible(false);  // Masquer au départ
         JButton btnRetour = new JButton("Retour");
         
-        btnRechercher.addActionListener(e -> effectuerRecherche());
+        btnRechercher.addActionListener(e -> effectuerRecherche(co));
         btnReinitialiser.addActionListener(e -> reinitialiserFiltres());
         btnVoirDetails.addActionListener(e -> ouvrirDetailsComplets());
         btnReserver.addActionListener(e -> reserverCircuit());
@@ -124,7 +125,7 @@ public class FenetreCircuit extends JPanel {
         add(panelBoutons, BorderLayout.SOUTH);
     }
     
-    private void effectuerRecherche() {
+    private void effectuerRecherche(Connection co) {
         String dateDepart = champDateDepart.getText().trim();
         String dateArrivee = champDateArrivee.getText().trim();
         String paysDepart = champPaysDepart.getText().trim();
@@ -144,7 +145,7 @@ public class FenetreCircuit extends JPanel {
         }
         
         try {
-            circuitsResultats = GestionCircuits.filtrage_circuitsGUI(dateDepart, dateArrivee, paysDepart, villeDepart, paysArrivee, villeArrivee, nbPersonnes);
+            circuitsResultats = GestionCircuits.filtrage_circuitsGUI(dateDepart, dateArrivee, paysDepart, villeDepart, paysArrivee, villeArrivee, nbPersonnes, co);
             afficherListeCircuits();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Erreur lors de la recherche: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);

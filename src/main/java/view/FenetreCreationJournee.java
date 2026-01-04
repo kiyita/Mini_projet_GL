@@ -2,6 +2,7 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -20,16 +21,16 @@ public class FenetreCreationJournee extends JDialog {
     private int num_journee;
     private LocalDate date_journee;
 
-    public FenetreCreationJournee(JDialog parent, int num_journee, LocalDate date_journee) {
+    public FenetreCreationJournee(JDialog parent, int num_journee, LocalDate date_journee, Connection co) {
         super(parent, "Création Journée " + num_journee, true);
         this.num_journee = num_journee;
         this.date_journee = date_journee;
         setSize(450, 300);
         setLocationRelativeTo(parent);
-        creerInterface();
+        creerInterface(co);
     }
 
-    private void creerInterface() {
+    private void creerInterface(Connection co) {
         JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
@@ -51,7 +52,7 @@ public class FenetreCreationJournee extends JDialog {
         JButton btnValider = new JButton("Valider");
         JButton btnAnnuler = new JButton("Annuler");
 
-        btnValider.addActionListener(e -> valider());
+        btnValider.addActionListener(e -> valider(co));
         btnAnnuler.addActionListener(e -> annuler());
 
         panelBoutons.add(btnValider);
@@ -62,7 +63,7 @@ public class FenetreCreationJournee extends JDialog {
         setVisible(true);
     }
 
-    private void valider() {
+    private void valider(Connection co) {
         if (champVilleDepart.getText().isEmpty() || champHeureDepart.getText().isEmpty() ||
                 champVilleArrivee.getText().isEmpty() || champHeureArrivee.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Veuillez remplir tous les champs!", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -74,13 +75,13 @@ public class FenetreCreationJournee extends JDialog {
             String ville_arrivee_str = champVilleArrivee.getText().trim();
             
             // Vérifier et charger/créer ville de départ (EXACT comme dans creation_journee())
-            Ville ville_depart_type = verifierEtChargerVille(ville_depart_str);
+            Ville ville_depart_type = verifierEtChargerVille(ville_depart_str, co);
             if (ville_depart_type == null) {
                 return; // Annulation lors de la création de ville
             }
             
             // Vérifier et charger/créer ville d'arrivée (EXACT comme dans creation_journee())
-            Ville ville_arrivee_type = verifierEtChargerVille(ville_arrivee_str);
+            Ville ville_arrivee_type = verifierEtChargerVille(ville_arrivee_str, co);
             if (ville_arrivee_type == null) {
                 return; // Annulation lors de la création de ville
             }
@@ -102,9 +103,9 @@ public class FenetreCreationJournee extends JDialog {
         }
     }
 
-    private Ville verifierEtChargerVille(String nomVille) {
+    private Ville verifierEtChargerVille(String nomVille, Connection co) {
         // Appeler la méthode métier de GestionCircuits
-        Ville ville = GestionCircuits.verifierEtChargerVilleGUI(nomVille);
+        Ville ville = GestionCircuits.verifierEtChargerVilleGUI(nomVille, co);
         
         if (ville == null) {
             // La ville n'existe pas, proposer la création
@@ -114,7 +115,7 @@ public class FenetreCreationJournee extends JDialog {
             
             if (choix == JOptionPane.YES_OPTION) {
                 // Créer la ville via un dialog
-                FenetreCreationVille dialogVille = new FenetreCreationVille(this);
+                FenetreCreationVille dialogVille = new FenetreCreationVille(this, co);
                 // Pré-remplir le nom de la ville
                 dialogVille.setNomVille(nomVille);
                 return dialogVille.getVilleCreee();

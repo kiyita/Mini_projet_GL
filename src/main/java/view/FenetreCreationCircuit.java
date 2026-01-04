@@ -2,6 +2,7 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -16,15 +17,15 @@ public class FenetreCreationCircuit extends JDialog {
     private ArrayList<DeplacementJournalier> liste_deplacements;
     private boolean validee = false;
 
-    public FenetreCreationCircuit(JFrame parent) {
+    public FenetreCreationCircuit(JFrame parent, Connection co) {
         super(parent, "Création d'un circuit", true);
         this.liste_deplacements = new ArrayList<>();
         setSize(500, 400);
         setLocationRelativeTo(parent);
-        creerInterface();
+        creerInterface(co);
     }
 
-    private void creerInterface() {
+    private void creerInterface(Connection co) {
         JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
@@ -46,7 +47,7 @@ public class FenetreCreationCircuit extends JDialog {
         JButton btnValider = new JButton("Valider");
         JButton btnAnnuler = new JButton("Annuler");
 
-        btnValider.addActionListener(e -> valider());
+        btnValider.addActionListener(e -> valider(co));
         btnAnnuler.addActionListener(e -> annuler());
 
         panelBoutons.add(btnValider);
@@ -56,7 +57,7 @@ public class FenetreCreationCircuit extends JDialog {
         add(panelBoutons, BorderLayout.SOUTH);
     }
 
-    private void valider() {
+    private void valider(Connection co) {
         if (champNbPlaces.getText().isEmpty() || champPrixPersonne.getText().isEmpty() ||
                 champDateDepart.getText().isEmpty() || champNbJournees.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Veuillez remplir tous les champs!", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -71,7 +72,7 @@ public class FenetreCreationCircuit extends JDialog {
 
             liste_deplacements.clear();
             for (int i = 1; i <= nb_journees; i++) {
-                FenetreCreationJournee dialogJournee = new FenetreCreationJournee(this, i, date_actuelle);
+                FenetreCreationJournee dialogJournee = new FenetreCreationJournee(this, i, date_actuelle, co);
                 if (dialogJournee.estValidee()) {
                     liste_deplacements.add(dialogJournee.getDeplacementCreee());
                     date_actuelle = date_actuelle.plusDays(1);
@@ -82,7 +83,7 @@ public class FenetreCreationCircuit extends JDialog {
             }
 
             // Appeler la méthode métier de GestionCircuits
-            if (GestionCircuits.creation_circuitGUI(nb_places, prix_personne, liste_deplacements)) {
+            if (GestionCircuits.creation_circuitGUI(nb_places, prix_personne, liste_deplacements, co)) {
                 JOptionPane.showMessageDialog(this, "Circuit créé avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
                 validee = true;
                 setVisible(false);

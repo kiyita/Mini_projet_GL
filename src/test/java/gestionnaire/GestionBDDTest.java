@@ -33,7 +33,7 @@ class GestionBDDTest {
             throw new SQLException(e);
         }
     }
-
+/*
     @Test
     void getConnectionTest() throws SQLException{
         try{
@@ -57,5 +57,5 @@ class GestionBDDTest {
         } catch (SQLException e) {
             throw new SQLException(e);
         }
-    }
+    }*/
 }

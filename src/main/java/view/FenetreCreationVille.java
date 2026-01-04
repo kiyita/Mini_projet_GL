@@ -2,6 +2,8 @@ package view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
+
 import gestionnaire.GestionCircuits;
 import model.Ville;
 
@@ -13,14 +15,14 @@ public class FenetreCreationVille extends JDialog {
     private Ville villeCreee = null;
     private boolean validee = false;
 
-    public FenetreCreationVille(JDialog parent) {
+    public FenetreCreationVille(JDialog parent, Connection co) {
         super(parent, "Création d'une ville", true);
         setSize(450, 300);
         setLocationRelativeTo(parent);
-        creerInterface();
+        creerInterface(co);
     }
 
-    private void creerInterface() {
+    private void creerInterface(Connection co) {
         JPanel panelForm = new JPanel(new GridLayout(4, 2, 10, 10));
         panelForm.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
@@ -42,7 +44,7 @@ public class FenetreCreationVille extends JDialog {
         JButton btnValider = new JButton("Valider");
         JButton btnAnnuler = new JButton("Annuler");
 
-        btnValider.addActionListener(e -> valider());
+        btnValider.addActionListener(e -> valider(co));
         btnAnnuler.addActionListener(e -> annuler());
 
         panelBoutons.add(btnValider);
@@ -53,7 +55,7 @@ public class FenetreCreationVille extends JDialog {
         setVisible(true);
     }
 
-    private void valider() {
+    private void valider(Connection co) {
         if (champNom.getText().isEmpty() || champPays.getText().isEmpty() || 
             champNomHotel.getText().isEmpty() || champNbEtoiles.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Veuillez remplir tous les champs!", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -67,7 +69,7 @@ public class FenetreCreationVille extends JDialog {
             int etoiles = Integer.parseInt(champNbEtoiles.getText().trim());
 
             // Appeler la méthode métier de GestionCircuits
-            villeCreee = GestionCircuits.creation_villeGUI(nom_ville, pays, nom_hotel, etoiles);
+            villeCreee = GestionCircuits.creation_villeGUI(nom_ville, pays, nom_hotel, etoiles, co);
             
             if (villeCreee != null) {
                 validee = true;

@@ -38,7 +38,7 @@ public class FenetrePrincipale extends JFrame {
         panelContainer.add(panelConnexion, "CONNEXION");
         FenetreInscription panelInscription = new FenetreInscription(this, co);
         panelContainer.add(panelInscription, "INSCRIPTION");
-        FenetreCircuit panelCircuits = new FenetreCircuit(this);
+        FenetreCircuit panelCircuits = new FenetreCircuit(this, co);
         panelContainer.add(panelCircuits, "CIRCUITS");
         panelReservations = new FenetreReservations(this, co);
         panelContainer.add(panelReservations, "RESERVATIONS");
@@ -129,9 +129,9 @@ public class FenetrePrincipale extends JFrame {
 
         btnCircuits.addActionListener(e -> afficherPanel("CIRCUITS"));
         btnDeconnexion.addActionListener(e -> deconnecter(co));
-        btnCreer.addActionListener(e -> ouvrirCreationCircuit());
-        btnModifier.addActionListener(e -> ouvrirModificationCircuit());
-        btnSupprimer.addActionListener(e -> ouvrirSuppressionCircuit());
+        btnCreer.addActionListener(e -> ouvrirCreationCircuit(co));
+        btnModifier.addActionListener(e -> ouvrirModificationCircuit(co));
+        btnSupprimer.addActionListener(e -> ouvrirSuppressionCircuit(co));
         btnStats.addActionListener(e -> ouvrirStatistiques(co));
         btnQuitter.addActionListener(e -> System.exit(0));
 
@@ -174,20 +174,20 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Ouvrir la création de circuit
-    private void ouvrirCreationCircuit() {
-        FenetreCreationCircuit dialog = new FenetreCreationCircuit(this);
+    private void ouvrirCreationCircuit(Connection co) {
+        FenetreCreationCircuit dialog = new FenetreCreationCircuit(this, co);
         dialog.setVisible(true);
     }
     
     // Ouvrir la modification de circuit
-    private void ouvrirModificationCircuit() {
-        FenetreModificationCircuit dialog = new FenetreModificationCircuit(this);
+    private void ouvrirModificationCircuit(Connection co) {
+        FenetreModificationCircuit dialog = new FenetreModificationCircuit(this, co);
         dialog.setVisible(true);
     }
     
     // Ouvrir la suppression de circuit
-    private void ouvrirSuppressionCircuit() {
-        FenetreSuppressionCircuit dialog = new FenetreSuppressionCircuit(this);
+    private void ouvrirSuppressionCircuit(Connection co) {
+        FenetreSuppressionCircuit dialog = new FenetreSuppressionCircuit(this, co);
         dialog.setVisible(true);
     }
     

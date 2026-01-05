@@ -2,12 +2,37 @@
 
 USE `ROUCHOUZE_BIHET_PROJET_GL`;
 
-TRUNCATE TABLE Personne;
+TRUNCATE TABLE DeplacementJournalier;
+TRUNCATE TABLE Reservation;
+TRUNCATE TABLE Ville;
 TRUNCATE TABLE Hotel;
 TRUNCATE TABLE Circuit;
-TRUNCATE TABLE Ville;
-TRUNCATE TABLE Reservation;
-TRUNCATE TABLE DeplacementJournalier;
+TRUNCATE TABLE Personne;
+
+
+
+
+
+
+-- Insertion des données de Hotel et Ville
+INSERT INTO Hotel Values ("Paris","Grand Hotel",5);
+INSERT INTO Hotel Values ("Lyon","Hotelyon",4);
+INSERT INTO Hotel Values ("Tokyo","Hotelu",5);
+INSERT INTO Hotel Values ("Kyoto","Hotelu2",2);
+INSERT INTO Hotel Values ("La Crau","Les vignes",0);
+INSERT INTO Hotel Values ("Orléans","Rue des entrailles",1);
+INSERT INTO Hotel Values ("Berlin","Hotelya",2);
+INSERT INTO Hotel Values ("Madrid","Hotelo",3);
+
+
+INSERT INTO Ville Values ("Paris","France","Paris");
+INSERT INTO Ville Values ("Lyon","France","Lyon");
+INSERT INTO Ville Values ("Tokyo","Japon","Tokyo");
+INSERT INTO Ville Values ("Kyoto","Japon","Kyoto");
+INSERT INTO Ville Values ("La Crau","France","La Crau");
+INSERT INTO Ville Values ("Orléans","France","Orléans");
+INSERT INTO Ville Values ("Berlin","Allemagne","Berlin");
+INSERT INTO Ville Values ("Madrid","Espagne","Madrid");
 
 -- ================================================
 -- TABLE Personne

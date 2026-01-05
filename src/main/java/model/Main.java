@@ -7,8 +7,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 public class Main {
-    // Va gérer tout ce qui est accueil et choix par l'utilisateur pour appeler les méthodes
-    // liées aux autres classes par la suite
+    // Lance l'interface graphique et la bdd
 
     public static void main(String[] args) {
         try{

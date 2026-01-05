@@ -3,14 +3,25 @@ package model;
 import java.util.Objects;
 
 public class Ville {
+    String nom;
     String pays;
-    String hotel;
+    Hotel hotel;
 
     //CONSTRUCTEURS
 
-    Ville(String pays, String hotel) {
+    public Ville(String pays, Hotel hotel,  String nom) {
         this.pays = pays;
         this.hotel = hotel;
+        this.nom = nom;
+    }
+
+    public Ville(String nom) {
+        this.nom = nom;
+    }
+
+    public Ville(String nom, String pays) {
+        this.pays = pays;
+        this.nom = nom;
     }
 
     //SETTERS
@@ -19,8 +30,12 @@ public class Ville {
         this.pays = pays;
     }
 
-    public void setHotel(String hotel) {
+    public void setHotel(Hotel hotel) {
         this.hotel = hotel;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
     }
 
     //GETTERS
@@ -28,9 +43,10 @@ public class Ville {
     public String getPays() {
         return pays;
     }
-    public String getHotel() {
+    public Hotel getHotel() {
         return hotel;
     }
+    public String getNom() {return nom;}
 
     //METHODES
 
@@ -40,18 +56,19 @@ public class Ville {
         return "Ville{" +
                 "pays='" + pays + '\'' +
                 ", hotel='" + hotel + '\'' +
+                ", nom='" + nom + '\'' +
                 '}';
     }
 
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Ville ville)) return false;
-        return Objects.equals(pays, ville.pays) && Objects.equals(hotel, ville.hotel);
+        return Objects.equals(pays, ville.pays) && Objects.equals(hotel, ville.hotel) &&  Objects.equals(nom, ville.nom);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(pays, hotel);
+        return Objects.hash(pays, hotel, nom);
     }
 
 }

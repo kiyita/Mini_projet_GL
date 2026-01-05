@@ -14,26 +14,7 @@ public class Client extends Personne {
     }
 
     //SETTERS
-
-    void setNomClient(String nom) {
-        setNom(nom);
-    }
-
-    void setPrenomClient(String prenom) {
-        setPrenom(prenom);
-    }
-
-    void setAdresseClient(String adresse) {
-        setAdresse(adresse);
-    }
-
-    void setTelephoneClient(int telephone) {
-        setTelephone(telephone);
-    }
-
-    void setMdpClient(String mdp) {
-        setMdp(mdp);
-    }
+    //pas de setters, car l'id ne peut pas changer et les autres attributs ont leurs setters dans Personne la classe mere
 
     //GETTERS
 

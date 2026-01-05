@@ -14,26 +14,7 @@ public class Agent extends Personne {
     }
 
     //SETTERS
-
-    void setNomAgent(String nom) {
-        setNom(nom);
-    }
-
-    void setPrenomAgent(String prenom) {
-        setPrenom(prenom);
-    }
-
-    void setAdresseAgent(String adresse) {
-        setAdresse(adresse);
-    }
-
-    void setTelephoneAgent(int telephone) {
-        setTelephone(telephone);
-    }
-
-    void setMdpAgent(String mdp) {
-        setMdp(mdp);
-    }
+    //pas de setters, car l'id ne peut pas changer et les autres attributs ont leurs setters dans Personne la classe mere
 
     //GETTERS
 

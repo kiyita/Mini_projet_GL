@@ -1,50 +1,73 @@
 package model;
 
+import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.Objects;
 
 public class Reservation {
     final int num_reservation;
-    String statut;
-    Circuit cirucit;
-    Client Client;
+    boolean statut;
+    Circuit circuit;
+    Client client;
+    final LocalDateTime date_reservation;
 
-    public Reservation(int num_reservation, String statut, Circuit cirucit) {
+    public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client) {
         this.num_reservation = num_reservation;
         this.statut = statut;
-        this.cirucit = cirucit;
+        this.circuit = circuit;
+        this.client = client;
+        date_reservation = LocalDateTime.now();
+    }
+
+    public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client, LocalDateTime date_reservation) {
+        this.num_reservation = num_reservation;
+        this.statut = statut;
+        this.circuit = circuit;
+        this.client = client;
+        this.date_reservation = date_reservation;
+    }
+
+    public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client, LocalDate date_reservation) {
+        this.num_reservation = num_reservation;
+        this.statut = statut;
+        this.circuit = circuit;
+        this.client = client;
+        this.date_reservation = date_reservation.atStartOfDay();
     }
 
     //SETTERS
 
-    public void setCirucit(Circuit cirucit) {
-        this.cirucit = cirucit;
+    public void setCircuit(Circuit circuit) {
+        this.circuit = circuit;
     }
 
     public void setClient(Client client) {
-        Client = client;
+        this.client = client;
     }
 
-    public void setStatut(String statut) {
+    public void setStatut(boolean statut) {
         this.statut = statut;
     }
     //GETTERS
 
 
-    public Circuit getCirucit() {
-        return cirucit;
+    public Circuit getCircuit() {
+        return circuit;
     }
 
     public Client getClient() {
-        return Client;
+        return client;
     }
 
     public int getNum_reservation() {
         return num_reservation;
     }
 
-    public String getStatut() {
+    public boolean getStatut() {
         return statut;
     }
+
+    public LocalDateTime getDate_reservation() {return date_reservation;}
 
     //METHODES
 
@@ -54,19 +77,21 @@ public class Reservation {
         return "Reservation{" +
                 "num_reservation=" + num_reservation +
                 ", statut='" + statut + '\'' +
-                ", cirucit=" + cirucit +
-                ", Client=" + Client +
+                ", circuit=" + circuit +
+                ", client=" + client +
+                ", dateReservation=" + date_reservation +
                 '}';
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(Object o) {//on ne teste pas la date de la reservation
         if (!(o instanceof Reservation that)) return false;
-        return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(cirucit, that.cirucit) && Objects.equals(Client, that.Client);
+        return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(circuit, that.circuit) && Objects.equals(client, that.client) ;
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hash(num_reservation, statut, cirucit, Client);
+    public int hashCode() {//on ne teste pas la date de la reservation
+
+        return Objects.hash(num_reservation, statut, circuit, client);
     }
 }

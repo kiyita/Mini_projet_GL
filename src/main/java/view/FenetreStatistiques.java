@@ -3,8 +3,6 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 import java.sql.Connection;
-
-import gestionnaire.GestionCircuits;
 import gestionnaire.SystemeComptes;
 
 public class FenetreStatistiques extends JDialog {

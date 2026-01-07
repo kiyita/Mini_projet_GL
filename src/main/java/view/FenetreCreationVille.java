@@ -69,7 +69,7 @@ public class FenetreCreationVille extends JDialog {
             int etoiles = Integer.parseInt(champNbEtoiles.getText().trim());
 
             // Appeler la méthode métier de GestionCircuits
-            villeCreee = GestionCircuits.creation_villeGUI(nom_ville, pays, nom_hotel, etoiles, co);
+            villeCreee = GestionCircuits.creation_villeGUI(nom_ville, pays, nom_hotel, etoiles, co, this);
             
             if (villeCreee != null) {
                 validee = true;

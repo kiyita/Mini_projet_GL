@@ -8,7 +8,6 @@ import gestionnaire.SystemeComptes;
 import gestionnaire.GestionReservations;
 import model.Personne;
 import model.Client;
-import model.Agent;
 
 public class FenetreConnexion extends JPanel {
     private FenetrePrincipale fenetrePrincipale;
@@ -71,25 +70,29 @@ public class FenetreConnexion extends JPanel {
         
         try {
             // Appeler la nouvelle méthode de connexion GUI
-            Personne utilisateur = SystemeComptes.connexionGUI(identifiant, motDePasse,co);
-            
-            if (utilisateur != null) {
-                fenetrePrincipale.setUtilisateur(utilisateur, co);
-                JOptionPane.showMessageDialog(this, "Connexion réussie!", "Succès", JOptionPane.INFORMATION_MESSAGE);
+            try {
+                Personne utilisateur = SystemeComptes.connexionGUI(identifiant, motDePasse,co);
                 
-                // Si c'est un client, vérifier et supprimer les réservations impayées
-                if (utilisateur instanceof Client) {
-                    Client client = (Client) utilisateur;
-                    GestionReservations.supprimer_reservation_impayeeGUI(client.getId_client(), co);
-                    GestionReservations.verifier_paiement_acomptesGUI(client.getId_client(), co);
+                if (utilisateur != null) {
+                    fenetrePrincipale.setUtilisateur(utilisateur, co);
+                    JOptionPane.showMessageDialog(this, "Connexion réussie!", "Succès", JOptionPane.INFORMATION_MESSAGE);
+                    
+                    // Si c'est un client, vérifier et supprimer les réservations impayées
+                    if (utilisateur instanceof Client) {
+                        Client client = (Client) utilisateur;
+                        GestionReservations.supprimer_reservation_impayeeGUI(client.getId_client(), co);
+                        GestionReservations.verifier_paiement_acomptesGUI(client.getId_client(), co);
+                    }
+                    
+                    fenetrePrincipale.afficherPanel("ACCUEIL");
+                } else {
+                    JOptionPane.showMessageDialog(this, "Identifiants incorrects!", "Erreur", JOptionPane.ERROR_MESSAGE);
                 }
-                
-                fenetrePrincipale.afficherPanel("ACCUEIL");
-            } else {
-                JOptionPane.showMessageDialog(this, "Identifiants incorrects!", "Erreur", JOptionPane.ERROR_MESSAGE);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Erreur lors de la connexion: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Erreur lors de la connexion!", "Erreur", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Erreur: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

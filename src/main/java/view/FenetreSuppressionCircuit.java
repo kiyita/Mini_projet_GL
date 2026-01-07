@@ -30,7 +30,11 @@ public class FenetreSuppressionCircuit extends JDialog {
         comboCircuits.addActionListener(e -> {
             String selected = (String) comboCircuits.getSelectedItem();
             if (selected != null) {
-                id_circuit_selectionne = Integer.parseInt(selected.split(" ")[1]);
+                try {
+                    id_circuit_selectionne = Integer.parseInt(selected.split(" ")[1]);
+                } catch (NumberFormatException | ArrayIndexOutOfBoundsException ex) {
+                    JOptionPane.showMessageDialog(this, "Erreur lors de la sélection du circuit: " + ex.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
+                }
             }
         });
         panel.add(comboCircuits);
@@ -50,12 +54,16 @@ public class FenetreSuppressionCircuit extends JDialog {
     }
 
     private void chargerCircuits(Connection co) {
-        ArrayList<Circuit> circuits = GestionCircuits.obtenirTousLesCircuitsGUI(co);
-        for (Circuit circuit : circuits) {
-            String item = "ID: " + circuit.getId_circuit() + " | " +
-                    circuit.getVille_depart().getNom() + " -> " + circuit.getVille_arrivee().getNom() +
-                    " | Départ: " + circuit.getDate_depart() + " | Prix: " + circuit.getPrix_personne() + "€";
-            comboCircuits.addItem(item);
+        try {
+            ArrayList<Circuit> circuits = GestionCircuits.obtenirTousLesCircuitsGUI(co);
+            for (Circuit circuit : circuits) {
+                String item = "ID: " + circuit.getId_circuit() + " | " +
+                        circuit.getVille_depart().getNom() + " -> " + circuit.getVille_arrivee().getNom() +
+                        " | Départ: " + circuit.getDate_depart() + " | Prix: " + circuit.getPrix_personne() + "€";
+                comboCircuits.addItem(item);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erreur lors du chargement des circuits: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -65,16 +73,20 @@ public class FenetreSuppressionCircuit extends JDialog {
             return;
         }
 
-        int confirm = JOptionPane.showConfirmDialog(this, "Êtes-vous sûr de vouloir supprimer ce circuit?", "Confirmation", JOptionPane.YES_NO_OPTION);
-        if (confirm == JOptionPane.YES_OPTION) {
-            // Appeler la méthode métier de GestionCircuits
-            if (GestionCircuits.suppression_circuitGUI(id_circuit_selectionne, co)) {
-                JOptionPane.showMessageDialog(this, "Circuit supprimé avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
-                validee = true;
-                setVisible(false);
-            } else {
-                JOptionPane.showMessageDialog(this, "Erreur lors de la suppression!", "Erreur", JOptionPane.ERROR_MESSAGE);
+        try {
+            int confirm = JOptionPane.showConfirmDialog(this, "Êtes-vous sûr de vouloir supprimer ce circuit?", "Confirmation", JOptionPane.YES_NO_OPTION);
+            if (confirm == JOptionPane.YES_OPTION) {
+                // Appeler la méthode métier de GestionCircuits
+                if (GestionCircuits.suppression_circuitGUI(id_circuit_selectionne, co, this)) {
+                    JOptionPane.showMessageDialog(this, "Circuit supprimé avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
+                    validee = true;
+                    setVisible(false);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Erreur lors de la suppression!", "Erreur", JOptionPane.ERROR_MESSAGE);
+                }
             }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erreur: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 

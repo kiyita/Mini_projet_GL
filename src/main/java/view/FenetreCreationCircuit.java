@@ -4,7 +4,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.sql.Connection;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import gestionnaire.GestionCircuits;
 import model.DeplacementJournalier;
@@ -83,7 +82,7 @@ public class FenetreCreationCircuit extends JDialog {
             }
 
             // Appeler la méthode métier de GestionCircuits
-            if (GestionCircuits.creation_circuitGUI(nb_places, prix_personne, liste_deplacements, co)) {
+            if (GestionCircuits.creation_circuitGUI(nb_places, prix_personne, liste_deplacements, co, this)) {
                 JOptionPane.showMessageDialog(this, "Circuit créé avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
                 validee = true;
                 setVisible(false);
@@ -91,7 +90,11 @@ public class FenetreCreationCircuit extends JDialog {
                 JOptionPane.showMessageDialog(this, "Erreur lors de la création du circuit!", "Erreur", JOptionPane.ERROR_MESSAGE);
             }
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Format invalide!", "Erreur", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Format numérique invalide: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
+        } catch (java.time.format.DateTimeParseException e) {
+            JOptionPane.showMessageDialog(this, "Format de date invalide! Utilisez le format yyyy-MM-dd (ex: 2025-12-15)", "Erreur", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erreur: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 

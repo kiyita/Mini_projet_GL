@@ -89,7 +89,13 @@ public class FenetreInscription extends JPanel {
         }
 
         try {
-            int tel = Integer.parseInt(telephone);
+            int tel;
+            try {
+                tel = Integer.parseInt(telephone);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "Le téléphone doit être un nombre: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
             String type = typeCompte.equals("Client") ? "c" : "a";
 
             Personne utilisateur = SystemeComptes.inscriptionGUI(nom, prenom, adresse, tel, motDePasse, type, co);
@@ -109,8 +115,8 @@ public class FenetreInscription extends JPanel {
             } else {
                 JOptionPane.showMessageDialog(this, "Erreur lors de l'inscription!", "Erreur", JOptionPane.ERROR_MESSAGE);
             }
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Téléphone invalide!", "Erreur", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erreur lors de l'inscription: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

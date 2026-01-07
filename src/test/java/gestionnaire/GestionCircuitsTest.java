@@ -86,7 +86,7 @@ class GestionCircuitsTest {
         when(rs2.getTimestamp("heure_arrivee")).thenReturn(Timestamp.valueOf(LocalDateTime.of(2025, 12, 2, 18, 0)));
 
         //on fait l'appel a la fonction dans le cas ou la personne n'a demande aucun parametre precis
-        ArrayList<Circuit> circuit = GestionCircuits.filtrage_circuitsGUI("", "", "", "", "", "", 1, co);
+        ArrayList<Circuit> circuit = GestionCircuits.filtrage_circuitsGUI("", "", "", "", "", "", 1, co, null);
 
 
         assertNotNull(circuit);
@@ -135,7 +135,7 @@ class GestionCircuitsTest {
                 new Ville("La Crau")));
 
         //on cree un circuit avce les 2 jours de deplacements du dessus et le prix c'est 666 sous et ya 20 places
-        boolean result = GestionCircuits.creation_circuitGUI(20, 666, deplacements, co);
+        boolean result = GestionCircuits.creation_circuitGUI(20, 666, deplacements, co, null);
 
 
         assertTrue(result);
@@ -161,7 +161,7 @@ class GestionCircuitsTest {
         when(st2.executeUpdate()).thenReturn(1);
 
         //on surrpime le circuit d'id 666
-        boolean result = GestionCircuits.suppression_circuitGUI(666, co);
+        boolean result = GestionCircuits.suppression_circuitGUI(666, co, null);
 
         assertTrue(result);
 
@@ -181,7 +181,7 @@ class GestionCircuitsTest {
         //pour dire ca a pas amrche
         when(st2.executeUpdate()).thenReturn(0);
 
-        boolean result2 = GestionCircuits.suppression_circuitGUI(999, co);
+        boolean result2 = GestionCircuits.suppression_circuitGUI(999, co, null);
 
         assertFalse(result2);
 
@@ -215,7 +215,7 @@ class GestionCircuitsTest {
                 new Ville("Paris"), new Ville("Lyon"));
 
         //on modifie la 1e journee du circuit 666
-        boolean result = GestionCircuits.modification_circuitGUI(666, 1, nouveau, co);
+        boolean result = GestionCircuits.modification_circuitGUI(666, 1, nouveau, co, null);
 
         //ca amarche comme on veut
         assertTrue(result);
@@ -241,7 +241,7 @@ class GestionCircuitsTest {
 
 
 
-        Ville result = GestionCircuits.creation_villeGUI("Petaouchnok les Pins", "France", "oui", 20, co);
+        Ville result = GestionCircuits.creation_villeGUI("Petaouchnok les Pins", "France", "oui", 20, co, null);
 
 
         assertNotNull(result);
@@ -276,7 +276,7 @@ class GestionCircuitsTest {
         when(rs.getString("pays")).thenReturn("Fronce");
         when(rs.getString("hotel_nom_ville")).thenReturn("hotelu");
 
-        Ville ville = GestionCircuits.verifierEtChargerVilleGUI("villlle",co);
+        Ville ville = GestionCircuits.verifierEtChargerVilleGUI("villlle",co, null);
 
         assertNotNull(ville);
         verify(st).setString(1, "villlle");
@@ -369,7 +369,7 @@ class GestionCircuitsTest {
         when(rs.getDate("date_journee")).thenReturn(Date.valueOf(expectedDate));
 
 
-        LocalDate resultat = GestionCircuits.obtenirDateJourneeGUI(666, 1, co);
+        LocalDate resultat = GestionCircuits.obtenirDateJourneeGUI(666, 1, co, null);
 
 
         assertNotNull(resultat);

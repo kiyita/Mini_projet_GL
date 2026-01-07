@@ -5,7 +5,6 @@ import java.awt.*;
 import java.sql.Connection;
 import java.util.ArrayList;
 import gestionnaire.GestionCircuits;
-import gestionnaire.GestionReservations;
 import model.Circuit;
 import model.Personne;
 import model.Client;
@@ -145,7 +144,7 @@ public class FenetreCircuit extends JPanel {
         }
         
         try {
-            circuitsResultats = GestionCircuits.filtrage_circuitsGUI(dateDepart, dateArrivee, paysDepart, villeDepart, paysArrivee, villeArrivee, nbPersonnes, co);
+            circuitsResultats = GestionCircuits.filtrage_circuitsGUI(dateDepart, dateArrivee, paysDepart, villeDepart, paysArrivee, villeArrivee, nbPersonnes, co, this);
             afficherListeCircuits();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Erreur lors de la recherche: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);

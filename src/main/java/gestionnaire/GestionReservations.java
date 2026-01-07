@@ -2,15 +2,12 @@ package gestionnaire;
 
 import model.Agent;
 import model.Client;
-import model.Main;
 import model.Personne;
 
 import javax.swing.*;
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Scanner;
 
 public class GestionReservations {
 
@@ -34,7 +31,6 @@ public class GestionReservations {
             Client c = (Client) p;
 
             try {
-                //Connection conn = GestionBDD.getConnection();
 
                 //on recupere le nombre de places associees au circuit
                 String requete1 = "select nb_place from Circuit where id_circuit=?;";
@@ -346,7 +342,7 @@ public class GestionReservations {
         try {
 
 
-            // Afficher les informations de la réservation
+            // afficher les informations de la réservation
             String requete_info = "SELECT r.id_reservation, r.statut, r.montant_restant, r.nb_places_reservees, r.circuit, c.id_circuit, c.ville_depart, c.ville_arrivee " +
                     "FROM reservation r " +
                     "JOIN circuit c ON r.circuit = c.id_circuit " +
@@ -371,13 +367,13 @@ public class GestionReservations {
                 int result = JOptionPane.showConfirmDialog(null, message, "Confirmation d'annulation", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
                 if (result == JOptionPane.YES_OPTION) {
-                    // Supprimer la réservation
+                    // supprimer la réservation
                     String requete_delete = "DELETE FROM reservation WHERE id_reservation = ?";
                     PreparedStatement ps_delete = co.prepareStatement(requete_delete);
                     ps_delete.setInt(1, id_reservation);
                     ps_delete.executeUpdate();
 
-                    // Mettre à jour le nombre de places disponibles dans le circuit
+                    // mettre à jour le nombre de places disponibles dans le circuit
                     String updateCircuit = "UPDATE circuit SET nb_place = nb_place + ? WHERE id_circuit = ?";
                     PreparedStatement psUpdate = co.prepareStatement(updateCircuit);
                     psUpdate.setInt(1, nb_places_reservees);

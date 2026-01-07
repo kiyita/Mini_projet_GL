@@ -98,14 +98,16 @@ public class FenetreCreationJournee extends JDialog {
                     ville_depart_type, ville_arrivee_type);
             validee = true;
             setVisible(false);
+        } catch (java.time.format.DateTimeParseException e) {
+            JOptionPane.showMessageDialog(this, "Format d'heure invalide! Utilisez le format H:mm (ex: 14:30)", "Erreur", JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Format invalide! " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Erreur: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private Ville verifierEtChargerVille(String nomVille, Connection co) {
         // Appeler la méthode métier de GestionCircuits
-        Ville ville = GestionCircuits.verifierEtChargerVilleGUI(nomVille, co);
+        Ville ville = GestionCircuits.verifierEtChargerVilleGUI(nomVille, co, this);
         
         if (ville == null) {
             // La ville n'existe pas, proposer la création
@@ -114,13 +116,13 @@ public class FenetreCreationJournee extends JDialog {
                 "Ville non trouvée", JOptionPane.YES_NO_OPTION);
             
             if (choix == JOptionPane.YES_OPTION) {
-                // Créer la ville via un dialog
+                // créer ville via un dialog
                 FenetreCreationVille dialogVille = new FenetreCreationVille(this, co);
-                // Pré-remplir le nom de la ville
+                // pré-remplir  nom ville
                 dialogVille.setNomVille(nomVille);
                 return dialogVille.getVilleCreee();
             } else {
-                return null; // Annulation
+                return null; // annulation
             }
         } else {
             return ville;

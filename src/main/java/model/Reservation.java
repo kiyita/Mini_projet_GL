@@ -19,14 +19,6 @@ public class Reservation {
         date_reservation = LocalDateTime.now();
     }
 
-    public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client, LocalDateTime date_reservation) {
-        this.num_reservation = num_reservation;
-        this.statut = statut;
-        this.circuit = circuit;
-        this.client = client;
-        this.date_reservation = date_reservation;
-    }
-
     public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client, LocalDate date_reservation) {
         this.num_reservation = num_reservation;
         this.statut = statut;

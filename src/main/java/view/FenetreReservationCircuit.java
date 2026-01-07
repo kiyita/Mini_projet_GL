@@ -5,7 +5,6 @@ import java.awt.*;
 import java.sql.Connection;
 
 import gestionnaire.GestionReservations;
-import model.Client;
 import model.Circuit;
 import model.Personne;
 
@@ -70,11 +69,15 @@ public class FenetreReservationCircuit extends JDialog {
     }
 
     private void confirmerReservation(Connection co) {
-        // Appeler la méthode GUI de GestionReservations
-        boolean succes = GestionReservations.procedure_reservationGUI(utilisateur, circuit.getId_circuit(), co);
-        
-        if (succes) {
-            dispose();
+        try {
+            // Appeler la méthode GUI de GestionReservations
+            boolean succes = GestionReservations.procedure_reservationGUI(utilisateur, circuit.getId_circuit(), co);
+            
+            if (succes) {
+                dispose();
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erreur lors de la réservation: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

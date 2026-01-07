@@ -13,7 +13,6 @@ public class FenetreModificationCircuit extends JDialog {
     private JComboBox<String> comboCircuits;
     private JComboBox<String> comboJournees;
     private int id_circuit_selectionne = -1;
-    private int id_journee_selectionne = -1;
     private boolean validee = false;
 
     public FenetreModificationCircuit(JFrame parent, Connection co) {
@@ -33,8 +32,12 @@ public class FenetreModificationCircuit extends JDialog {
         comboCircuits.addActionListener(e -> {
             String selected = (String) comboCircuits.getSelectedItem();
             if (selected != null) {
-                id_circuit_selectionne = Integer.parseInt(selected.split(" ")[1]);
-                chargerJournees(co);
+                try {
+                    id_circuit_selectionne = Integer.parseInt(selected.split(" ")[1]);
+                    chargerJournees(co);
+                } catch (NumberFormatException | ArrayIndexOutOfBoundsException ex) {
+                    JOptionPane.showMessageDialog(this, "Erreur lors de la sélection du circuit: " + ex.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
+                }
             }
         });
         panel.add(comboCircuits);
@@ -67,10 +70,14 @@ public class FenetreModificationCircuit extends JDialog {
     }
 
     private void chargerJournees(Connection co) {
-        comboJournees.removeAllItems();
-        ArrayList<Integer> journees = GestionCircuits.obtenirJourneesCircuitGUI(id_circuit_selectionne, co);
-        for (Integer journee : journees) {
-            comboJournees.addItem("Journée " + journee);
+        try {
+            comboJournees.removeAllItems();
+            ArrayList<Integer> journees = GestionCircuits.obtenirJourneesCircuitGUI(id_circuit_selectionne, co);
+            for (Integer journee : journees) {
+                comboJournees.addItem("Journée " + journee);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erreur lors du chargement des journées: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -80,24 +87,33 @@ public class FenetreModificationCircuit extends JDialog {
             return;
         }
 
-        int num_journee_selectionnee = comboJournees.getSelectedIndex() + 1;
-        
-        // Récupérer la date de la journée depuis la base de données
-        LocalDate date_journee = GestionCircuits.obtenirDateJourneeGUI(id_circuit_selectionne, num_journee_selectionnee, co);
-
-        // Ouvrir un dialog pour modifier la journée
-        FenetreCreationJournee dialogModifJournee = new FenetreCreationJournee(this, num_journee_selectionnee, date_journee, co);
-        if (dialogModifJournee.estValidee()) {
-            DeplacementJournalier nouveauDeplacement = dialogModifJournee.getDeplacementCreee();
-
-            // Appeler la méthode métier de GestionCircuits
-            if (GestionCircuits.modification_circuitGUI(id_circuit_selectionne, num_journee_selectionnee, nouveauDeplacement, co)) {
-                JOptionPane.showMessageDialog(this, "Journée modifiée avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
-                validee = true;
-                setVisible(false);
-            } else {
-                JOptionPane.showMessageDialog(this, "Erreur lors de la modification!", "Erreur", JOptionPane.ERROR_MESSAGE);
+        try {
+            int num_journee_selectionnee = comboJournees.getSelectedIndex() + 1;
+            
+            // Récupérer la date de la journée depuis la base de données
+            LocalDate date_journee = GestionCircuits.obtenirDateJourneeGUI(id_circuit_selectionne, num_journee_selectionnee, co, this);
+            
+            // Vérifier que la journée a bien été trouvée
+            if (date_journee == null) {
+                return;
             }
+
+            // Ouvrir un dialog pour modifier la journée
+            FenetreCreationJournee dialogModifJournee = new FenetreCreationJournee(this, num_journee_selectionnee, date_journee, co);
+            if (dialogModifJournee.estValidee()) {
+                DeplacementJournalier nouveauDeplacement = dialogModifJournee.getDeplacementCreee();
+
+                // Appeler la méthode métier de GestionCircuits
+                if (GestionCircuits.modification_circuitGUI(id_circuit_selectionne, num_journee_selectionnee, nouveauDeplacement, co, this)) {
+                    JOptionPane.showMessageDialog(this, "Journée modifiée avec succès!", "Succès", JOptionPane.INFORMATION_MESSAGE);
+                    validee = true;
+                    setVisible(false);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Erreur lors de la modification!", "Erreur", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erreur: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 

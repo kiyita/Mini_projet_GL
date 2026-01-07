@@ -10,7 +10,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Scanner;
 import javax.swing.JOptionPane;
 import javax.swing.JFrame;
 
@@ -23,15 +22,15 @@ public class SystemeComptes {
 
 
     public static Personne connexionGUI(String id_client, String mdp,Connection conn) {
-        // Version GUI de la connexion qui prend les paramètres en entrée
+        // version GUI de la connexion qui prend les paramètres en entrée
         try {
             
 
             
-            // Chiffrer le mot de passe avant la comparaison
+            // chiffrer le mot de passe avant la comparaison
             String mdp_chiffre = Personne.encrytper(mdp);
             
-            // Requête pour vérifier l'identifiant et le mot de passe
+            // requête pour vérifier l'identifiant et le mot de passe
             String query = "SELECT id_personne, nom, prenom, adresse, telephone, mot_de_passe FROM personne WHERE id_personne = ? AND mot_de_passe = ?";
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setString(1, id_client);
@@ -68,20 +67,20 @@ public class SystemeComptes {
         //méthode pour générer un identifiant unique pour chaque utilisateur
         try {
 
-            // Déterminer la lettre en fonction du type d'utilisateur
+            // déterminer la lettre en fonction du type d'utilisateur
             String lettre = type_utilisateur.equalsIgnoreCase("c") ? "c" : "a";
 
-            // Récupérer l'ID le plus haut indépendamment de la lettre
+            // récupérer l'id le plus haut indépendamment de la lettre
             String query = "SELECT id_personne FROM personne ORDER BY CAST(SUBSTRING(id_personne, 2) AS UNSIGNED) DESC LIMIT 1";
             PreparedStatement stmt = conn.prepareStatement(query);
 
             ResultSet rs = stmt.executeQuery();
 
-            int maxNumber = 1; // Numéro de départ si aucun ID n'existe
+            int maxNumber = 1; // num de départ si aucun ID n'existe
 
             if (rs.next()) {
                 String lastId = rs.getString("id_personne");
-                // Extraire la partie numérique et ajouter 1
+                // extraire la partie numérique et ajouter 1
                 String numberPart = lastId.substring(1); // Supprimer la lettre
                 maxNumber = Integer.parseInt(numberPart) + 1;
             }
@@ -95,13 +94,13 @@ public class SystemeComptes {
         }
     }
 
-    // Méthode GUI pour déconnexion
+    // méthode GUI pour déconnexion
     public static boolean deconnexionGUI() {
         //réinitialise la connexion en gros
         return true;
     }
 
-    // Méthode GUI pour afficher les réservations d'un client
+    // méthode GUI pour afficher les réservations d'un client
     public static ArrayList<model.Reservation> afficherReservationsGUI(String id_client,Connection conn) {
         ArrayList<model.Reservation> reservations = new ArrayList<>();
         try {
@@ -124,18 +123,18 @@ public class SystemeComptes {
                 java.time.LocalDate date_reservation = rs.getDate("date_reservation").toLocalDate();
                 boolean statut = rs.getBoolean("statut");
 
-                // Récupérer les infos du circuit
+                // récup les infos du circuit
                 String ville_depart = rs.getString("ville_depart");
                 String ville_arrivee = rs.getString("ville_arrivee");
                 java.time.LocalDateTime date_depart = rs.getTimestamp("date_depart").toLocalDateTime();
                 int prix_personne = rs.getInt("prix_personne");
 
-                // Créer l'objet Reservation pour pouvoir l'afficher
+                // créer l'objet Reservation pour pouvoir l'afficher
                 model.Ville v_depart = new model.Ville(ville_depart);
                 model.Ville v_arrivee = new model.Ville(ville_arrivee);
                 model.Circuit circuit = new model.Circuit(Integer.parseInt(id_circuit_str), v_depart, v_arrivee, 0, new ArrayList<>(), date_depart, date_depart, prix_personne);
 
-                // Créer un Client minimal pour la Reservation
+                // créer un Client minimal pour la Reservation
                 model.Client client = new model.Client(id_client, "", "", "", 0, "");
                 model.Reservation reservation = new model.Reservation(id_reservation, statut, circuit, client, date_reservation);
                 reservations.add(reservation);
@@ -149,20 +148,20 @@ public class SystemeComptes {
     }
 
     public static Personne inscriptionGUI(String nom, String prenom, String adresse, int telephone, String mdp, String type_utilisateur,Connection conn) {
-        // Version GUI de l'inscription qui prend les paramètres en entrée
+        // GUI de l'inscription qui prend les paramètres en entrée
         try {
 
-            // Chiffrer le mot de passe avant de l'insérer
+            // chiffrer le mot de passe avant de l'insérer
             String mdp_chiffre = Personne.encrytper(mdp);
 
-            // Générer un nouvel identifiant unique pour la personne
+            // générer un nouvel identifiant unique pour la personne
             String id_personne = SystemeComptes.genererIdPersonne(type_utilisateur,conn);
 
             if (id_personne == null) {
                 return null;
             }
             
-            // Requête pour insérer le nouvel utilisateur
+            // requête pour insérer le nouvel utilisateur
             String query = "INSERT INTO personne (id_personne, nom, prenom, adresse, telephone, mot_de_passe) VALUES (?, ?, ?, ?, ?, ?)";
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setString(1, id_personne);
@@ -500,7 +499,7 @@ public class SystemeComptes {
 
         try {
 
-            // Menu de sélection des stats
+            // menu de sélection des stats
             String[] options = {
                 "1. Réservations payées sur une période",
                 "2. Réservations non payées en cours",
@@ -521,21 +520,21 @@ public class SystemeComptes {
             if (choix == -1) return null; // Annulation
 
             if (choix == 1) {
-                // Réservations payées
+                // réservations payées
                 resultat=reservations_payees(resultat,parent,conn);
 
             } else if (choix == 2) {
-                // Réservations non payées en cours
+                // réservations non payées en cours
                 resultat = resa_pas_payees_en_cours(resultat,conn);
             } else if (choix == 3) {
-                // Dépense moyenne par client
+                // dépense moyenne par client
                 resultat = depense_moyenne(resultat,parent,conn);
 
             } else if (choix == 4) {
-                // Nombre moyen de circuits par client
+                // nombre moyen de circuits par client
                 resultat = nombre_circuit_client(resultat, parent, conn);
             } else if (choix == 5) {
-                // Répartition des ventes sur un mois
+                // répartition des ventes sur un mois
                 resultat = repartition_vente_un_mois(resultat,parent,conn);
             }
 

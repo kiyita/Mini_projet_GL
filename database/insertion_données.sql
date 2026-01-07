@@ -9,10 +9,6 @@ TRUNCATE TABLE Hotel;
 TRUNCATE TABLE Circuit;
 TRUNCATE TABLE Personne;
 
-
-
-
-
 -- ================================================
 -- TABLE Hotel
 -- ================================================
@@ -44,13 +40,13 @@ INSERT INTO Ville Values ("Madrid","Espagne","Madrid");
 -- ================================================
 
 INSERT INTO Personne (id_personne, nom, prenom, adresse, telephone, mot_de_passe) VALUES
-('c1', 'Geffroy', 'Ethan', 'Lannion', 1234567890, 'mdp'),
-('c2', 'Martin-Lefèvre', 'Alexandre', 'Ozgur Kebab', 0633333333, 'mdp'),
-('c3', 'André', 'Célian', 'Carrefour City', 0987654321, 'mdp'),
-('c4', 'Jourdin', 'Clem', 'Rue des Entrailles', 28032004, 'mdp'),
-('c5', 'Blamart', 'Arthur', 'La Chiche', 42, 'mdp'),
-('a6', 'Bihet', 'Lucie', 'Stanco', 21012004, 'mdp'),
-('a7', 'Rouchouze', 'Alexandre', 'Alpaga', 02032004, 'mdp');
+('c1', 'Geffroy', 'Ethan', 'Lannion', 1234567890, 'wnz'),
+('c2', 'Martin-Lefèvre', 'Alexandre', 'Ozgur Kebab', 0633333333, 'wnz'),
+('c3', 'André', 'Célian', 'Carrefour City', 0987654321, 'wnz'),
+('c4', 'Jourdin', 'Clem', 'Rue des Entrailles', 28032004, 'wnz'),
+('c5', 'Blamart', 'Arthur', 'La Chiche', 42, 'wnz'),
+('a6', 'Bihet', 'Lucie', 'Stanco', 21012004, 'wnz'),
+('a7', 'Rouchouze', 'Alexandre', 'Alpaga', 02032004, 'wnz');
 
 -- ================================================
 -- TABLE Circuit

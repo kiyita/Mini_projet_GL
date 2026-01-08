@@ -89,7 +89,7 @@ INSERT INTO DeplacementJournalier (num_journee, heure_depart, ville_depart, heur
 -- TABLE Reservation
 -- ================================================
 
-INSERT INTO Reservation (statut, circuit, client, nb_places_resevees, date_reservation, montant_restant) VALUES
+INSERT INTO Reservation (statut, circuit, client, nb_places_reservees, date_reservation, montant_restant) VALUES
 (1, 1, 'c1', 2, '2026-09-01', 0),
 (0, 1, 'c2', 1, '2026-09-05', 270),
 

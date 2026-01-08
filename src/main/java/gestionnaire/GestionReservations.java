@@ -8,6 +8,7 @@ import javax.swing.*;
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 
 /**
  * Classe permettant de gérer les réservations avec la création, l'annulation, la suppression des
@@ -304,12 +305,7 @@ public class GestionReservations {
             JOptionPane.showMessageDialog(null, "Erreur SQL : " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
-
-    /**
-     * Permet de supprimer les réservations impayées d'un client
-     * @param id_client identifiant du client dont on veut supprimer les réservations impayées
-     * @param co connexion à la base de données
-     */
+/*
     public static void supprimer_reservation_impayeeGUI(String id_client, Connection co) {
         //méthode GUI pour supprimer les réservations impayées
         // a appeler quand un client se connecte pour dire : "ta réservation bidule a été supprimée"
@@ -334,6 +330,48 @@ public class GestionReservations {
                 ps2.setInt(1, id);
                 ps2.executeUpdate();
                 
+                messageSuppression.append("\n/!\\Votre réservation numéro ").append(id);
+                messageSuppression.append(" a été supprimée car vous n'avez pas payé dans le temps imparti.\n");
+            }
+
+            if (aReservationsSupprimees) {
+                JOptionPane.showMessageDialog(null, messageSuppression.toString(), "Réservations supprimées", JOptionPane.WARNING_MESSAGE);
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Erreur SQL : " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+*/
+
+    /**
+     * Permet de supprimer les réservations impayées d'un client en le prévenant
+     * @param id_client identifiant du client dont on veut supprimer les réservations impayées
+     * @param co connexion à la base de données
+     */
+    public static void supprimer_reservation_impayeeGUI(String id_client, Connection co) {
+        //méthode GUI pour supprimer les réservations impayées
+        // a appeler quand un client se connecte pour dire : "ta réservation bidule a été supprimée"
+
+        try {
+
+            //on appelle la procedure stockee mysql qui fait un select et un delete
+            String requete_procedure = "{CALL supprimer_reservations_impayees_client(?)}";
+
+            CallableStatement cs = co.prepareCall(requete_procedure);
+            cs.setString(1, id_client);
+
+            cs.execute();
+            ResultSet rs1 = cs.getResultSet();
+
+
+            StringBuilder messageSuppression = new StringBuilder();
+            boolean aReservationsSupprimees = false;
+
+            while (rs1.next()) {
+                int id = rs1.getInt("id_reservation");
+                aReservationsSupprimees = true;
+
                 messageSuppression.append("\n/!\\Votre réservation numéro ").append(id);
                 messageSuppression.append(" a été supprimée car vous n'avez pas payé dans le temps imparti.\n");
             }

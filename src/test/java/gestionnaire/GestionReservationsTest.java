@@ -38,6 +38,9 @@ class GestionReservationsTest {
     PreparedStatement ps6;
 
     @Mock
+    CallableStatement cs;
+
+    @Mock
     ResultSet rs;
     @Mock
     ResultSet rs2;
@@ -207,7 +210,7 @@ class GestionReservationsTest {
 
     }
 
-    @Test
+    /*@Test
     void supprimer_reservation_impayeeGUI() throws SQLException {
         //un peu comme le test du dessus, on veut verifier que en back il se passe des choses meme si
         // en vrai ya rien qui est retourne
@@ -236,13 +239,42 @@ class GestionReservationsTest {
             mockPane.verify(() -> JOptionPane.showMessageDialog(isNull(), contains("666 a été supprimée"),
                     eq("Réservations supprimées"), eq(JOptionPane.WARNING_MESSAGE)));
         }
+    }*/
+
+
+
+
+
+    @Test
+    void testSupprimer_reservation_impayeeGUI() throws SQLException {
+
+        when(co.prepareCall(anyString())).thenReturn(cs);
+        when(cs.getResultSet()).thenReturn(rs);
+
+        //faut supprimer la reservation 666 qui n'a pas ete paye
+        when(rs.next()).thenReturn(true, false);
+        when(rs.getInt("id_reservation")).thenReturn(666);
+
+        // je veux toujours pas voir de vrai interface swing dans mes tests
+        try (MockedStatic<JOptionPane> mockPane = mockStatic(JOptionPane.class)) {
+
+            //donc je fais taire l'affichage
+            mockPane.when(() -> JOptionPane.showMessageDialog(any(), anyString(), anyString(), anyInt())).thenAnswer(inv -> null);
+
+            //pour etre sur qu'il n'y ai pas d'exception relevee
+            assertDoesNotThrow(() -> GestionReservations.supprimer_reservation_impayeeGUI("c1", co));
+
+            //on verifie qu'on a bien appele le DELETE sur la reservation numero 666
+            verify(cs).setString(1, "c1");
+            verify(cs).execute();
+
+            //on verifie que en vrai le client a bien recu une alerte pour dire que sa reservation a bien ete supprimee
+            mockPane.verify(() -> JOptionPane.showMessageDialog(isNull(), contains("666 a été supprimée"),
+                    eq("Réservations supprimées"), eq(JOptionPane.WARNING_MESSAGE)));
+        }
+
     }
 
-    /*
-    @Test
-    void testSupprimer_reservation_impayeeGUI() {
-    }
-    */
 
     @Test
     void annuler_reservationGUI() throws SQLException{

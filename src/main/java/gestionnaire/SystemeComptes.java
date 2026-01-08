@@ -626,6 +626,8 @@ public class SystemeComptes {
 
             if (choix == -1) return null; // Annulation
 
+            choix++;//parce que choix entre 0 et 4 sinon avec le JOptionPane
+
             if (choix == 1) {
                 // réservations payées
                 resultat=reservations_payees(resultat,parent,conn);

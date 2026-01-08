@@ -3,10 +3,8 @@ package gestionnaire;
 import model.Circuit;
 import model.Ville;
 import model.DeplacementJournalier;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+
+import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
@@ -199,6 +197,7 @@ public class GestionCircuits {
         try {
 
 
+            //ca marche mais normalement ya pas besoin de ca grace a ON DELETE CASCADE
             // supprimer d'abord les déplacements associés
             String deleteDisplaceQuery = "DELETE FROM deplacementjournalier WHERE circuit_id_circuit = ?";
             PreparedStatement deleteDisplaceStmt = conn.prepareStatement(deleteDisplaceQuery);
@@ -217,6 +216,30 @@ public class GestionCircuits {
             return false;
         }
     }
+
+
+    /**
+     * Permet de supprimer tous les circuits ayant déjà commencé
+     * @param parent fenêtre d'affichage Swing
+     * @param co connexion à la base de données
+     */
+    public static void supprimer_circuits_passes(Component parent, Connection co) {
+        try {
+            String sql = "{CALL supprimer_circuits_passes()}";
+            //on supprime les circuits qui sont deja commence grace a la procedure stockee
+            try (CallableStatement stmt = co.prepareCall(sql)) {
+                stmt.execute();
+            }
+        }catch(SQLException e ){
+            //faut prier pour ne jamais arriver la parce que c'est etrange pour un client de savoir ca
+            JOptionPane.showMessageDialog(parent, "Erreur lors de la suppression des circuits passés: " + e.getMessage(), "Erreur SQL", JOptionPane.ERROR_MESSAGE);
+        }
+
+    }
+
+
+
+
 
     /**
      * Permet de modifier un circuit en remplaçant un déplacement journalier par un autre

@@ -6,6 +6,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 import gestionnaire.GestionBDD;
+import gestionnaire.GestionCircuits;
 import model.Personne;
 import model.Client;
 import model.Agent;
@@ -22,6 +23,10 @@ public class FenetrePrincipale extends JFrame {
     private FenetreReservations panelReservations;
     
     public FenetrePrincipale(Connection co) {
+
+        //des qu'on ouvre l'application :
+        GestionCircuits.supprimer_circuits_passes(this,co);
+
         setTitle("YuumiTour Operator");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 600);
@@ -39,7 +44,7 @@ public class FenetrePrincipale extends JFrame {
                 }
             }
         });
-        
+
         // Créer le CardLayout pour switcher entre panels
         cardLayout = new CardLayout();
         panelContainer = new JPanel(cardLayout);

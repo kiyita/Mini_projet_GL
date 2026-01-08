@@ -172,7 +172,7 @@ class SystemeComptesTest {
         assertNotNull(liste_reservations);
         assertEquals(1, liste_reservations.size());
         //verif sur la reservation contenue dans la liste
-        Reservation r = liste_reservations.getFirst();
+        Reservation r = liste_reservations.get(0);
         assertEquals(1, r.getNum_reservation());
         assertTrue(r.getStatut());
         assertEquals("c001", r.getClient().getId_client());

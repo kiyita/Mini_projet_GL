@@ -92,7 +92,7 @@ class GestionCircuitsTest {
         assertNotNull(circuit);
         assertEquals(1, circuit.size());
 
-        Circuit c = circuit.getFirst();
+        Circuit c = circuit.get(0);
         assertEquals(1, c.getId_circuit());
         assertEquals(20, c.getNb_place());
         //assertEquals("Paris", c.getVille_depart());

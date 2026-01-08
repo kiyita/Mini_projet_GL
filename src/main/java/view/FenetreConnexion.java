@@ -81,7 +81,7 @@ public class FenetreConnexion extends JPanel {
                     if (utilisateur instanceof Client) {
                         Client client = (Client) utilisateur;
                         GestionReservations.supprimer_reservation_impayeeGUI(client.getId_client(), co);
-                        GestionReservations.verifier_paiement_acomptesGUI(client.getId_client(), co);
+                        GestionReservations.verifier_paiement_restantGUI(client.getId_client(), co);
                     }
                     
                     fenetrePrincipale.afficherPanel("ACCUEIL");

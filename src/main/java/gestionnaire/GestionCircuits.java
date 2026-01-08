@@ -12,6 +12,10 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import java.awt.Component;
 
+/**
+ * Classe permettant la gestion des circuits avec l'affichage et le tri des circuits, la création,
+ * modification et suppression des circuits ou encore des villes associées
+ */
 public class GestionCircuits {
 
     //METHODES
@@ -20,6 +24,19 @@ public class GestionCircuits {
 
 /////////////////////////////////////////////////////////////////////////////////////
 
+    /**
+     * Permet de trier les circuits en fonction des paramètres demandés par l'utilisateur
+     * @param date_depart date du départ du circuit voulue, peut être vide
+     * @param date_arrivee date d'arrivée du circuit voulue, peut être vide
+     * @param pays_depart pays de départ du circuit voulu, peut être vide
+     * @param ville_depart ville de départ du circuit voulue, peut être vide
+     * @param pays_arrivee pays d'arrivée du circuit voulu, peut être vide
+     * @param ville_arrivee ville d'arrivée du circuit voulue, peut être vide
+     * @param nb_personnes nombre de places que le client veut potentiellement réserver pour le circuit voulu
+     * @param conn connexion à la base de données
+     * @param parent fenêtre d'affichage Swing
+     * @return liste des circuits correspondants aux paramètres demandés par l'utilisateur
+     */
     public static ArrayList<Circuit> filtrage_circuitsGUI(String date_depart, String date_arrivee, String pays_depart, String ville_depart, String pays_arrivee, String ville_arrivee, int nb_personnes, Connection conn, Component parent) {
         ArrayList<Circuit> circuits = new ArrayList<>();
 
@@ -111,8 +128,16 @@ public class GestionCircuits {
     }
 
 
-    // GUI pour créer un circuit
-    public static boolean creation_circuitGUI(int nb_places, double prix_personne,
+    /**
+     * Permet de créer un nouveau circuit selon les critères donnés par l'utilisateur
+     * @param nb_places nombre de places initiales pour le circuit
+     * @param prix_personne prix par personne pour le circuit
+     * @param liste_deplacements liste des déplacements journaliers pour le circuit
+     * @param conn connexion à la base de données
+     * @param parent fenêtre d'affichage Swing
+     * @return vrai si la création a réussi, faux en cas d'erreur
+     */
+    public static boolean creation_circuitGUI(int nb_places, int prix_personne,
         ArrayList<DeplacementJournalier> liste_deplacements, Connection conn, Component parent) {
         try {
 
@@ -163,7 +188,13 @@ public class GestionCircuits {
         }
     }
 
-    // GUI pour supprimer un circuit
+    /**
+     * Permet de supprimer un circuit en ayant son identifiant
+     * @param id_circuit identifiant du circuit à supprimer
+     * @param conn connexion à la base de données
+     * @param parent fenêtre d'affichage Swing
+     * @return vrai si la suppression a bien été effectuée, faux sinon
+     */
     public static boolean suppression_circuitGUI(int id_circuit, Connection conn, Component parent) {
         try {
 
@@ -187,7 +218,15 @@ public class GestionCircuits {
         }
     }
 
-    // GUI pour modifier un déplacement d'un circuit
+    /**
+     * Permet de modifier un circuit en remplaçant un déplacement journalier par un autre
+     * @param id_circuit identifiant du circuit à modifier
+     * @param num_journee numéro de la journée à changer
+     * @param nouveau_deplacement déplacement journalier remplaçant l'ancien
+     * @param conn connexion à la base de données
+     * @param parent fenêtre d'affichage Swing
+     * @return vrai si la modification a bien été effectuée, faux sinon
+     */
     public static boolean modification_circuitGUI(int id_circuit, int num_journee,
         DeplacementJournalier nouveau_deplacement, Connection conn, Component parent) {
         try {
@@ -247,7 +286,16 @@ public class GestionCircuits {
         }
     }
 
-    // GUI pour créer une ville et son hôtel
+    /**
+     * Permet de créer une nouvelle ville dans la base de données avec l'hôtel associé
+     * @param nom_ville nom de la ville a créer
+     * @param pays nom du pays dans lequel se situe la ville
+     * @param nom_hotel nom de l'hôtel associé à la ville
+     * @param nb_etoiles nombre d'étoiles de l'hôtel
+     * @param conn connexion à la base de données
+     * @param parent fenêtre d'affichage Swing
+     * @return l'objet ville de la ville nouvellement créée, null si échec de la création de la ville
+     */
     public static Ville creation_villeGUI(String nom_ville, String pays, String nom_hotel, int nb_etoiles, Connection conn, Component parent) {
         try {
 
@@ -277,7 +325,13 @@ public class GestionCircuits {
         }
     }
 
-    // GUI pour vérifier et charger une ville
+    /**
+     * Permet de vérifier l'existence d'une ville dans la base de données et de la renvoyer le cas échéant
+     * @param nomVille nom de la ville à rechercher
+     * @param conn connexion à la base de données
+     * @param parent fenêtre d'affichage Swing
+     * @return l'objet ville de la ville recherchée, null si la ville n'existe pas ou en cas d'erreur
+     */
     public static Ville verifierEtChargerVilleGUI(String nomVille, Connection conn, Component parent) {
         try {
 
@@ -301,7 +355,11 @@ public class GestionCircuits {
         }
     }
 
-    // GUI pour récupérer tous les circuits
+    /**
+     * Permet d'obtenir la liste complète de tous les circuits dans la base de données
+     * @param conn connexion à la base de données
+     * @return liste de tous les circuits dans la base de données
+     */
     public static ArrayList<Circuit> obtenirTousLesCircuitsGUI(Connection conn) {
         ArrayList<Circuit> circuits = new ArrayList<>();
         try {
@@ -329,7 +387,12 @@ public class GestionCircuits {
         return circuits;
     }
 
-    // GUI pour récupérer les journées d'un circuit
+    /**
+     * Permet de récupérer les numéros des journées composant un circuit
+     * @param id_circuit identifiant du circuit dont on veut les journées
+     * @param conn connexion à la base de données
+     * @return liste des numéros des journées du circuit voulu
+     */
     public static ArrayList<Integer> obtenirJourneesCircuitGUI(int id_circuit, Connection conn) {
         ArrayList<Integer> journees = new ArrayList<>();
         try {
@@ -348,7 +411,14 @@ public class GestionCircuits {
         return journees;
     }
 
-    // GUI pour récupérer la date d'une journée d'un circuit
+    /**
+     * Permet d'obtenir la date et l'heure d'une journée dans un circuit précis
+     * @param id_circuit identifiant du circuit dont on veut la date et l'heure d'une journée
+     * @param num_journee numéro de la journée dans le circuit dont on veut les informations
+     * @param conn connexion à la base de données
+     * @param parent fenêtre d'affichage Swing
+     * @return date et heure de la journée du circuit voulu
+     */
     public static java.time.LocalDate obtenirDateJourneeGUI(int id_circuit, int num_journee, Connection conn, Component parent) {
         try {
 

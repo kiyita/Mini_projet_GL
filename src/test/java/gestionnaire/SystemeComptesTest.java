@@ -218,7 +218,7 @@ class SystemeComptesTest {
 
 
     @Test
-    void calculer_stats_utilisatorsGUI() {
+    void calculer_stats_utilisateurGUI() {
         //c'est une demande a l'utilisateur donc on ne calcule  rien, on ne fait pas vraiment quelque chose dans le code
         //doc il n'y a que peu d'interet a tester cette fonction, ce qu'on testerait serait en fait les fonctions swing
         //que nous n'avons pas developpe nous meme

@@ -3,7 +3,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-
+/**
+ * Classe permettant de gérer la connexion et la déconnexion à la base de données
+ */
 public class GestionBDD {
     private static final String HOST = "localhost";
     private static final int PORT = 3306;
@@ -22,6 +24,12 @@ public class GestionBDD {
                     "?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";
     private static Connection connexionTest = null;
 
+    /**
+     * Permet la création de la connexion à la base de données MySQL si elle n'existe pas déjà, renvoie
+     * la connexion existante sinon
+     * @return connexion à la base de données
+     * @throws SQLException en cas d'échec à la connexion à la base de données
+     */
     public static Connection getConnection() throws SQLException {
         if (connexion == null || connexion.isClosed()) {
             connexion = DriverManager.getConnection(URL, USER, PASSWORD);
@@ -29,6 +37,10 @@ public class GestionBDD {
         return connexion;
     }
 
+    /**
+     * Permet de fermer la connexion à la base de données
+     * @throws SQLException en cas d'échec de la fermeture de la connexion à la base de données
+     */
     public static void closeConnection() throws SQLException {
         if (connexion != null && !connexion.isClosed()) {
             connexion.close();

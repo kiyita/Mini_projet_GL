@@ -13,6 +13,10 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.JFrame;
 
+/**
+ * Classe permettant de gérer les comptes, comme l'inscription, la connexion, la déconnexion et la vue des
+ * statistiques
+ */
 public class SystemeComptes {
 
 
@@ -20,9 +24,15 @@ public class SystemeComptes {
     //METHODES
 
 
-
+    /**
+     * Permet à un utilisateur qui existe déjà dans la base de données de se connecter à l'application
+      * @param id_client identifiant de l'utilisateur qui veut se connecter
+     * @param mdp mot de passe de l'utilisateur qui veut se connecter
+     * @param conn connexion à la base de données
+     * @return l'objet Personne correspondant à l'utilisateur qui s'est connecté
+     */
     public static Personne connexionGUI(String id_client, String mdp,Connection conn) {
-        // version GUI de la connexion qui prend les paramètres en entrée
+        // version GUI de la connexion
         try {
             
 
@@ -63,6 +73,13 @@ public class SystemeComptes {
         }
     }
 
+    /**
+     * Permet de générer un identifiant pour un nouvel utilisateur, il commencera par a pour un agent
+     * et par c pour un client, le chiffre qui vient ensuite sera calculé par rapport au récédent (ordre croissant)
+     * @param type_utilisateur premiere lettre de l'identifiant de l'utilisateur : a ou c
+     * @param conn connexion à la base de données
+     * @return identifiant complet de l'utilisateur
+     */
     public static String genererIdPersonne(String type_utilisateur,Connection conn) {
         //méthode pour générer un identifiant unique pour chaque utilisateur
         try {
@@ -94,13 +111,22 @@ public class SystemeComptes {
         }
     }
 
-    // méthode GUI pour déconnexion
+
+    /**
+     * Permet la déconnexion (fonction décorative)
+     * @return vrai
+     */
     public static boolean deconnexionGUI() {
         //réinitialise la connexion en gros
         return true;
     }
 
-    // méthode GUI pour afficher les réservations d'un client
+    /**
+     * Permet d'accéder à toutes les réservations qu'un client a faites
+     * @param id_client identifiant du client
+     * @param conn connexion à la base de données
+     * @return liste de toutes les réservations que le client a faites
+     */
     public static ArrayList<model.Reservation> afficherReservationsGUI(String id_client,Connection conn) {
         ArrayList<model.Reservation> reservations = new ArrayList<>();
         try {
@@ -147,6 +173,18 @@ public class SystemeComptes {
         return reservations;
     }
 
+    /**
+     * Permet à un nouvel utilisateur de s'inscrire sur l'application et donc d'enregistrer ses paramètres
+     *  dans la base de données, connecte l'utilisateur quand il s'est inscrit
+     * @param nom nom de l'utilisateur
+     * @param prenom prénom de l'utilisateur
+     * @param adresse adresse physique de l'utilisateur
+     * @param telephone numéro de téléphone ed l'utilisateur
+     * @param mdp mot de passe de l'utilisateur (sera enregistré encrypté)
+     * @param type_utilisateur type d'utilisateur : agent a ou client c
+     * @param conn connexion à la base de données
+     * @return l'objet Personne correspondant à la personne qui s'est inscrite
+     */
     public static Personne inscriptionGUI(String nom, String prenom, String adresse, int telephone, String mdp, String type_utilisateur,Connection conn) {
         // GUI de l'inscription qui prend les paramètres en entrée
         try {
@@ -187,7 +225,11 @@ public class SystemeComptes {
         }
     }
 
-
+    /**
+     * Permet de faire matcher une entrée utilisateur à un mois existant (entre 1 et 12)
+     * @param mois valeur entrée par l'utilisateur censé représenter un mois
+     * @return l'entier correspondant au mois entré, -1 si l'entrée ne correspond pas à un mois réel, 0 si on veut voir la statistique sur une année entière
+     */
     public static int mois_en_entier(String mois){
         try {
             int mois_entier = Integer.parseInt(mois);
@@ -202,6 +244,12 @@ public class SystemeComptes {
         }
     }
 
+    /**
+     * Permet de demander à l'utilisateur de choisir le mois dont il veut voir les statistiques et d'indiquer
+     * si une erreur a eu lieu
+     * @param parent fenêtre d'affichage Swing
+     * @return mois demandé par l'utilisateur, 0 si l'utilisateur veut voir la stat sur une année
+     */
     public static int moisGUI(javax.swing.JFrame parent) {
         String message = "Entrez le numéro du mois (0-12):\n\n" +
                 "~ Mettez 0 pour le mois et l'année et vous aurez l'information depuis la création du site\n" +
@@ -223,7 +271,12 @@ public class SystemeComptes {
         return mois;
     }
 
-
+    /**
+     * Permet de faire matcher une entrée utilisateur à une année existante
+     * @param annee valeur entrée par l'utilisateur censée représenter une année
+     * @param mois mois qui a été choisi préalablement
+     * @return l'année demandée, -1 si elle est négative, -2 si l'utilisateur a mis 0 pour l'année et pas le mois, -3 si ce n'est pas un chiffre, 0 si la personne veut la stat depuis le début de création de l'appli
+     */
     public static int annee_en_entier(String annee,int mois){
         try {
             int annee_entier = Integer.parseInt(annee);
@@ -242,7 +295,13 @@ public class SystemeComptes {
     }
 
 
-
+    /**
+     * Permet de demander à l'utilisateur de choisir l'année dont il veut voir les statistiques et indique
+     * si l'entrée de l'utilisateur est invalide
+     * @param parent fenêtre d'affichage Swing
+     * @param mois mos préalablement entré par l'utilisateur
+     * @return l'année demandée, 0 si l'utilisateur veut voir la statistique depuis la création de l'appli, -1 en cas d'erreur
+     */
     public static int anneeGUI(javax.swing.JFrame parent, int mois) {
         String message = "Entrez l'année:";
         int annee = -1;
@@ -253,7 +312,7 @@ public class SystemeComptes {
             annee=annee_en_entier(input,mois);
 
             if(annee==-1){
-                javax.swing.JOptionPane.showMessageDialog(parent, "L'année doit être positive", "Erreur", javax.swing.JOptionPane.ERROR_MESSAGE);
+                javax.swing.JOptionPane.showMessageDialog(parent, "L'année doit être positive, Yuumi Tour n'existait pas en Rome Antique ;)", "Erreur", javax.swing.JOptionPane.ERROR_MESSAGE);
             }else if (annee==-2) {
                 javax.swing.JOptionPane.showMessageDialog(parent, "Vous ne pouvez pas sélectionner 0 pour l'année sans avoir mis 0 pour le mois", "Erreur", javax.swing.JOptionPane.ERROR_MESSAGE);
                 annee=-1;
@@ -267,7 +326,16 @@ public class SystemeComptes {
     }
 
 
-
+    /**
+     * Permet de calculer toutes les réservations qui ont été payées entièrement sur une période donnée
+     * si le mois et l'année choisis sont à 0 alors c'est depuis la création de l'application, si seul el
+     * mois vaut 0 alors on regarde sur une année entière
+     * @param resultat pour stocker le résultat de la requête
+     * @param parent fenêtre d'affichage Swing
+     * @param conn connexion à la base de données
+     * @return résultat de la requête sous la forme d'une phrase
+     * @throws SQLException génère une exception en cas d'erreur avec la base de données
+     */
     public static StringBuilder reservations_payees(StringBuilder resultat, JFrame parent, Connection conn) throws SQLException{
         int mois = moisGUI(parent);
         if (mois == -1) return null;
@@ -339,6 +407,13 @@ public class SystemeComptes {
         return resultat;
     }
 
+    /**
+     Permet de calculer toutes les réservations qui n'ont été payées entièrement actuellement
+     * @param resultat pour stocker le résultat de la requête
+     * @param conn connexion à la base de données
+     * @return résultat de la requête sous la forme d'une phrase
+     * @throws SQLException génère une exception en cas d'erreur avec la base de données
+     */
     public static StringBuilder resa_pas_payees_en_cours(StringBuilder resultat, Connection conn) throws SQLException{
         String requete = "select count(*) from reservation join circuit on reservation.circuit = circuit.id_circuit where statut=0 and date_depart>=now();";
         PreparedStatement ps = conn.prepareStatement(requete);
@@ -353,7 +428,16 @@ public class SystemeComptes {
     }
 
 
-
+    /**
+     Permet de calculer la dépense moyenne effetuée par personne sur une période donnée
+     * si le mois et l'année choisis sont à 0 alors c'est depuis la création de l'application, si seul el
+     * mois vaut 0 alors on regarde sur une année entière
+     * @param resultat pour stocker le résultat de la requête
+     * @param parent fenêtre d'affichage Swing
+     * @param conn connexion à la base de données
+     * @return résultat de la requête sous la forme d'une phrase
+     * @throws SQLException génère une exception en cas d'erreur avec la base de données
+     */
     public static StringBuilder depense_moyenne(StringBuilder resultat, JFrame parent, Connection conn) throws SQLException{
         int mois = moisGUI(parent);
         if (mois == -1) return null;
@@ -398,7 +482,16 @@ public class SystemeComptes {
         return resultat;
     }
 
-
+    /**
+     Permet de calculer le nombre moyen de circuits réservés sur une période donnée
+     * si le mois et l'année choisis sont à 0 alors c'est depuis la création de l'application, si seul el
+     * mois vaut 0 alors on regarde sur une année entière
+     * @param resultat pour stocker le résultat de la requête
+     * @param parent fenêtre d'affichage Swing
+     * @param conn connexion à la base de données
+     * @return résultat de la requête sous la forme d'une phrase
+     * @throws SQLException génère une exception en cas d'erreur avec la base de données
+     */
     public static StringBuilder nombre_circuit_client(StringBuilder resultat,JFrame parent , Connection conn) throws SQLException{
         int mois = moisGUI(parent);
         if (mois == -1) return null;
@@ -444,6 +537,14 @@ public class SystemeComptes {
 
     }
 
+    /**
+     Permet de connaitre combien de circuit ont été réservés et quand sur un mois donné
+     * @param resultat pour stocker le résultat de la requête
+     * @param parent fenêtre d'affichage Swing
+     * @param conn connexion à la base de données
+     * @return résultat de la requête sous la forme d'une phrase
+     * @throws SQLException génère une exception en cas d'erreur avec la base de données
+     */
     public static StringBuilder repartition_vente_un_mois(StringBuilder resultat,JFrame parent , Connection conn) throws SQLException{
         int mois = moisGUI(parent);
         while (mois == 0 || mois == -1) {
@@ -494,7 +595,13 @@ public class SystemeComptes {
         return resultat;
     }
 
-    public static String calculer_stats_utilisatorsGUI(JFrame parent,Connection conn) {
+    /**
+     Permet de demander à l'utilisateur les statistiques qu'il souhaite voir et d'afficher le résultat
+     * @param parent fenêtre d'affichage Swing
+     * @param conn connexion à la base de données
+     * @return résultat de la requête sous la forme d'une phrase
+     */
+    public static String calculer_stats_utilisateurGUI(JFrame parent, Connection conn) {
         StringBuilder resultat = new StringBuilder();
 
         try {

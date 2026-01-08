@@ -53,7 +53,7 @@ public class FenetreStatistiques extends JDialog {
     }
 
     private void afficherStatistiques(JTextArea textArea, Connection co) {
-        String stats = SystemeComptes.calculer_stats_utilisatorsGUI((JFrame) getParent(), co);
+        String stats = SystemeComptes.calculer_stats_utilisateurGUI((JFrame) getParent(), co);
         if (stats != null) {
             textArea.setText(stats);
         }

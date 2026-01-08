@@ -1,9 +1,6 @@
 package gestionnaire;
 
-import model.Agent;
 import model.Client;
-import model.Personne;
-import model.Reservation;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,10 +11,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 
 import javax.swing.*;
-import java.awt.*;
 import java.sql.*;
 import java.time.LocalDate;
-import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -138,6 +133,8 @@ class GestionReservationsTest {
         //et il reste 2 mois pour payer
         //l'id de reservation c'est 666
 
+        Client client = new Client("c1", "Escobato sur l'eau", "Pablo", "quelque part", 666, "oui");
+
         when(co.prepareStatement(anyString())).thenReturn(ps1).thenReturn(ps2);
 
         when(ps1.executeQuery()).thenReturn(rs);
@@ -157,7 +154,7 @@ class GestionReservationsTest {
             mockPane.when(() -> JOptionPane.showConfirmDialog(any(), anyString(), anyString(), anyInt(), anyInt())).thenReturn(JOptionPane.YES_OPTION);
 
 
-            boolean result = GestionReservations.paiement_restantGUI(666, co);
+            boolean result = GestionReservations.paiement_restantGUI(666, client, co);
 
             //"ca a marche" :
             assertTrue(result);
@@ -171,7 +168,7 @@ class GestionReservationsTest {
     }
 
     @Test
-    void verifier_paiement_acomptesGUI() throws SQLException{
+    void verifier_paiement_restantGUI() throws SQLException{
 
 
         when(co.prepareStatement(anyString())).thenReturn(ps1).thenReturn(ps2);
@@ -196,7 +193,7 @@ class GestionReservationsTest {
 
 
             //l'id du client c'est 1, je veux pas que ca renvoie d'erreur
-            assertDoesNotThrow(() -> GestionReservations.verifier_paiement_acomptesGUI("c1", co));
+            assertDoesNotThrow(() -> GestionReservations.verifier_paiement_restantGUI("c1", co));
 
             //pour verifier que en vrai ya un message qui est cense s'afficher quand meme
             mockPane.verify(() -> JOptionPane.showMessageDialog(
@@ -250,6 +247,8 @@ class GestionReservationsTest {
     @Test
     void annuler_reservationGUI() throws SQLException{
 
+        Client client = new Client("c1", "Escobato sur l'eau", "Pablo", "quelque part", 666, "oui");
+
         //on regarde les infos de la reservations, puis on la supprime et
         // on met a jour le nombre de places restantes pour le circuit
         when(co.prepareStatement(anyString())).thenReturn(ps1).thenReturn(ps2).thenReturn(ps3);
@@ -280,7 +279,7 @@ class GestionReservationsTest {
             mockPane.when(() -> JOptionPane.showMessageDialog(any(), anyString(), anyString(), anyInt())).thenAnswer(inv -> null);
 
 
-            boolean resultat = GestionReservations.annuler_reservationGUI(666, co);
+            boolean resultat = GestionReservations.annuler_reservationGUI(666,client, co);
 
 
             assertTrue(resultat);

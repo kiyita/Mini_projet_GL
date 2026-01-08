@@ -260,7 +260,7 @@ public class FenetrePrincipale extends JFrame {
         try{
             Connection co = GestionBDD.getConnection();
             SwingUtilities.invokeLater(() -> new FenetrePrincipale(co));
-
+            GestionBDD.closeConnection();
         } catch (SQLException e) {
             System.out.println("Impossible d'établir la connexion avec la base de données");
             throw new RuntimeException(e);

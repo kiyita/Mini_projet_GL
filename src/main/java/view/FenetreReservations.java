@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.util.ArrayList;
 import gestionnaire.SystemeComptes;
 import gestionnaire.GestionReservations;
+import model.Personne;
 import model.Reservation;
 import model.Client;
 
@@ -60,8 +61,8 @@ public class FenetreReservations extends JPanel {
         JButton btnRetour = new JButton("Retour");
         
         btnActualiser.addActionListener(e -> chargerReservations(co));
-        btnPayer.addActionListener(e -> payerAcompte(co));
-        btnAnnuler.addActionListener(e -> annulerReservation(co));
+        btnPayer.addActionListener(e -> payerAcompte(fenetrePrincipale.getUtilisateur(),co));
+        btnAnnuler.addActionListener(e -> annulerReservation(fenetrePrincipale.getUtilisateur(),co));
         btnRetour.addActionListener(e -> fenetrePrincipale.afficherPanel("ACCUEIL"));
         
         panelBoutons.add(btnActualiser);
@@ -112,7 +113,7 @@ public class FenetreReservations extends JPanel {
         }
     }
     
-    private void payerAcompte(Connection co) {
+    private void payerAcompte(Personne p, Connection co) {
         int selectedRow = tableReservations.getSelectedRow();
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this, "Veuillez sélectionner une réservation", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -128,14 +129,14 @@ public class FenetreReservations extends JPanel {
         }
         
         // Appeler la méthode de paiement du reste
-        boolean succes = GestionReservations.paiement_restantGUI(reservation.getNum_reservation(), co);
+        boolean succes = GestionReservations.paiement_restantGUI(reservation.getNum_reservation(), p, co);
         
         if (succes) {
             chargerReservations(co);
         }
     }
     
-    private void annulerReservation(Connection co) {
+    private void annulerReservation(Personne p, Connection co) {
         int selectedRow = tableReservations.getSelectedRow();
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this, "Veuillez sélectionner une réservation à annuler", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -145,7 +146,7 @@ public class FenetreReservations extends JPanel {
         Reservation reservation = reservations.get(selectedRow);
         
         // Appeler la méthode d'annulation du gestionnaire
-        boolean succes = GestionReservations.annuler_reservationGUI(reservation.getNum_reservation(), co);
+        boolean succes = GestionReservations.annuler_reservationGUI(reservation.getNum_reservation(), p, co);
         
         if (succes) {
             chargerReservations(co);

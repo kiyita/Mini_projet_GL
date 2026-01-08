@@ -65,7 +65,7 @@ public class FenetreCreationCircuit extends JDialog {
 
         try {
             int nb_places = Integer.parseInt(champNbPlaces.getText());
-            double prix_personne = Double.parseDouble(champPrixPersonne.getText());
+            int prix_personne = Integer.parseInt(champPrixPersonne.getText());
             LocalDate date_actuelle = LocalDate.parse(champDateDepart.getText());
             int nb_journees = Integer.parseInt(champNbJournees.getText());
 

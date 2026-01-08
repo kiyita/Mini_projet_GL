@@ -1,0 +1,229 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FenetreCreationCircuit</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">view</a>
+</div>
+
+<h1>Coverage Summary for Class: FenetreCreationCircuit (view)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FenetreCreationCircuit</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/55)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package view;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.sql.Connection;
+&nbsp;import java.time.LocalDate;
+&nbsp;import java.util.ArrayList;
+&nbsp;import gestionnaire.GestionCircuits;
+&nbsp;import model.DeplacementJournalier;
+&nbsp;
+&nbsp;public class FenetreCreationCircuit extends JDialog {
+&nbsp;    private JTextField champNbPlaces;
+&nbsp;    private JTextField champPrixPersonne;
+&nbsp;    private JTextField champDateDepart;
+&nbsp;    private JTextField champNbJournees;
+&nbsp;    private ArrayList&lt;DeplacementJournalier&gt; liste_deplacements;
+<b class="nc">&nbsp;    private boolean validee = false;</b>
+&nbsp;
+&nbsp;    public FenetreCreationCircuit(JFrame parent, Connection co) {
+<b class="nc">&nbsp;        super(parent, &quot;Création d&#39;un circuit&quot;, true);</b>
+<b class="nc">&nbsp;        this.liste_deplacements = new ArrayList&lt;&gt;();</b>
+<b class="nc">&nbsp;        setSize(500, 400);</b>
+<b class="nc">&nbsp;        setLocationRelativeTo(parent);</b>
+<b class="nc">&nbsp;        creerInterface(co);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void creerInterface(Connection co) {
+<b class="nc">&nbsp;        JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));</b>
+<b class="nc">&nbsp;        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));</b>
+&nbsp;
+<b class="nc">&nbsp;        champNbPlaces = new JTextField();</b>
+<b class="nc">&nbsp;        champPrixPersonne = new JTextField();</b>
+<b class="nc">&nbsp;        champDateDepart = new JTextField();</b>
+<b class="nc">&nbsp;        champNbJournees = new JTextField();</b>
+&nbsp;
+<b class="nc">&nbsp;        panel.add(new JLabel(&quot;Nombre de places :&quot;));</b>
+<b class="nc">&nbsp;        panel.add(champNbPlaces);</b>
+<b class="nc">&nbsp;        panel.add(new JLabel(&quot;Prix par personne :&quot;));</b>
+<b class="nc">&nbsp;        panel.add(champPrixPersonne);</b>
+<b class="nc">&nbsp;        panel.add(new JLabel(&quot;Date de départ (yyyy-MM-dd) :&quot;));</b>
+<b class="nc">&nbsp;        panel.add(champDateDepart);</b>
+<b class="nc">&nbsp;        panel.add(new JLabel(&quot;Nombre de journées :&quot;));</b>
+<b class="nc">&nbsp;        panel.add(champNbJournees);</b>
+&nbsp;
+<b class="nc">&nbsp;        JPanel panelBoutons = new JPanel(new FlowLayout());</b>
+<b class="nc">&nbsp;        JButton btnValider = new JButton(&quot;Valider&quot;);</b>
+<b class="nc">&nbsp;        JButton btnAnnuler = new JButton(&quot;Annuler&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        btnValider.addActionListener(e -&gt; valider(co));</b>
+<b class="nc">&nbsp;        btnAnnuler.addActionListener(e -&gt; annuler());</b>
+&nbsp;
+<b class="nc">&nbsp;        panelBoutons.add(btnValider);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnAnnuler);</b>
+&nbsp;
+<b class="nc">&nbsp;        add(panel, BorderLayout.CENTER);</b>
+<b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void valider(Connection co) {
+<b class="nc">&nbsp;        if (champNbPlaces.getText().isEmpty() || champPrixPersonne.getText().isEmpty() ||</b>
+<b class="nc">&nbsp;                champDateDepart.getText().isEmpty() || champNbJournees.getText().isEmpty()) {</b>
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Veuillez remplir tous les champs!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;
+&nbsp;        try {
+<b class="nc">&nbsp;            int nb_places = Integer.parseInt(champNbPlaces.getText());</b>
+<b class="nc">&nbsp;            int prix_personne = Integer.parseInt(champPrixPersonne.getText());</b>
+<b class="nc">&nbsp;            LocalDate date_actuelle = LocalDate.parse(champDateDepart.getText());</b>
+<b class="nc">&nbsp;            int nb_journees = Integer.parseInt(champNbJournees.getText());</b>
+&nbsp;
+<b class="nc">&nbsp;            liste_deplacements.clear();</b>
+<b class="nc">&nbsp;            for (int i = 1; i &lt;= nb_journees; i++) {</b>
+<b class="nc">&nbsp;                FenetreCreationJournee dialogJournee = new FenetreCreationJournee(this, i, date_actuelle, co);</b>
+<b class="nc">&nbsp;                if (dialogJournee.estValidee()) {</b>
+<b class="nc">&nbsp;                    liste_deplacements.add(dialogJournee.getDeplacementCreee());</b>
+<b class="nc">&nbsp;                    date_actuelle = date_actuelle.plusDays(1);</b>
+&nbsp;                } else {
+<b class="nc">&nbsp;                    JOptionPane.showMessageDialog(this, &quot;Création du circuit annulée&quot;, &quot;Info&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+&nbsp;                    return;
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;            // Appeler la méthode métier de GestionCircuits
+<b class="nc">&nbsp;            if (GestionCircuits.creation_circuitGUI(nb_places, prix_personne, liste_deplacements, co, this)) {</b>
+<b class="nc">&nbsp;                JOptionPane.showMessageDialog(this, &quot;Circuit créé avec succès!&quot;, &quot;Succès&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+<b class="nc">&nbsp;                validee = true;</b>
+<b class="nc">&nbsp;                setVisible(false);</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                JOptionPane.showMessageDialog(this, &quot;Erreur lors de la création du circuit!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;            }
+&nbsp;        } catch (NumberFormatException e) {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Format numérique invalide: &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        } catch (java.time.format.DateTimeParseException e) {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Format de date invalide! Utilisez le format yyyy-MM-dd (ex: 2025-12-15)&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Erreur: &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void annuler() {
+<b class="nc">&nbsp;        validee = false;</b>
+<b class="nc">&nbsp;        setVisible(false);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public ArrayList&lt;DeplacementJournalier&gt; getDeplacements() {
+<b class="nc">&nbsp;        return liste_deplacements;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean estValidee() {
+<b class="nc">&nbsp;        return validee;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

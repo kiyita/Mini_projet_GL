@@ -1,0 +1,609 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GestionReservations</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">gestionnaire</a>
+</div>
+
+<h1>Coverage Summary for Class: GestionReservations (gestionnaire)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GestionReservations</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    83,3%
+  </span>
+  <span class="absValue">
+    (5/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    52,5%
+  </span>
+  <span class="absValue">
+    (21/40)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    78,1%
+  </span>
+  <span class="absValue">
+    (146/187)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package gestionnaire;
+&nbsp;
+&nbsp;import model.Agent;
+&nbsp;import model.Client;
+&nbsp;import model.Personne;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.sql.*;
+&nbsp;import java.time.LocalDate;
+&nbsp;import java.time.temporal.ChronoUnit;
+&nbsp;import java.util.ArrayList;
+&nbsp;
+&nbsp;/**
+&nbsp; * Classe permettant de gérer les réservations avec la création, l&#39;annulation, la suppression des
+&nbsp; * réservations impayées ou encore le paiement du montant restant d&#39;une réservation
+&nbsp; */
+<b class="nc">&nbsp;public class GestionReservations {</b>
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    //METHODES GUI
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de réserver un circuit et d&#39;enregistrer la réservation. Demande à l&#39;utilisateur le nombre
+&nbsp;     * de places qu&#39;il souhaite réserver et lui indique le prix à payer (réduction de 5% si un multiple
+&nbsp;     * de 3 circuits ont déjà été réservés et complètement payés). L&#39;utilisateur peut payer la somme totale
+&nbsp;     * d&#39;un coup ou payer d&#39;abord l&#39;acompte de 10% puis le reste plus tard
+&nbsp;     * @param p client souhaitant réserver un circuit
+&nbsp;     * @param id_circuit identifiant du circuit à réserver
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return vrai si la réservation a bien été enregistrée dans la base de données, faux sinon
+&nbsp;     */
+&nbsp;    public static boolean procedure_reservationGUI(Personne p, int id_circuit, Connection conn) {
+&nbsp;        //méthode GUI pour gérer la procédure de réservation
+&nbsp;        //il me faut id_circuit, id client, nb de places reservees à demander
+&nbsp;        //statut pas payé de base, date de réservation est aujourd&#39;hui
+&nbsp;
+<b class="pc">&nbsp;        if (p instanceof Client c) {</b>
+&nbsp;
+&nbsp;            try {
+&nbsp;
+&nbsp;                //on recupere le nombre de places associees au circuit
+<b class="fc">&nbsp;                String requete1 = &quot;select nb_place from Circuit where id_circuit=?;&quot;;</b>
+<b class="fc">&nbsp;                PreparedStatement ps1 = conn.prepareStatement(requete1);</b>
+<b class="fc">&nbsp;                ps1.setInt(1, id_circuit);</b>
+<b class="fc">&nbsp;                ResultSet rs1 = ps1.executeQuery();</b>
+<b class="fc">&nbsp;                rs1.next();</b>
+<b class="fc">&nbsp;                int nb_places_restantes = rs1.getInt(1);</b>
+&nbsp;
+&nbsp;                /*
+&nbsp;                en fait l&#39;attribut nombre de place qui est dans la table circuit evolue au fil du temps,
+&nbsp;                c&#39;est pas le nombre de place qu&#39;on a au debut
+&nbsp;                //on recupere le nombre de places deja prises pour le circuit
+&nbsp;                String requete2 = &quot;select sum(nb_places_reservees) from Circuit join reservation on circuit.id_circuit = reservation.circuit where id_circuit=?;&quot;;
+&nbsp;                PreparedStatement ps2 = conn.prepareStatement(requete2);
+&nbsp;                ps2.setInt(1, id_circuit);
+&nbsp;                ResultSet rs2 = ps2.executeQuery();
+&nbsp;                rs2.next();
+&nbsp;                int nb_places_prises = rs2.getInt(1);*/
+&nbsp;
+&nbsp;                //on regarde combien il reste de places dispo
+&nbsp;                //int nb_places_restantes = nb_places_circuit ;//- nb_places_prises;
+&nbsp;
+<b class="pc">&nbsp;                if (nb_places_restantes != 0) {</b>
+&nbsp;                    //choix du nombre de places voulues
+<b class="fc">&nbsp;                    String messageNbPlaces = &quot;Combien de places voulez vous reserver pour ce circuit ? Il reste &quot; + nb_places_restantes + &quot; places.&quot;;</b>
+&nbsp;                    
+<b class="fc">&nbsp;                    String inputNbPlaces = JOptionPane.showInputDialog(null, messageNbPlaces, &quot;1&quot;);</b>
+<b class="pc">&nbsp;                    if (inputNbPlaces == null) {</b>
+<b class="nc">&nbsp;                        return false; // Annulation</b>
+&nbsp;                    }
+&nbsp;
+<b class="fc">&nbsp;                    int choix = -1;</b>
+&nbsp;                    try {
+<b class="fc">&nbsp;                        choix = Integer.parseInt(inputNbPlaces);</b>
+<b class="pc">&nbsp;                        while (choix &lt; 1 || choix &gt; nb_places_restantes) {</b>
+<b class="nc">&nbsp;                            JOptionPane.showMessageDialog(null, &quot;Choix invalide. Veuillez entrer un nombre entre 1 et &quot; + nb_places_restantes, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;                            inputNbPlaces = JOptionPane.showInputDialog(null, messageNbPlaces, &quot;1&quot;);</b>
+<b class="nc">&nbsp;                            if (inputNbPlaces == null) {</b>
+<b class="nc">&nbsp;                                return false; // Annulation</b>
+&nbsp;                            }
+<b class="nc">&nbsp;                            choix = Integer.parseInt(inputNbPlaces);</b>
+&nbsp;                        }
+&nbsp;                    } catch (NumberFormatException e) {
+<b class="nc">&nbsp;                        JOptionPane.showMessageDialog(null, &quot;Entrée invalide. Veuillez entrer un nombre.&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;                        return false;</b>
+&nbsp;                    }
+&nbsp;
+&nbsp;                    //on regarde combien de circuits la personne a reserve et entierement paye pour appliquer une reduction
+<b class="fc">&nbsp;                    String requete4 = &quot;select count(circuit) from reservation where client = ? and statut=1;&quot;;</b>
+<b class="fc">&nbsp;                    PreparedStatement ps4 = conn.prepareStatement(requete4);</b>
+<b class="fc">&nbsp;                    ps4.setString(1, c.getId_client());</b>
+<b class="fc">&nbsp;                    ResultSet rs4 = ps4.executeQuery();</b>
+<b class="fc">&nbsp;                    rs4.next();</b>
+<b class="fc">&nbsp;                    int nb_circuits_reserves = rs4.getInt(1);</b>
+&nbsp;
+&nbsp;                    //procedure de paiement
+&nbsp;                    //combien le circuit coute pour une personne
+<b class="fc">&nbsp;                    String requete3 = &quot;select prix_personne from Circuit where id_circuit=?;&quot;;</b>
+<b class="fc">&nbsp;                    PreparedStatement ps3 = conn.prepareStatement(requete3);</b>
+<b class="fc">&nbsp;                    ps3.setInt(1, id_circuit);</b>
+<b class="fc">&nbsp;                    ResultSet rs3 = ps3.executeQuery();</b>
+<b class="fc">&nbsp;                    rs3.next();</b>
+<b class="fc">&nbsp;                    int prix_personne = rs3.getInt(1);</b>
+&nbsp;
+&nbsp;                    //combien ca coute pour le nombre de places prises
+<b class="fc">&nbsp;                    float prix_total = prix_personne * choix;</b>
+&nbsp;
+<b class="fc">&nbsp;                    StringBuilder messagePaiement = new StringBuilder();</b>
+<b class="fc">&nbsp;                    messagePaiement.append(&quot;Nous allons passer à la procédure de paiement :\n\n&quot;);</b>
+&nbsp;
+<b class="pc">&nbsp;                    if ((nb_circuits_reserves + 1) % 3 == 0) {</b>
+<b class="nc">&nbsp;                        float prix_total2 = prix_total - (5 * prix_total / 100); //remise de 5% tous les 3 voyages</b>
+<b class="nc">&nbsp;                        messagePaiement.append(&quot;\n %%% Félicitations %%% \n&quot;);</b>
+<b class="nc">&nbsp;                        messagePaiement.append(&quot;comme vous avez déjà commandé un multiple de 3 circuits chez nous, &quot;);</b>
+<b class="nc">&nbsp;                        messagePaiement.append(&quot;vous avez le droit à une remise de 5% !\n\n&quot;);</b>
+<b class="nc">&nbsp;                        messagePaiement.append(&quot;1 place de ce circuit coute normalement : &quot;).append(prix_personne).append(&quot; euros par personne.\n&quot;);</b>
+<b class="nc">&nbsp;                        messagePaiement.append(&quot;Donc au total, vous devrez payer &quot;).append(prix_total).append(&quot; euros. \n&quot;);</b>
+<b class="nc">&nbsp;                        messagePaiement.append(&quot;Mais avec la réduction, vous passez à &quot;).append(prix_total2).append(&quot; euros !&quot;);</b>
+<b class="nc">&nbsp;                        prix_total = prix_total2;</b>
+&nbsp;                    } else {
+<b class="fc">&nbsp;                        messagePaiement.append(&quot;1 place de ce circuit coute : &quot;).append(prix_personne).append(&quot; euros par personne.\n&quot;);</b>
+<b class="fc">&nbsp;                        messagePaiement.append(&quot;Donc au total, vous devrez payer &quot;).append(prix_total).append(&quot; euros. \n&quot;);</b>
+&nbsp;                    }
+&nbsp;
+<b class="fc">&nbsp;                    JOptionPane.showMessageDialog(null, messagePaiement.toString(), &quot;Informations tarifaires&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+&nbsp;
+<b class="fc">&nbsp;                    float acompte = prix_total * 0.1f;</b>
+<b class="fc">&nbsp;                    float reste_a_payer = prix_total - acompte;</b>
+&nbsp;
+<b class="fc">&nbsp;                    String messageAcompte = &quot;un acompte de 10% est à payer maintenant, c&#39;est à dire &quot; + acompte + &quot; euros. \n&quot; +</b>
+&nbsp;                            &quot;(sans quoi la réservation ne sera pas comptabilisée)\n&quot; +
+&nbsp;                            &quot;Vous devrez régler le reste maximum 1 mois avant le début du circuit.\n&quot; +
+&nbsp;                            &quot;/!\\ Si vous ne payez pas les 90% restant 1 mois avant le début du circuit,\n&quot; +
+&nbsp;                            &quot; la réservation sera annulée et vous ne pourrez pas être remboursé /!\\ \n&quot;;
+&nbsp;
+<b class="fc">&nbsp;                    int resultPaiement = JOptionPane.showConfirmDialog(null, messageAcompte, &quot;Validation du paiement&quot;, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);</b>
+&nbsp;                    
+<b class="pc">&nbsp;                    if (resultPaiement != JOptionPane.YES_OPTION) {</b>
+<b class="nc">&nbsp;                        return false; // Annulation</b>
+&nbsp;                    }
+&nbsp;
+<b class="fc">&nbsp;                    JOptionPane.showMessageDialog(null, &quot;\n Acompte correctement paye \n&quot;, &quot;Paiement&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+&nbsp;
+<b class="fc">&nbsp;                    LocalDate aujourdhui1 = LocalDate.now();</b>
+<b class="fc">&nbsp;                    Date aujourdhui2 = Date.valueOf(aujourdhui1);</b>
+&nbsp;
+<b class="fc">&nbsp;                    String inserer = &quot;INSERT INTO reservation (statut, circuit, client, nb_places_reservees,date_reservation,montant_restant) VALUES (?,?,?,?,?,?);&quot;;</b>
+<b class="fc">&nbsp;                    PreparedStatement ps5 = conn.prepareStatement(inserer);</b>
+<b class="fc">&nbsp;                    ps5.setInt(2, id_circuit);</b>
+<b class="fc">&nbsp;                    ps5.setString(3, c.getId_client());</b>
+<b class="fc">&nbsp;                    ps5.setInt(4, choix);</b>
+<b class="fc">&nbsp;                    ps5.setDate(5, aujourdhui2);</b>
+&nbsp;
+<b class="fc">&nbsp;                    String messagePaiementComplet = &quot;Voulez-vous payer le reste dès maintenant ?&quot;;</b>
+<b class="fc">&nbsp;                    int resultPaiementComplet = JOptionPane.showConfirmDialog(null, messagePaiementComplet, &quot;Paiement complet&quot;, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);</b>
+&nbsp;
+<b class="pc">&nbsp;                    if (resultPaiementComplet == JOptionPane.NO_OPTION) {</b>
+<b class="fc">&nbsp;                        ps5.setInt(1, 0); //statut pas paye pour l&#39;instant</b>
+<b class="fc">&nbsp;                        ps5.setFloat(6, reste_a_payer);</b>
+&nbsp;                    } else {
+<b class="nc">&nbsp;                        ps5.setInt(1, 1); //statut paye tout paye</b>
+<b class="nc">&nbsp;                        ps5.setFloat(6, 0);</b>
+&nbsp;                    }
+&nbsp;
+<b class="fc">&nbsp;                    ps5.executeUpdate();</b>
+<b class="fc">&nbsp;                    JOptionPane.showMessageDialog(null, &quot;Réservation bien enregistrée ! &quot;, &quot;Succès&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+&nbsp;                    
+&nbsp;                    // Mettre à jour le nombre de places disponibles dans le circuit
+<b class="fc">&nbsp;                    String updateCircuit = &quot;UPDATE circuit SET nb_place = nb_place - ? WHERE id_circuit = ?&quot;;</b>
+<b class="fc">&nbsp;                    PreparedStatement psUpdate = conn.prepareStatement(updateCircuit);</b>
+<b class="fc">&nbsp;                    psUpdate.setInt(1, choix);</b>
+<b class="fc">&nbsp;                    psUpdate.setInt(2, id_circuit);</b>
+<b class="fc">&nbsp;                    psUpdate.executeUpdate();</b>
+&nbsp;                    
+<b class="fc">&nbsp;                    return true;</b>
+&nbsp;
+&nbsp;                } else { //s&#39;il ne reste plus aucune place disponible
+<b class="nc">&nbsp;                    JOptionPane.showMessageDialog(null, &quot;Il n&#39;y a plus de places restantes pour ce circuit. Vous ne pouvez donc pas le réserver&quot;, &quot;Indisponible&quot;, JOptionPane.WARNING_MESSAGE);</b>
+<b class="nc">&nbsp;                    return false;</b>
+&nbsp;                }
+&nbsp;
+&nbsp;            } catch (SQLException e) {
+<b class="nc">&nbsp;                JOptionPane.showMessageDialog(null, &quot;Erreur : &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;                return false;</b>
+&nbsp;            }
+&nbsp;        } else {
+&nbsp;            //à priori, on ne peut pas arriver dans cette partie du code
+<b class="nc">&nbsp;            Agent a = (Agent) p;</b>
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(null, </b>
+&nbsp;                &quot;Vous êtes un agent, connectez vous en tant que client si vous voulez réserver un circuit&quot; ,
+&nbsp;                &quot;Accès refusé&quot;, 
+&nbsp;                JOptionPane.WARNING_MESSAGE);
+<b class="nc">&nbsp;            return false;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de payer le montant restant d&#39;une réservation non encore complètement payée
+&nbsp;     * @param id_reservation identifiant de la réservation dont on veut payer le montant restant
+&nbsp;     * @param p client qui veut payer le montant restant
+&nbsp;     * @param co connexion à la base de données
+&nbsp;     * @return vrai si le paiement a bien été pris en compte, faux sinon
+&nbsp;     */
+&nbsp;    public static boolean paiement_restantGUI(int id_reservation, Personne p, Connection co) {
+&nbsp;        //méthode GUI pour gérer le paiement du reste du montant
+<b class="pc">&nbsp;        if (p instanceof Client c) {</b>
+&nbsp;            try {
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;                String requete1 = &quot;select montant_restant, date_depart from reservation join circuit on circuit.id_circuit = reservation.circuit where id_reservation=? AND client=?;&quot;;</b>
+<b class="fc">&nbsp;                PreparedStatement ps1 = co.prepareStatement(requete1);</b>
+<b class="fc">&nbsp;                ps1.setInt(1, id_reservation);</b>
+<b class="fc">&nbsp;                ps1.setString(2, c.getId_client());</b>
+<b class="fc">&nbsp;                ResultSet rs1 = ps1.executeQuery();</b>
+<b class="fc">&nbsp;                rs1.next();</b>
+<b class="fc">&nbsp;                float reste_a_payer = rs1.getFloat(1);</b>
+<b class="fc">&nbsp;                Date date_depart = rs1.getDate(2);</b>
+<b class="fc">&nbsp;                LocalDate date_depart2 = date_depart.toLocalDate();</b>
+<b class="fc">&nbsp;                long temps_restant = ChronoUnit.DAYS.between(LocalDate.now(), date_depart2.minusMonths(1));</b>
+&nbsp;
+<b class="fc">&nbsp;                String message = &quot;Il reste &quot; + reste_a_payer + &quot; euros a payer.\n&quot; +</b>
+&nbsp;                        &quot;Vous pouvez soit tout payer maintenant, soit ne rien faire.\n&quot; +
+&nbsp;                        &quot;Il vous reste &quot; + temps_restant + &quot; jours pour payer ce qui reste avant que votre réservation ne soit annulée.&quot;;
+&nbsp;
+<b class="fc">&nbsp;                JOptionPane.showMessageDialog(null, message, &quot;Informations paiement&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+&nbsp;
+<b class="fc">&nbsp;                String messagePaiement = &quot;Voulez-vous payer le reste dès maintenant ?&quot;;</b>
+<b class="fc">&nbsp;                int resultPaiement = JOptionPane.showConfirmDialog(null, messagePaiement, &quot;Paiement du reste&quot;, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);</b>
+&nbsp;
+<b class="pc">&nbsp;                if (resultPaiement == JOptionPane.NO_OPTION) {</b>
+<b class="nc">&nbsp;                    return false;</b>
+&nbsp;                } else {
+<b class="fc">&nbsp;                    String requete2 = &quot;UPDATE reservation SET montant_restant = 0, statut = 1 WHERE id_reservation=? AND client = ?;&quot;;</b>
+<b class="fc">&nbsp;                    PreparedStatement ps2 = co.prepareStatement(requete2);</b>
+<b class="fc">&nbsp;                    ps2.setInt(1, id_reservation);</b>
+<b class="fc">&nbsp;                    ps2.setString(2, c.getId_client());</b>
+&nbsp;
+<b class="fc">&nbsp;                    ps2.executeUpdate();</b>
+<b class="fc">&nbsp;                    JOptionPane.showMessageDialog(null, &quot;Le paiement restant a bien été effectué !&quot;, &quot;Succès&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+<b class="fc">&nbsp;                    return true;</b>
+&nbsp;                }
+&nbsp;
+&nbsp;            } catch (SQLException e) {
+<b class="nc">&nbsp;                JOptionPane.showMessageDialog(null, &quot;Erreur : &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;                return false;</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;        else {
+&nbsp;            //à priori, on ne peut pas arriver dans cette partie du code
+<b class="nc">&nbsp;            Agent a = (Agent) p;</b>
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(null,</b>
+&nbsp;                    &quot;Vous êtes un agent, connectez vous en tant que client&quot;,&quot; Accès refusé&quot;,
+&nbsp;                    JOptionPane.WARNING_MESSAGE);
+<b class="nc">&nbsp;            return false;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de vérifier si toutes les réservations faites par le client qui vient de se connecter
+&nbsp;     * ont été entièrement payées, si ce n&#39;est pas le cas, ouvre un pop up
+&nbsp;     * @param id_client identifiant du client dont on veut faire la vérification
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     */
+&nbsp;    public static void verifier_paiement_restantGUI(String id_client, Connection conn) {
+&nbsp;        //méthode GUI pour vérifier les paiements des montants restants
+&nbsp;        //pour envoyer une notification pour dire &#39;il faut que tu finisses de payer ces réservations&#39;
+&nbsp;
+&nbsp;        try {
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;            String requete = &quot;select id_reservation from Reservation where client = ? and statut=0;&quot;;</b>
+<b class="fc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
+<b class="fc">&nbsp;            ps.setString(1, id_client);</b>
+<b class="fc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
+&nbsp;
+<b class="fc">&nbsp;            StringBuilder messageTotal = new StringBuilder();</b>
+<b class="fc">&nbsp;            boolean aReservationsImpayees = false;</b>
+&nbsp;
+<b class="fc">&nbsp;            while (rs.next()) {</b>
+<b class="fc">&nbsp;                int id = rs.getInt(&quot;id_reservation&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;                String requete2 = &quot;select date_depart, montant_restant from Reservation join circuit on circuit.id_circuit= reservation.circuit where id_reservation=?;&quot;;</b>
+<b class="fc">&nbsp;                PreparedStatement ps2 = conn.prepareStatement(requete2);</b>
+<b class="fc">&nbsp;                ps2.setInt(1, id);</b>
+<b class="fc">&nbsp;                ResultSet rs2 = ps2.executeQuery();</b>
+<b class="pc">&nbsp;                if (rs2.next()) {</b>
+<b class="fc">&nbsp;                    aReservationsImpayees = true;</b>
+<b class="fc">&nbsp;                    LocalDate temps_restant = ((rs2.getDate(&quot;date_depart&quot;)).toLocalDate()).minusMonths(1);</b>
+<b class="fc">&nbsp;                    float reste_a_payer = rs2.getFloat(&quot;montant_restant&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;                    messageTotal.append(&quot;\n/!\\Votre réservation numéro &quot;).append(id).append(&quot; n&#39;est pas encore payée complètement. \n&quot;);</b>
+<b class="fc">&nbsp;                    messageTotal.append(&quot;Vous avez jusqu&#39;au &quot;).append(temps_restant).append(&quot; pour payer les &quot;).append(reste_a_payer).append(&quot; euros restants.\n&quot;);</b>
+<b class="fc">&nbsp;                    messageTotal.append(&quot;Pour payer le montant restant, allez dans &#39;voir mes reservations&#39;. \n&quot;);</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+<b class="pc">&nbsp;            if (aReservationsImpayees) {</b>
+<b class="fc">&nbsp;                JOptionPane.showMessageDialog(null, messageTotal.toString(), &quot;Réservations impayées&quot;, JOptionPane.WARNING_MESSAGE);</b>
+&nbsp;            }
+&nbsp;
+&nbsp;        } catch (SQLException e) {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(null, &quot;Erreur SQL : &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;/*
+&nbsp;    public static void supprimer_reservation_impayeeGUI(String id_client, Connection co) {
+&nbsp;        //méthode GUI pour supprimer les réservations impayées
+&nbsp;        // a appeler quand un client se connecte pour dire : &quot;ta réservation bidule a été supprimée&quot;
+&nbsp;
+&nbsp;        try {
+&nbsp;
+&nbsp;
+&nbsp;            String requete1 = &quot;select id_reservation from reservation join circuit on circuit.id_circuit=reservation.circuit where statut=0 and TIMESTAMPDIFF(MONTH, now(), date_depart)&lt;1 and client = ?;&quot;;
+&nbsp;            PreparedStatement ps1 = co.prepareStatement(requete1);
+&nbsp;            ps1.setString(1, id_client);
+&nbsp;            ResultSet rs1 = ps1.executeQuery();
+&nbsp;
+&nbsp;            StringBuilder messageSuppression = new StringBuilder();
+&nbsp;            boolean aReservationsSupprimees = false;
+&nbsp;
+&nbsp;            while (rs1.next()) {
+&nbsp;                int id = rs1.getInt(&quot;id_reservation&quot;);
+&nbsp;                aReservationsSupprimees = true;
+&nbsp;
+&nbsp;                String requete2 = &quot;delete from reservation where id_reservation=?;&quot;;
+&nbsp;                PreparedStatement ps2 = co.prepareStatement(requete2);
+&nbsp;                ps2.setInt(1, id);
+&nbsp;                ps2.executeUpdate();
+&nbsp;                
+&nbsp;                messageSuppression.append(&quot;\n/!\\Votre réservation numéro &quot;).append(id);
+&nbsp;                messageSuppression.append(&quot; a été supprimée car vous n&#39;avez pas payé dans le temps imparti.\n&quot;);
+&nbsp;            }
+&nbsp;
+&nbsp;            if (aReservationsSupprimees) {
+&nbsp;                JOptionPane.showMessageDialog(null, messageSuppression.toString(), &quot;Réservations supprimées&quot;, JOptionPane.WARNING_MESSAGE);
+&nbsp;            }
+&nbsp;
+&nbsp;        } catch (SQLException e) {
+&nbsp;            JOptionPane.showMessageDialog(null, &quot;Erreur SQL : &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);
+&nbsp;        }
+&nbsp;    }
+&nbsp;*/
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de supprimer les réservations impayées d&#39;un client en le prévenant
+&nbsp;     * @param id_client identifiant du client dont on veut supprimer les réservations impayées
+&nbsp;     * @param co connexion à la base de données
+&nbsp;     */
+&nbsp;    public static void supprimer_reservation_impayeeGUI(String id_client, Connection co) {
+&nbsp;        //méthode GUI pour supprimer les réservations impayées
+&nbsp;        // a appeler quand un client se connecte pour dire : &quot;ta réservation bidule a été supprimée&quot;
+&nbsp;
+&nbsp;        try {
+&nbsp;
+&nbsp;            //on appelle la procedure stockee mysql qui fait un select et un delete
+<b class="fc">&nbsp;            String requete_procedure = &quot;{CALL supprimer_reservations_impayees_client(?)}&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;            CallableStatement cs = co.prepareCall(requete_procedure);</b>
+<b class="fc">&nbsp;            cs.setString(1, id_client);</b>
+&nbsp;
+<b class="fc">&nbsp;            cs.execute();</b>
+<b class="fc">&nbsp;            ResultSet rs1 = cs.getResultSet();</b>
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;            StringBuilder messageSuppression = new StringBuilder();</b>
+<b class="fc">&nbsp;            boolean aReservationsSupprimees = false;</b>
+&nbsp;
+<b class="fc">&nbsp;            while (rs1.next()) {</b>
+<b class="fc">&nbsp;                int id = rs1.getInt(&quot;id_reservation&quot;);</b>
+<b class="fc">&nbsp;                aReservationsSupprimees = true;</b>
+&nbsp;
+<b class="fc">&nbsp;                messageSuppression.append(&quot;\n/!\\Votre réservation numéro &quot;).append(id);</b>
+<b class="fc">&nbsp;                messageSuppression.append(&quot; a été supprimée car vous n&#39;avez pas payé dans le temps imparti.\n&quot;);</b>
+&nbsp;            }
+&nbsp;
+<b class="pc">&nbsp;            if (aReservationsSupprimees) {</b>
+<b class="fc">&nbsp;                JOptionPane.showMessageDialog(null, messageSuppression.toString(), &quot;Réservations supprimées&quot;, JOptionPane.WARNING_MESSAGE);</b>
+&nbsp;            }
+&nbsp;
+&nbsp;        } catch (SQLException e) {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(null, &quot;Erreur SQL : &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /*
+&nbsp;    public static void supprimer_reservation_impayeeGUI() {
+&nbsp;        //méthode GUI pour supprimer toutes les réservations impayées
+&nbsp;        //a appeler si on veut faire un gros nettoyage mais le client ne sera pas prévenu que sa réservation a été supprimée
+&nbsp;        try {
+&nbsp;            Connection co = GestionBDD.getConnection();
+&nbsp;
+&nbsp;            String requete1 = &quot;select id_reservation from reservation join circuit on circuit.id_circuit=reservation.circuit where statut=0 and TIMESTAMPDIFF(MONTH, now(), date_depart)&lt;1;&quot;;
+&nbsp;            PreparedStatement ps1 = co.prepareStatement(requete1);
+&nbsp;            ResultSet rs1 = ps1.executeQuery();
+&nbsp;
+&nbsp;            int nbSupprimees = 0;
+&nbsp;            while (rs1.next()) {
+&nbsp;                int id = rs1.getInt(&quot;id_reservation&quot;);
+&nbsp;
+&nbsp;                String requete2 = &quot;delete from reservation where id_reservation=?;&quot;;
+&nbsp;                PreparedStatement ps2 = co.prepareStatement(requete2);
+&nbsp;                ps2.setInt(1, id);
+&nbsp;                ps2.executeUpdate();
+&nbsp;                nbSupprimees++;
+&nbsp;            }
+&nbsp;
+&nbsp;            JOptionPane.showMessageDialog(null, &quot;Suppression de &quot; + nbSupprimees + &quot; réservation(s) impayée(s) confirmée(s).&quot;, &quot;Suppression effectuée&quot;, JOptionPane.INFORMATION_MESSAGE);
+&nbsp;
+&nbsp;        } catch (SQLException e) {
+&nbsp;            JOptionPane.showMessageDialog(null, &quot;Erreur SQL : &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);
+&nbsp;        }
+&nbsp;    }*/
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet à un client d&#39;annuler une réservation qu&#39;il a passée
+&nbsp;     * @param id_reservation identifiant de la réservation que le client souhaite annuler
+&nbsp;     * @param p client qui veut annuler une de ses réservations
+&nbsp;     * @param co connexion à la base de données
+&nbsp;     * @return vrai si l&#39;annulation a bien été effectuée, faux sinon
+&nbsp;     */
+&nbsp;    public static boolean annuler_reservationGUI(int id_reservation, Personne p,  Connection co) {
+&nbsp;        //méthode GUI pour annuler une réservation
+<b class="pc">&nbsp;        if (p instanceof Client c){</b>
+&nbsp;            try {
+&nbsp;
+&nbsp;
+&nbsp;                // afficher les informations de la réservation
+<b class="fc">&nbsp;                String requete_info = &quot;SELECT r.id_reservation, r.statut, r.montant_restant, r.nb_places_reservees, r.circuit, c.id_circuit, c.ville_depart, c.ville_arrivee &quot; +</b>
+&nbsp;                        &quot;FROM reservation r &quot; +
+&nbsp;                        &quot;JOIN circuit c ON r.circuit = c.id_circuit &quot; +
+&nbsp;                        &quot;WHERE r.id_reservation = ? AND r.client = ?&quot;;
+<b class="fc">&nbsp;                PreparedStatement ps_info = co.prepareStatement(requete_info);</b>
+<b class="fc">&nbsp;                ps_info.setInt(1, id_reservation);</b>
+<b class="fc">&nbsp;                ps_info.setString(2, c.getId_client());</b>
+<b class="fc">&nbsp;                ResultSet rs_info = ps_info.executeQuery();</b>
+&nbsp;
+<b class="pc">&nbsp;                if (rs_info.next()) {</b>
+<b class="fc">&nbsp;                    boolean statut = rs_info.getBoolean(&quot;statut&quot;);</b>
+<b class="fc">&nbsp;                    float montant_restant = rs_info.getFloat(&quot;montant_restant&quot;);</b>
+<b class="fc">&nbsp;                    int nb_places_reservees = rs_info.getInt(&quot;nb_places_reservees&quot;);</b>
+<b class="fc">&nbsp;                    int id_circuit = rs_info.getInt(&quot;circuit&quot;);</b>
+<b class="fc">&nbsp;                    String circuit_info = rs_info.getString(&quot;ville_depart&quot;) + &quot; → &quot; + rs_info.getString(&quot;ville_arrivee&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;                    String message = &quot;Êtes-vous sûr de vouloir annuler cette réservation ?\n\n&quot; +</b>
+&nbsp;                            &quot;Circuit : &quot; + circuit_info + &quot;\n&quot; +
+<b class="pc">&nbsp;                            &quot;Statut : &quot; + (statut ? &quot;Payée&quot; : &quot;Non payée&quot;) + &quot;\n&quot; +</b>
+&nbsp;                            &quot;Montant à payer : &quot; + montant_restant + &quot;€\n\n&quot; +
+&nbsp;                            &quot;Cette action est irréversible.&quot;;
+&nbsp;
+<b class="fc">&nbsp;                    int result = JOptionPane.showConfirmDialog(null, message, &quot;Confirmation d&#39;annulation&quot;, JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);</b>
+&nbsp;
+<b class="pc">&nbsp;                    if (result == JOptionPane.YES_OPTION) {</b>
+&nbsp;                        // supprimer la réservation
+<b class="fc">&nbsp;                        String requete_delete = &quot;DELETE FROM reservation WHERE id_reservation = ? AND client=?&quot;;</b>
+<b class="fc">&nbsp;                        PreparedStatement ps_delete = co.prepareStatement(requete_delete);</b>
+<b class="fc">&nbsp;                        ps_delete.setInt(1, id_reservation);</b>
+<b class="fc">&nbsp;                        ps_delete.setString(2, c.getId_client());</b>
+<b class="fc">&nbsp;                        ps_delete.executeUpdate();</b>
+&nbsp;
+&nbsp;                        // mettre à jour le nombre de places disponibles dans le circuit
+<b class="fc">&nbsp;                        String updateCircuit = &quot;UPDATE circuit SET nb_place = nb_place + ? WHERE id_circuit = ?&quot;;</b>
+<b class="fc">&nbsp;                        PreparedStatement psUpdate = co.prepareStatement(updateCircuit);</b>
+<b class="fc">&nbsp;                        psUpdate.setInt(1, nb_places_reservees);</b>
+<b class="fc">&nbsp;                        psUpdate.setInt(2, id_circuit);</b>
+<b class="fc">&nbsp;                        psUpdate.executeUpdate();</b>
+&nbsp;
+<b class="fc">&nbsp;                        JOptionPane.showMessageDialog(null, &quot;Réservation annulée avec succès !&quot;, &quot;Succès&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+<b class="fc">&nbsp;                        return true;</b>
+&nbsp;                    }
+&nbsp;                }
+&nbsp;
+<b class="nc">&nbsp;                return false;</b>
+&nbsp;
+&nbsp;            } catch (SQLException e) {
+<b class="nc">&nbsp;                JOptionPane.showMessageDialog(null, &quot;Erreur SQL : &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;                return false;</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;        else {
+&nbsp;            //à priori, on ne peut pas arriver dans cette partie du code
+<b class="nc">&nbsp;            Agent a = (Agent) p;</b>
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(null,</b>
+&nbsp;                    &quot;Vous êtes un agent, connectez vous en tant que client&quot;,&quot; Accès refusé&quot;,
+&nbsp;                    JOptionPane.WARNING_MESSAGE);
+<b class="nc">&nbsp;            return false;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

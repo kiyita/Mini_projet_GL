@@ -1,0 +1,240 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Personne</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">model</a>
+</div>
+
+<h1>Coverage Summary for Class: Personne (model)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Personne</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    93,3%
+  </span>
+  <span class="absValue">
+    (14/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    43,3%
+  </span>
+  <span class="absValue">
+    (13/30)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    71,8%
+  </span>
+  <span class="absValue">
+    (28/39)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package model;
+&nbsp;
+&nbsp;import java.util.Objects;
+&nbsp;
+&nbsp;public abstract class Personne {
+&nbsp;    String nom;
+&nbsp;    String prenom;
+&nbsp;    String adresse;
+&nbsp;    int telephone;
+&nbsp;    String mdp;
+&nbsp;
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;    public Personne(String nom, String prenom, String adresse, int telephone, String mdp) {</b>
+<b class="fc">&nbsp;        this.nom = nom;</b>
+<b class="fc">&nbsp;        this.prenom = prenom;</b>
+<b class="fc">&nbsp;        this.adresse = adresse;</b>
+<b class="fc">&nbsp;        this.telephone = telephone;</b>
+<b class="fc">&nbsp;        this.mdp = Personne.encrytper(mdp);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    //GETTERS
+&nbsp;
+&nbsp;    public String getNom() {
+<b class="fc">&nbsp;        return nom;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getPrenom() {
+<b class="fc">&nbsp;        return prenom;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getTelephone() {
+<b class="fc">&nbsp;        return telephone;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAdresse() {
+<b class="fc">&nbsp;        return adresse;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getMdp() {
+<b class="fc">&nbsp;        return mdp;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    //SETTERS
+&nbsp;
+&nbsp;
+&nbsp;    public void setNom(String nom) {
+<b class="fc">&nbsp;        this.nom = nom;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setPrenom(String prenom) {
+<b class="fc">&nbsp;        this.prenom = prenom;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setAdresse(String adresse) {
+<b class="fc">&nbsp;        this.adresse = adresse;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setTelephone(int telephone) {
+<b class="fc">&nbsp;        this.telephone = telephone;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setMdp(String mdp) {
+&nbsp;        // faut verifier qu&#39;on n&#39;ai aps d&#39;inertion sql et que le mdp ne comporte pas de &#39; ou de &quot;
+<b class="fc">&nbsp;        this.mdp = Personne.encrytper(mdp);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public boolean equals(Object o) {
+<b class="pc">&nbsp;        if (!(o instanceof Personne personne)) return false;</b>
+<b class="pc">&nbsp;        return telephone == personne.telephone &amp;&amp; Objects.equals(nom, personne.nom) &amp;&amp; Objects.equals(prenom, personne.prenom) &amp;&amp; Objects.equals(adresse, personne.adresse) &amp;&amp; Objects.equals(mdp, personne.mdp);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public int hashCode() {
+<b class="fc">&nbsp;        return Objects.hash(nom, prenom, adresse,  telephone, mdp);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    //cryptage presque cesar
+&nbsp;    public static String encrytper(String mdp_a_crypter){
+&nbsp;
+&nbsp;        //on decale que les lettres pas les symboles et ca boucle sur les lettre genre z+1 = a
+&nbsp;        //cesar de 10
+&nbsp;
+<b class="fc">&nbsp;        int decalage=10;</b>
+<b class="fc">&nbsp;        String mdp_crypte=&quot;&quot;;</b>
+<b class="fc">&nbsp;        for (int i=0; i&lt;mdp_a_crypter.length();i++){</b>
+<b class="fc">&nbsp;            int c = mdp_a_crypter.charAt(i);</b>
+<b class="pc">&nbsp;            if(c&gt;=65 &amp;&amp; c&lt;=90){//lettre majuscule</b>
+<b class="nc">&nbsp;                c=(c-65+decalage)%26 +65;</b>
+&nbsp;            }
+<b class="pc">&nbsp;            else if(c&gt;=97 &amp;&amp; c&lt;=122){//lettre minuscule</b>
+<b class="fc">&nbsp;                c=(c-97+decalage)%26 +97;</b>
+&nbsp;            }
+&nbsp;            //si ce n&#39;est pas une lettre on n&#39;y touche pas
+<b class="fc">&nbsp;            mdp_crypte=mdp_crypte+(char)c;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return mdp_crypte;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static String decrypter(String mdp_a_decrypter){
+&nbsp;
+<b class="nc">&nbsp;        int decalage=10;</b>
+&nbsp;
+<b class="nc">&nbsp;        String mdp_decrypte=&quot;&quot;;</b>
+<b class="nc">&nbsp;        for (int i=0; i&lt;mdp_a_decrypter.length();i++)  {</b>
+&nbsp;
+<b class="nc">&nbsp;            int c = mdp_a_decrypter.charAt(i);</b>
+&nbsp;
+<b class="nc">&nbsp;            if(c&gt;=65 &amp;&amp; c&lt;=90){//lettre majuscule</b>
+<b class="nc">&nbsp;                c=(c-65-decalage+26)%26 +65;</b>
+&nbsp;            }
+<b class="nc">&nbsp;            else if(c&gt;=97 &amp;&amp; c&lt;=122){//lettre minuscule</b>
+<b class="nc">&nbsp;                c=(c-97-decalage+26)%26 +97;</b>
+&nbsp;            }
+<b class="nc">&nbsp;            mdp_decrypte=mdp_decrypte+(char)c;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return mdp_decrypte;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

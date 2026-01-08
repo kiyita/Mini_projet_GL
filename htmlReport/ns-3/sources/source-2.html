@@ -1,0 +1,214 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FenetreConnexion</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">view</a>
+</div>
+
+<h1>Coverage Summary for Class: FenetreConnexion (view)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FenetreConnexion</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/44)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package view;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.sql.Connection;
+&nbsp;
+&nbsp;import gestionnaire.SystemeComptes;
+&nbsp;import gestionnaire.GestionReservations;
+&nbsp;import model.Personne;
+&nbsp;import model.Client;
+&nbsp;
+&nbsp;public class FenetreConnexion extends JPanel {
+&nbsp;    private FenetrePrincipale fenetrePrincipale;
+&nbsp;    private JTextField champIdentifiant;
+&nbsp;    private JPasswordField champMotDePasse;
+&nbsp;
+<b class="nc">&nbsp;    public FenetreConnexion(FenetrePrincipale fenetrePrincipale, Connection co) {</b>
+<b class="nc">&nbsp;        this.fenetrePrincipale = fenetrePrincipale;</b>
+<b class="nc">&nbsp;        setLayout(new BorderLayout());</b>
+<b class="nc">&nbsp;        setBackground(new Color(240, 248, 255));</b>
+&nbsp;        
+<b class="nc">&nbsp;        creerInterface(co);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void creerInterface(Connection co) {
+&nbsp;        // Titre
+<b class="nc">&nbsp;        JLabel titre = new JLabel(&quot;CONNEXION&quot;);</b>
+<b class="nc">&nbsp;        titre.setFont(new Font(&quot;Arial&quot;, Font.BOLD, 20));</b>
+<b class="nc">&nbsp;        titre.setHorizontalAlignment(JLabel.CENTER);</b>
+<b class="nc">&nbsp;        add(titre, BorderLayout.NORTH);</b>
+&nbsp;        
+&nbsp;        // Formulaire
+<b class="nc">&nbsp;        JPanel panelFormulaire = new JPanel(new GridLayout(2, 2, 10, 10));</b>
+<b class="nc">&nbsp;        panelFormulaire.setBorder(BorderFactory.createEmptyBorder(50, 150, 50, 150));</b>
+<b class="nc">&nbsp;        panelFormulaire.setBackground(new Color(240, 248, 255));</b>
+&nbsp;        
+<b class="nc">&nbsp;        champIdentifiant = new JTextField();</b>
+<b class="nc">&nbsp;        champMotDePasse = new JPasswordField();</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelFormulaire.add(new JLabel(&quot;Identifiant :&quot;));</b>
+<b class="nc">&nbsp;        panelFormulaire.add(champIdentifiant);</b>
+<b class="nc">&nbsp;        panelFormulaire.add(new JLabel(&quot;Mot de passe :&quot;));</b>
+<b class="nc">&nbsp;        panelFormulaire.add(champMotDePasse);</b>
+&nbsp;        
+<b class="nc">&nbsp;        add(panelFormulaire, BorderLayout.CENTER);</b>
+&nbsp;        
+&nbsp;        // Boutons
+<b class="nc">&nbsp;        JPanel panelBoutons = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));</b>
+<b class="nc">&nbsp;        panelBoutons.setBackground(new Color(240, 248, 255));</b>
+&nbsp;        
+<b class="nc">&nbsp;        JButton btnConnexion = new JButton(&quot;Se connecter&quot;);</b>
+<b class="nc">&nbsp;        JButton btnRetour = new JButton(&quot;Retour&quot;);</b>
+&nbsp;        
+<b class="nc">&nbsp;        btnConnexion.addActionListener(e -&gt; traiterConnexion(co));</b>
+<b class="nc">&nbsp;        btnRetour.addActionListener(e -&gt; fenetrePrincipale.afficherPanel(&quot;ACCUEIL&quot;));</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelBoutons.add(btnConnexion);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnRetour);</b>
+<b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void traiterConnexion(Connection co) {
+<b class="nc">&nbsp;        String identifiant = champIdentifiant.getText();</b>
+<b class="nc">&nbsp;        String motDePasse = new String(champMotDePasse.getPassword());</b>
+&nbsp;        
+<b class="nc">&nbsp;        if (identifiant.isEmpty() || motDePasse.isEmpty()) {</b>
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Veuillez remplir tous les champs!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;        
+&nbsp;        try {
+&nbsp;            // Appeler la nouvelle méthode de connexion GUI
+&nbsp;            try {
+<b class="nc">&nbsp;                Personne utilisateur = SystemeComptes.connexionGUI(identifiant, motDePasse,co);</b>
+&nbsp;                
+<b class="nc">&nbsp;                if (utilisateur != null) {</b>
+<b class="nc">&nbsp;                    fenetrePrincipale.setUtilisateur(utilisateur, co);</b>
+<b class="nc">&nbsp;                    JOptionPane.showMessageDialog(this, &quot;Connexion réussie!&quot;, &quot;Succès&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+&nbsp;                    
+&nbsp;                    // Si c&#39;est un client, vérifier et supprimer les réservations impayées
+<b class="nc">&nbsp;                    if (utilisateur instanceof Client) {</b>
+<b class="nc">&nbsp;                        Client client = (Client) utilisateur;</b>
+<b class="nc">&nbsp;                        GestionReservations.supprimer_reservation_impayeeGUI(client.getId_client(), co);</b>
+<b class="nc">&nbsp;                        GestionReservations.verifier_paiement_restantGUI(client.getId_client(), co);</b>
+&nbsp;                    }
+&nbsp;                    
+<b class="nc">&nbsp;                    fenetrePrincipale.afficherPanel(&quot;ACCUEIL&quot;);</b>
+&nbsp;                } else {
+<b class="nc">&nbsp;                    JOptionPane.showMessageDialog(this, &quot;Identifiants incorrects!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;                }
+&nbsp;            } catch (Exception e) {
+<b class="nc">&nbsp;                JOptionPane.showMessageDialog(this, &quot;Erreur lors de la connexion: &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;            }
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Erreur: &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

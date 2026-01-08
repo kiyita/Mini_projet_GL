@@ -1,0 +1,774 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > SystemeComptes</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">gestionnaire</a>
+</div>
+
+<h1>Coverage Summary for Class: SystemeComptes (gestionnaire)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">SystemeComptes</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (8/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    15,9%
+  </span>
+  <span class="absValue">
+    (20/126)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    28,9%
+  </span>
+  <span class="absValue">
+    (84/291)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package gestionnaire;
+&nbsp;
+&nbsp;import model.Client;
+&nbsp;import model.Personne;
+&nbsp;import model.Agent;
+&nbsp;
+&nbsp;import java.sql.*;
+&nbsp;
+&nbsp;import java.sql.Connection;
+&nbsp;import java.sql.PreparedStatement;
+&nbsp;import java.sql.SQLException;
+&nbsp;import java.util.ArrayList;
+&nbsp;import javax.swing.JOptionPane;
+&nbsp;import javax.swing.JFrame;
+&nbsp;
+&nbsp;/**
+&nbsp; * Classe permettant de gérer les comptes, comme l&#39;inscription, la connexion, la déconnexion et la vue des
+&nbsp; * statistiques
+&nbsp; */
+<b class="nc">&nbsp;public class SystemeComptes {</b>
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    //METHODES
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet à un utilisateur qui existe déjà dans la base de données de se connecter à l&#39;application
+&nbsp;      * @param id_client identifiant de l&#39;utilisateur qui veut se connecter
+&nbsp;     * @param mdp mot de passe de l&#39;utilisateur qui veut se connecter
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return l&#39;objet Personne correspondant à l&#39;utilisateur qui s&#39;est connecté
+&nbsp;     */
+&nbsp;    public static Personne connexionGUI(String id_client, String mdp,Connection conn) {
+&nbsp;        // version GUI de la connexion
+&nbsp;        try {
+&nbsp;            
+&nbsp;
+&nbsp;            
+&nbsp;            // chiffrer le mot de passe avant la comparaison
+<b class="fc">&nbsp;            String mdp_chiffre = Personne.encrytper(mdp);</b>
+&nbsp;            
+&nbsp;            // requête pour vérifier l&#39;identifiant et le mot de passe
+<b class="fc">&nbsp;            String query = &quot;SELECT id_personne, nom, prenom, adresse, telephone, mot_de_passe FROM personne WHERE id_personne = ? AND mot_de_passe = ?&quot;;</b>
+<b class="fc">&nbsp;            PreparedStatement stmt = conn.prepareStatement(query);</b>
+<b class="fc">&nbsp;            stmt.setString(1, id_client);</b>
+<b class="fc">&nbsp;            stmt.setString(2, mdp_chiffre);</b>
+&nbsp;            
+<b class="fc">&nbsp;            ResultSet rs = stmt.executeQuery();</b>
+&nbsp;            
+<b class="pc">&nbsp;            if (rs.next()) {</b>
+&nbsp;                // Les identifiants sont valides
+<b class="fc">&nbsp;                String nom = rs.getString(&quot;nom&quot;);</b>
+<b class="fc">&nbsp;                String prenom = rs.getString(&quot;prenom&quot;);</b>
+<b class="fc">&nbsp;                String adresse = rs.getString(&quot;adresse&quot;);</b>
+<b class="fc">&nbsp;                int telephone = rs.getInt(&quot;telephone&quot;);</b>
+&nbsp;                
+&nbsp;                // Déterminer si c&#39;est un Client (c) ou un Agent (a) selon l&#39;ID
+<b class="fc">&nbsp;                if (id_client.startsWith(&quot;c&quot;)) {</b>
+<b class="fc">&nbsp;                    Client client = new Client(id_client, nom, prenom, adresse, telephone, mdp);</b>
+<b class="fc">&nbsp;                    return client;</b>
+&nbsp;                } else {
+<b class="fc">&nbsp;                    Agent agent = new Agent(id_client, nom, prenom, adresse, telephone, mdp);</b>
+<b class="fc">&nbsp;                    return agent;</b>
+&nbsp;                }
+&nbsp;            } else {
+<b class="nc">&nbsp;                return null;</b>
+&nbsp;            }
+&nbsp;            
+&nbsp;        } catch (SQLException e) {
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+<b class="nc">&nbsp;            return null;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de générer un identifiant pour un nouvel utilisateur, il commencera par a pour un agent
+&nbsp;     * et par c pour un client, le chiffre qui vient ensuite sera calculé par rapport au récédent (ordre croissant)
+&nbsp;     * @param type_utilisateur premiere lettre de l&#39;identifiant de l&#39;utilisateur : a ou c
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return identifiant complet de l&#39;utilisateur
+&nbsp;     */
+&nbsp;    public static String genererIdPersonne(String type_utilisateur,Connection conn) {
+&nbsp;        //méthode pour générer un identifiant unique pour chaque utilisateur
+&nbsp;        try {
+&nbsp;
+&nbsp;            // déterminer la lettre en fonction du type d&#39;utilisateur
+<b class="fc">&nbsp;            String lettre = type_utilisateur.equalsIgnoreCase(&quot;c&quot;) ? &quot;c&quot; : &quot;a&quot;;</b>
+&nbsp;
+&nbsp;            // récupérer l&#39;id le plus haut indépendamment de la lettre
+<b class="fc">&nbsp;            String query = &quot;SELECT id_personne FROM personne ORDER BY CAST(SUBSTRING(id_personne, 2) AS UNSIGNED) DESC LIMIT 1&quot;;</b>
+<b class="fc">&nbsp;            PreparedStatement stmt = conn.prepareStatement(query);</b>
+&nbsp;
+<b class="fc">&nbsp;            ResultSet rs = stmt.executeQuery();</b>
+&nbsp;
+<b class="fc">&nbsp;            int maxNumber = 1; // num de départ si aucun ID n&#39;existe</b>
+&nbsp;
+<b class="pc">&nbsp;            if (rs.next()) {</b>
+<b class="fc">&nbsp;                String lastId = rs.getString(&quot;id_personne&quot;);</b>
+&nbsp;                // extraire la partie numérique et ajouter 1
+<b class="fc">&nbsp;                String numberPart = lastId.substring(1); // Supprimer la lettre</b>
+<b class="fc">&nbsp;                maxNumber = Integer.parseInt(numberPart) + 1;</b>
+&nbsp;            }
+&nbsp;
+<b class="fc">&nbsp;            return lettre + maxNumber;</b>
+&nbsp;
+&nbsp;        }
+&nbsp;        catch (SQLException e) {
+<b class="nc">&nbsp;            System.out.println(&quot;Erreur lors de la génération de l&#39;identifiant&quot;);</b>
+<b class="nc">&nbsp;            return null;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet la déconnexion (fonction décorative)
+&nbsp;     * @return vrai
+&nbsp;     */
+&nbsp;    public static boolean deconnexionGUI() {
+&nbsp;        //réinitialise la connexion en gros
+<b class="fc">&nbsp;        return true;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet d&#39;accéder à toutes les réservations qu&#39;un client a faites
+&nbsp;     * @param id_client identifiant du client
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return liste de toutes les réservations que le client a faites
+&nbsp;     */
+&nbsp;    public static ArrayList&lt;model.Reservation&gt; afficherReservationsGUI(String id_client,Connection conn) {
+<b class="fc">&nbsp;        ArrayList&lt;model.Reservation&gt; reservations = new ArrayList&lt;&gt;();</b>
+&nbsp;        try {
+&nbsp;
+<b class="fc">&nbsp;            String query = &quot;SELECT r.id_reservation, r.client, r.circuit, r.date_reservation, r.statut, &quot; +</b>
+&nbsp;                          &quot;c.id_circuit, c.ville_depart, c.ville_arrivee, c.date_depart, c.prix_personne &quot; +
+&nbsp;                          &quot;FROM reservation r &quot; +
+&nbsp;                          &quot;JOIN circuit c ON r.circuit = c.id_circuit &quot; +
+&nbsp;                          &quot;WHERE r.client = ? AND DATE(c.date_depart) &gt;= DATE_ADD(CURDATE(), INTERVAL 1 DAY) &quot; +
+&nbsp;                          &quot;ORDER BY c.date_depart ASC&quot;;
+&nbsp;
+<b class="fc">&nbsp;            PreparedStatement stmt = conn.prepareStatement(query);</b>
+<b class="fc">&nbsp;            stmt.setString(1, id_client);</b>
+&nbsp;
+<b class="fc">&nbsp;            ResultSet rs = stmt.executeQuery();</b>
+&nbsp;            
+<b class="fc">&nbsp;            while (rs.next()) {</b>
+<b class="fc">&nbsp;                int id_reservation = rs.getInt(&quot;id_reservation&quot;);</b>
+<b class="fc">&nbsp;                String id_circuit_str = rs.getString(&quot;circuit&quot;);</b>
+<b class="fc">&nbsp;                java.time.LocalDate date_reservation = rs.getDate(&quot;date_reservation&quot;).toLocalDate();</b>
+<b class="fc">&nbsp;                boolean statut = rs.getBoolean(&quot;statut&quot;);</b>
+&nbsp;
+&nbsp;                // récup les infos du circuit
+<b class="fc">&nbsp;                String ville_depart = rs.getString(&quot;ville_depart&quot;);</b>
+<b class="fc">&nbsp;                String ville_arrivee = rs.getString(&quot;ville_arrivee&quot;);</b>
+<b class="fc">&nbsp;                java.time.LocalDateTime date_depart = rs.getTimestamp(&quot;date_depart&quot;).toLocalDateTime();</b>
+<b class="fc">&nbsp;                int prix_personne = rs.getInt(&quot;prix_personne&quot;);</b>
+&nbsp;
+&nbsp;                // créer l&#39;objet Reservation pour pouvoir l&#39;afficher
+<b class="fc">&nbsp;                model.Ville v_depart = new model.Ville(ville_depart);</b>
+<b class="fc">&nbsp;                model.Ville v_arrivee = new model.Ville(ville_arrivee);</b>
+<b class="fc">&nbsp;                model.Circuit circuit = new model.Circuit(Integer.parseInt(id_circuit_str), v_depart, v_arrivee, 0, new ArrayList&lt;&gt;(), date_depart, date_depart, prix_personne);</b>
+&nbsp;
+&nbsp;                // créer un Client minimal pour la Reservation
+<b class="fc">&nbsp;                model.Client client = new model.Client(id_client, &quot;&quot;, &quot;&quot;, &quot;&quot;, 0, &quot;&quot;);</b>
+<b class="fc">&nbsp;                model.Reservation reservation = new model.Reservation(id_reservation, statut, circuit, client, date_reservation);</b>
+<b class="fc">&nbsp;                reservations.add(reservation);</b>
+&nbsp;            }
+&nbsp;            
+&nbsp;        } catch (SQLException e) {
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        return reservations;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet à un nouvel utilisateur de s&#39;inscrire sur l&#39;application et donc d&#39;enregistrer ses paramètres
+&nbsp;     *  dans la base de données, connecte l&#39;utilisateur quand il s&#39;est inscrit
+&nbsp;     * @param nom nom de l&#39;utilisateur
+&nbsp;     * @param prenom prénom de l&#39;utilisateur
+&nbsp;     * @param adresse adresse physique de l&#39;utilisateur
+&nbsp;     * @param telephone numéro de téléphone ed l&#39;utilisateur
+&nbsp;     * @param mdp mot de passe de l&#39;utilisateur (sera enregistré encrypté)
+&nbsp;     * @param type_utilisateur type d&#39;utilisateur : agent a ou client c
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return l&#39;objet Personne correspondant à la personne qui s&#39;est inscrite
+&nbsp;     */
+&nbsp;    public static Personne inscriptionGUI(String nom, String prenom, String adresse, int telephone, String mdp, String type_utilisateur,Connection conn) {
+&nbsp;        // GUI de l&#39;inscription qui prend les paramètres en entrée
+&nbsp;        try {
+&nbsp;
+&nbsp;            // chiffrer le mot de passe avant de l&#39;insérer
+<b class="fc">&nbsp;            String mdp_chiffre = Personne.encrytper(mdp);</b>
+&nbsp;
+&nbsp;            // générer un nouvel identifiant unique pour la personne
+<b class="fc">&nbsp;            String id_personne = SystemeComptes.genererIdPersonne(type_utilisateur,conn);</b>
+&nbsp;
+<b class="pc">&nbsp;            if (id_personne == null) {</b>
+<b class="nc">&nbsp;                return null;</b>
+&nbsp;            }
+&nbsp;            
+&nbsp;            // requête pour insérer le nouvel utilisateur
+<b class="fc">&nbsp;            String query = &quot;INSERT INTO personne (id_personne, nom, prenom, adresse, telephone, mot_de_passe) VALUES (?, ?, ?, ?, ?, ?)&quot;;</b>
+<b class="fc">&nbsp;            PreparedStatement stmt = conn.prepareStatement(query);</b>
+<b class="fc">&nbsp;            stmt.setString(1, id_personne);</b>
+<b class="fc">&nbsp;            stmt.setString(2, nom);</b>
+<b class="fc">&nbsp;            stmt.setString(3, prenom);</b>
+<b class="fc">&nbsp;            stmt.setString(4, adresse);</b>
+<b class="fc">&nbsp;            stmt.setInt(5, telephone);</b>
+<b class="fc">&nbsp;            stmt.setString(6, mdp_chiffre);</b>
+&nbsp;            
+<b class="fc">&nbsp;            stmt.executeUpdate();</b>
+&nbsp;
+<b class="pc">&nbsp;            if (type_utilisateur.equalsIgnoreCase(&quot;c&quot;)) {</b>
+<b class="fc">&nbsp;                Client client = new Client(id_personne, nom, prenom, adresse, telephone, mdp);</b>
+<b class="fc">&nbsp;                return client;</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                Agent agent = new Agent(id_personne, nom, prenom, adresse, telephone, mdp);</b>
+<b class="nc">&nbsp;                return agent;</b>
+&nbsp;            }
+&nbsp;            
+&nbsp;        } catch (SQLException e) {
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+<b class="nc">&nbsp;            return null;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de faire matcher une entrée utilisateur à un mois existant (entre 1 et 12)
+&nbsp;     * @param mois valeur entrée par l&#39;utilisateur censé représenter un mois
+&nbsp;     * @return l&#39;entier correspondant au mois entré, -1 si l&#39;entrée ne correspond pas à un mois réel, 0 si on veut voir la statistique sur une année entière
+&nbsp;     */
+&nbsp;    public static int mois_en_entier(String mois){
+&nbsp;        try {
+<b class="fc">&nbsp;            int mois_entier = Integer.parseInt(mois);</b>
+<b class="fc">&nbsp;            if (mois_entier &lt; 0 || mois_entier &gt; 12) {</b>
+<b class="fc">&nbsp;                return -1;</b>
+&nbsp;            }
+&nbsp;            else{
+<b class="fc">&nbsp;                return mois_entier;</b>
+&nbsp;            }
+&nbsp;        } catch (NumberFormatException e) {
+<b class="fc">&nbsp;            return -1;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de demander à l&#39;utilisateur de choisir le mois dont il veut voir les statistiques et d&#39;indiquer
+&nbsp;     * si une erreur a eu lieu
+&nbsp;     * @param parent fenêtre d&#39;affichage Swing
+&nbsp;     * @return mois demandé par l&#39;utilisateur, 0 si l&#39;utilisateur veut voir la stat sur une année
+&nbsp;     */
+&nbsp;    public static int moisGUI(javax.swing.JFrame parent) {
+<b class="nc">&nbsp;        String message = &quot;Entrez le numéro du mois (0-12):\n\n&quot; +</b>
+&nbsp;                &quot;~ Mettez 0 pour le mois et l&#39;année et vous aurez l&#39;information depuis la création du site\n&quot; +
+&nbsp;                &quot;~ Mettez 0 uniquement pour le mois pour avoir l&#39;information sur une année choisie\n&quot; +
+&nbsp;                &quot;/!\\ (0 impossible pour la répartition des ventes)&quot;;
+&nbsp;
+<b class="nc">&nbsp;        int mois = -1;</b>
+<b class="nc">&nbsp;        while (mois &lt; 0 || mois &gt; 12) {</b>
+<b class="nc">&nbsp;            String input = javax.swing.JOptionPane.showInputDialog(parent, message, &quot;Sélection du mois&quot;);</b>
+<b class="nc">&nbsp;            if (input == null) return -1; // Annulation</b>
+<b class="nc">&nbsp;            mois = mois_en_entier(input);</b>
+<b class="nc">&nbsp;            if(mois!=-1){</b>
+<b class="nc">&nbsp;                return mois;</b>
+&nbsp;            }else{
+<b class="nc">&nbsp;                javax.swing.JOptionPane.showMessageDialog(parent, &quot;Veuillez entrer un nombre entre 0 et 12&quot;, &quot;Erreur&quot;, javax.swing.JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        return mois;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de faire matcher une entrée utilisateur à une année existante
+&nbsp;     * @param annee valeur entrée par l&#39;utilisateur censée représenter une année
+&nbsp;     * @param mois mois qui a été choisi préalablement
+&nbsp;     * @return l&#39;année demandée, -1 si elle est négative, -2 si l&#39;utilisateur a mis 0 pour l&#39;année et pas le mois, -3 si ce n&#39;est pas un chiffre, 0 si la personne veut la stat depuis le début de création de l&#39;appli
+&nbsp;     */
+&nbsp;    public static int annee_en_entier(String annee,int mois){
+&nbsp;        try {
+<b class="fc">&nbsp;            int annee_entier = Integer.parseInt(annee);</b>
+<b class="fc">&nbsp;            if (annee_entier &lt; 0) {</b>
+<b class="fc">&nbsp;                return -1;</b>
+&nbsp;            }
+<b class="fc">&nbsp;            else if (mois != 0 &amp;&amp; annee_entier == 0) {</b>
+<b class="fc">&nbsp;                return -2;</b>
+&nbsp;            }
+&nbsp;            else{
+<b class="fc">&nbsp;                return annee_entier;</b>
+&nbsp;            }
+&nbsp;        } catch (NumberFormatException e) {
+<b class="fc">&nbsp;            return -3;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de demander à l&#39;utilisateur de choisir l&#39;année dont il veut voir les statistiques et indique
+&nbsp;     * si l&#39;entrée de l&#39;utilisateur est invalide
+&nbsp;     * @param parent fenêtre d&#39;affichage Swing
+&nbsp;     * @param mois mos préalablement entré par l&#39;utilisateur
+&nbsp;     * @return l&#39;année demandée, 0 si l&#39;utilisateur veut voir la statistique depuis la création de l&#39;appli, -1 en cas d&#39;erreur
+&nbsp;     */
+&nbsp;    public static int anneeGUI(javax.swing.JFrame parent, int mois) {
+<b class="nc">&nbsp;        String message = &quot;Entrez l&#39;année:&quot;;</b>
+<b class="nc">&nbsp;        int annee = -1;</b>
+&nbsp;
+<b class="nc">&nbsp;        while (annee &lt; 0) {</b>
+<b class="nc">&nbsp;            String input = javax.swing.JOptionPane.showInputDialog(parent, message, &quot;Sélection de l&#39;année&quot;);</b>
+<b class="nc">&nbsp;            if (input == null) return -1; // Annulation</b>
+<b class="nc">&nbsp;            annee=annee_en_entier(input,mois);</b>
+&nbsp;
+<b class="nc">&nbsp;            if(annee==-1){</b>
+<b class="nc">&nbsp;                javax.swing.JOptionPane.showMessageDialog(parent, &quot;L&#39;année doit être positive, Yuumi Tour n&#39;existait pas en Rome Antique ;)&quot;, &quot;Erreur&quot;, javax.swing.JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;            }else if (annee==-2) {</b>
+<b class="nc">&nbsp;                javax.swing.JOptionPane.showMessageDialog(parent, &quot;Vous ne pouvez pas sélectionner 0 pour l&#39;année sans avoir mis 0 pour le mois&quot;, &quot;Erreur&quot;, javax.swing.JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;                annee=-1;</b>
+<b class="nc">&nbsp;            }else if( annee==-3){</b>
+<b class="nc">&nbsp;                javax.swing.JOptionPane.showMessageDialog(parent, &quot;Entrée invalide. Veuillez entrer un nombre.&quot;, &quot;Erreur&quot;, javax.swing.JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;                annee=-1;</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        return annee;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de calculer toutes les réservations qui ont été payées entièrement sur une période donnée
+&nbsp;     * si le mois et l&#39;année choisis sont à 0 alors c&#39;est depuis la création de l&#39;application, si seul el
+&nbsp;     * mois vaut 0 alors on regarde sur une année entière
+&nbsp;     * @param resultat pour stocker le résultat de la requête
+&nbsp;     * @param parent fenêtre d&#39;affichage Swing
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return résultat de la requête sous la forme d&#39;une phrase
+&nbsp;     * @throws SQLException génère une exception en cas d&#39;erreur avec la base de données
+&nbsp;     */
+&nbsp;    public static StringBuilder reservations_payees(StringBuilder resultat, JFrame parent, Connection conn) throws SQLException{
+<b class="nc">&nbsp;        int mois = moisGUI(parent);</b>
+<b class="nc">&nbsp;        if (mois == -1) return null;</b>
+&nbsp;
+<b class="nc">&nbsp;        int annee = anneeGUI(parent, mois);</b>
+<b class="nc">&nbsp;        if (annee == -1) return null;</b>
+&nbsp;
+<b class="nc">&nbsp;        int nb_reservations_payees = 0;</b>
+<b class="nc">&nbsp;        int nb_reservations = 0;</b>
+<b class="nc">&nbsp;        String periode = &quot;&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (mois == 0 &amp;&amp; annee == 0) {</b>
+<b class="nc">&nbsp;            String requete1 = &quot;select count(*) from Reservation where statut = 1;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps1 = conn.prepareStatement(requete1);</b>
+<b class="nc">&nbsp;            ResultSet rs1 = ps1.executeQuery();</b>
+<b class="nc">&nbsp;            rs1.next();</b>
+<b class="nc">&nbsp;            nb_reservations_payees = rs1.getInt(1);</b>
+&nbsp;
+<b class="nc">&nbsp;            String requete2 = &quot;select count(*) from Reservation;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps2 = conn.prepareStatement(requete2);</b>
+<b class="nc">&nbsp;            ResultSet rs2 = ps2.executeQuery();</b>
+<b class="nc">&nbsp;            rs2.next();</b>
+<b class="nc">&nbsp;            nb_reservations = rs2.getInt(1);</b>
+<b class="nc">&nbsp;            periode = &quot;Depuis la création du site&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;        } else if (mois != 0 &amp;&amp; annee != 0) {</b>
+<b class="nc">&nbsp;            String requete1 = &quot;select count(*) from Reservation where statut = 1 and MONTH(date_reservation)=? and YEAR(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps1 = conn.prepareStatement(requete1);</b>
+<b class="nc">&nbsp;            ps1.setInt(1, mois);</b>
+<b class="nc">&nbsp;            ps1.setInt(2, annee);</b>
+<b class="nc">&nbsp;            ResultSet rs1 = ps1.executeQuery();</b>
+<b class="nc">&nbsp;            rs1.next();</b>
+<b class="nc">&nbsp;            nb_reservations_payees = rs1.getInt(1);</b>
+&nbsp;
+<b class="nc">&nbsp;            String requete2 = &quot;select count(*) from Reservation where MONTH(date_reservation)=? and YEAR(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps2 = conn.prepareStatement(requete2);</b>
+<b class="nc">&nbsp;            ps2.setInt(1, mois);</b>
+<b class="nc">&nbsp;            ps2.setInt(2, annee);</b>
+<b class="nc">&nbsp;            ResultSet rs2 = ps2.executeQuery();</b>
+<b class="nc">&nbsp;            rs2.next();</b>
+<b class="nc">&nbsp;            nb_reservations = rs2.getInt(1);</b>
+<b class="nc">&nbsp;            periode = &quot;Pendant le mois &quot; + mois + &quot;/&quot; + annee;</b>
+&nbsp;
+&nbsp;        } else {
+<b class="nc">&nbsp;            String requete1 = &quot;select count(*) from Reservation where statut = 1 and YEAR(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps1 = conn.prepareStatement(requete1);</b>
+<b class="nc">&nbsp;            ps1.setInt(1, annee);</b>
+<b class="nc">&nbsp;            ResultSet rs1 = ps1.executeQuery();</b>
+<b class="nc">&nbsp;            rs1.next();</b>
+<b class="nc">&nbsp;            nb_reservations_payees = rs1.getInt(1);</b>
+&nbsp;
+<b class="nc">&nbsp;            String requete2 = &quot;select count(*) from Reservation where YEAR(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps2 = conn.prepareStatement(requete2);</b>
+<b class="nc">&nbsp;            ps2.setInt(1, annee);</b>
+<b class="nc">&nbsp;            ResultSet rs2 = ps2.executeQuery();</b>
+<b class="nc">&nbsp;            rs2.next();</b>
+<b class="nc">&nbsp;            nb_reservations = rs2.getInt(1);</b>
+<b class="nc">&nbsp;            periode = &quot;Pendant l&#39;année &quot; + annee;</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        resultat.append(periode).append(&quot;:\n\n&quot;);</b>
+<b class="nc">&nbsp;        if (nb_reservations_payees == 1) {</b>
+<b class="nc">&nbsp;            resultat.append(&quot;1 réservation est définitive à ce jour sur &quot;).append(nb_reservations).append(&quot; réservations au total&quot;);</b>
+<b class="nc">&nbsp;        } else if (nb_reservations_payees == 0) {</b>
+<b class="nc">&nbsp;            resultat.append(&quot;Aucune réservation n&#39;est définitive à ce jour sur &quot;).append(nb_reservations).append(&quot; réservations au total&quot;);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            resultat.append(nb_reservations_payees).append(&quot; réservations sont définitives à ce jour sur &quot;).append(nb_reservations).append(&quot; réservations au total&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return resultat;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     Permet de calculer toutes les réservations qui n&#39;ont été payées entièrement actuellement
+&nbsp;     * @param resultat pour stocker le résultat de la requête
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return résultat de la requête sous la forme d&#39;une phrase
+&nbsp;     * @throws SQLException génère une exception en cas d&#39;erreur avec la base de données
+&nbsp;     */
+&nbsp;    public static StringBuilder resa_pas_payees_en_cours(StringBuilder resultat, Connection conn) throws SQLException{
+<b class="fc">&nbsp;        String requete = &quot;select count(*) from reservation join circuit on reservation.circuit = circuit.id_circuit where statut=0 and date_depart&gt;=now();&quot;;</b>
+<b class="fc">&nbsp;        PreparedStatement ps = conn.prepareStatement(requete);</b>
+<b class="fc">&nbsp;        ResultSet rs = ps.executeQuery();</b>
+<b class="fc">&nbsp;        rs.next();</b>
+<b class="fc">&nbsp;        int nb_reservations_pas_payees = rs.getInt(1);</b>
+&nbsp;
+<b class="fc">&nbsp;        resultat.append(&quot;Réservations non payées en cours:\n\n&quot;);</b>
+<b class="fc">&nbsp;        resultat.append(&quot;Pour des circuits qui n&#39;ont pas encore eu lieu ou qui commencent aujourd&#39;hui,\n&quot;);</b>
+<b class="fc">&nbsp;        resultat.append(&quot;il y a &quot;).append(nb_reservations_pas_payees).append(&quot; réservations qui ne sont pas payées.&quot;);</b>
+<b class="fc">&nbsp;        return resultat;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     Permet de calculer la dépense moyenne effetuée par personne sur une période donnée
+&nbsp;     * si le mois et l&#39;année choisis sont à 0 alors c&#39;est depuis la création de l&#39;application, si seul el
+&nbsp;     * mois vaut 0 alors on regarde sur une année entière
+&nbsp;     * @param resultat pour stocker le résultat de la requête
+&nbsp;     * @param parent fenêtre d&#39;affichage Swing
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return résultat de la requête sous la forme d&#39;une phrase
+&nbsp;     * @throws SQLException génère une exception en cas d&#39;erreur avec la base de données
+&nbsp;     */
+&nbsp;    public static StringBuilder depense_moyenne(StringBuilder resultat, JFrame parent, Connection conn) throws SQLException{
+<b class="nc">&nbsp;        int mois = moisGUI(parent);</b>
+<b class="nc">&nbsp;        if (mois == -1) return null;</b>
+&nbsp;
+<b class="nc">&nbsp;        int annee = anneeGUI(parent, mois);</b>
+<b class="nc">&nbsp;        if (annee == -1) return null;</b>
+&nbsp;
+<b class="nc">&nbsp;        float moyenne_payee = 0;</b>
+<b class="nc">&nbsp;        String periode = &quot;&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (mois == 0 &amp;&amp; annee == 0) {</b>
+<b class="nc">&nbsp;            String requete = &quot;select sum(prix_personne)/(select count(*) from Personne) from reservation join circuit on reservation.circuit = circuit.id_circuit;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
+<b class="nc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
+<b class="nc">&nbsp;            rs.next();</b>
+<b class="nc">&nbsp;            moyenne_payee = rs.getFloat(1);</b>
+<b class="nc">&nbsp;            periode = &quot;Depuis la création du site&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;        } else if (mois == 0 &amp;&amp; annee != 0) {</b>
+<b class="nc">&nbsp;            String requete = &quot;select sum(prix_personne)/(select count(*) from Personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
+<b class="nc">&nbsp;            ps.setInt(1, annee);</b>
+<b class="nc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
+<b class="nc">&nbsp;            rs.next();</b>
+<b class="nc">&nbsp;            moyenne_payee = rs.getFloat(1);</b>
+<b class="nc">&nbsp;            periode = &quot;Pendant l&#39;année &quot; + annee;</b>
+&nbsp;
+&nbsp;        } else {
+<b class="nc">&nbsp;            String requete = &quot;select sum(prix_personne)/(select count(*) from Personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=? and month(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
+<b class="nc">&nbsp;            ps.setInt(1, annee);</b>
+<b class="nc">&nbsp;            ps.setInt(2, mois);</b>
+<b class="nc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
+<b class="nc">&nbsp;            rs.next();</b>
+<b class="nc">&nbsp;            moyenne_payee = rs.getFloat(1);</b>
+<b class="nc">&nbsp;            periode = &quot;Pendant le mois &quot; + mois + &quot;/&quot; + annee;</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        resultat.append(periode).append(&quot;:\n\n&quot;);</b>
+<b class="nc">&nbsp;        resultat.append(&quot;La moyenne dépensée par un client est: &quot;).append(String.format(&quot;%.2f €&quot;, moyenne_payee));</b>
+&nbsp;
+<b class="nc">&nbsp;        return resultat;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     Permet de calculer le nombre moyen de circuits réservés sur une période donnée
+&nbsp;     * si le mois et l&#39;année choisis sont à 0 alors c&#39;est depuis la création de l&#39;application, si seul el
+&nbsp;     * mois vaut 0 alors on regarde sur une année entière
+&nbsp;     * @param resultat pour stocker le résultat de la requête
+&nbsp;     * @param parent fenêtre d&#39;affichage Swing
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return résultat de la requête sous la forme d&#39;une phrase
+&nbsp;     * @throws SQLException génère une exception en cas d&#39;erreur avec la base de données
+&nbsp;     */
+&nbsp;    public static StringBuilder nombre_circuit_client(StringBuilder resultat,JFrame parent , Connection conn) throws SQLException{
+<b class="nc">&nbsp;        int mois = moisGUI(parent);</b>
+<b class="nc">&nbsp;        if (mois == -1) return null;</b>
+&nbsp;
+<b class="nc">&nbsp;        int annee = anneeGUI(parent, mois);</b>
+<b class="nc">&nbsp;        if (annee == -1) return null;</b>
+&nbsp;
+<b class="nc">&nbsp;        float moyenne_circuits = 0;</b>
+<b class="nc">&nbsp;        String periode = &quot;&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (mois == 0 &amp;&amp; annee == 0) {</b>
+<b class="nc">&nbsp;            String requete = &quot;select avg(nb_circuit) as moyenne from (select count(circuit) as nb_circuit from reservation group by client) as sous_requete;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
+<b class="nc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
+<b class="nc">&nbsp;            rs.next();</b>
+<b class="nc">&nbsp;            moyenne_circuits = rs.getFloat(1);</b>
+<b class="nc">&nbsp;            periode = &quot;Depuis la création du site&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;        } else if (mois == 0 &amp;&amp; annee != 0) {</b>
+<b class="nc">&nbsp;            String requete = &quot;select avg(nb_circuit) as moyenne from (select count(circuit) as nb_circuit from reservation where year(date_reservation)=? group by client) as sous_requete;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
+<b class="nc">&nbsp;            ps.setInt(1, annee);</b>
+<b class="nc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
+<b class="nc">&nbsp;            rs.next();</b>
+<b class="nc">&nbsp;            moyenne_circuits = rs.getFloat(1);</b>
+<b class="nc">&nbsp;            periode = &quot;Pendant l&#39;année &quot; + annee;</b>
+&nbsp;
+&nbsp;        } else {
+<b class="nc">&nbsp;            String requete = &quot;select avg(nb_circuit) as moyenne from (select count(circuit) as nb_circuit from reservation where month(date_reservation)=? and year(date_reservation)=? group by client) as sous_requete;&quot;;</b>
+<b class="nc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
+<b class="nc">&nbsp;            ps.setInt(1, mois);</b>
+<b class="nc">&nbsp;            ps.setInt(2, annee);</b>
+<b class="nc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
+<b class="nc">&nbsp;            rs.next();</b>
+<b class="nc">&nbsp;            moyenne_circuits = rs.getFloat(1);</b>
+<b class="nc">&nbsp;            periode = &quot;Pendant le mois &quot; + mois + &quot;/&quot; + annee;</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        resultat.append(periode).append(&quot;:\n\n&quot;);</b>
+<b class="nc">&nbsp;        resultat.append(&quot;En moyenne, une personne commande &quot;).append(String.format(&quot;%.2f&quot;, moyenne_circuits)).append(&quot; circuits&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        return resultat;</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     Permet de connaitre combien de circuit ont été réservés et quand sur un mois donné
+&nbsp;     * @param resultat pour stocker le résultat de la requête
+&nbsp;     * @param parent fenêtre d&#39;affichage Swing
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return résultat de la requête sous la forme d&#39;une phrase
+&nbsp;     * @throws SQLException génère une exception en cas d&#39;erreur avec la base de données
+&nbsp;     */
+&nbsp;    public static StringBuilder repartition_vente_un_mois(StringBuilder resultat,JFrame parent , Connection conn) throws SQLException{
+<b class="nc">&nbsp;        int mois = moisGUI(parent);</b>
+<b class="nc">&nbsp;        while (mois == 0 || mois == -1) {</b>
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(parent, &quot;Vous devez sélectionner un mois précis (pas 0)&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;            mois = moisGUI(parent);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (mois == -1) return null;</b>
+&nbsp;
+<b class="nc">&nbsp;        int annee = anneeGUI(parent, mois);</b>
+<b class="nc">&nbsp;        while (annee == 0 || annee == -1) {</b>
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(parent, &quot;Vous devez sélectionner une année précise (pas 0)&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+<b class="nc">&nbsp;            annee = anneeGUI(parent, mois);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (annee == -1) return null;</b>
+&nbsp;
+<b class="nc">&nbsp;        String annee_str = Integer.toString(annee);</b>
+<b class="nc">&nbsp;        String mois_str = String.format(&quot;%02d&quot;, mois);</b>
+<b class="nc">&nbsp;        String date_debut = annee_str + &#39;-&#39; + mois_str + &quot;-01&quot;;</b>
+<b class="nc">&nbsp;        String date_fin = &quot;&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;        if (mois == 1 || mois == 3 || mois == 5 || mois == 7 || mois == 8 || mois == 10 || mois == 12) {</b>
+<b class="nc">&nbsp;            date_fin = annee_str + &#39;-&#39; + mois_str + &quot;-31&quot;;</b>
+<b class="nc">&nbsp;        } else if (mois == 2) {</b>
+<b class="nc">&nbsp;            date_fin = annee_str + &#39;-&#39; + mois_str + &quot;-28&quot;;</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            date_fin = annee_str + &#39;-&#39; + mois_str + &quot;-30&quot;;</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        String requete = &quot;SELECT date_reservation, id_circuit FROM Reservation JOIN Circuit ON reservation.circuit = circuit.id_circuit WHERE date_reservation BETWEEN ? AND ? order BY date_reservation;&quot;;</b>
+<b class="nc">&nbsp;        PreparedStatement ps = conn.prepareStatement(requete);</b>
+<b class="nc">&nbsp;        ps.setString(1, date_debut);</b>
+<b class="nc">&nbsp;        ps.setString(2, date_fin);</b>
+<b class="nc">&nbsp;        ResultSet rs = ps.executeQuery();</b>
+&nbsp;
+<b class="nc">&nbsp;        resultat.append(&quot;Répartition des ventes en &quot;).append(mois).append(&quot;/&quot;).append(annee).append(&quot;:\n\n&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        boolean hasData = false;</b>
+<b class="nc">&nbsp;        while (rs.next()) {</b>
+<b class="nc">&nbsp;            hasData = true;</b>
+<b class="nc">&nbsp;            java.sql.Date date_reservation = rs.getDate(&quot;date_reservation&quot;);</b>
+<b class="nc">&nbsp;            int id_circuit = rs.getInt(&quot;id_circuit&quot;);</b>
+<b class="nc">&nbsp;            resultat.append(date_reservation).append(&quot; : réservation sur le circuit numéro &quot;).append(id_circuit).append(&quot;\n&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        if (!hasData) {</b>
+<b class="nc">&nbsp;            resultat.append(&quot;Aucune réservation pour cette période.&quot;);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return resultat;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     Permet de demander à l&#39;utilisateur les statistiques qu&#39;il souhaite voir et d&#39;afficher le résultat
+&nbsp;     * @param parent fenêtre d&#39;affichage Swing
+&nbsp;     * @param conn connexion à la base de données
+&nbsp;     * @return résultat de la requête sous la forme d&#39;une phrase
+&nbsp;     */
+&nbsp;    public static String calculer_stats_utilisateurGUI(JFrame parent, Connection conn) {
+<b class="nc">&nbsp;        StringBuilder resultat = new StringBuilder();</b>
+&nbsp;
+&nbsp;        try {
+&nbsp;
+&nbsp;            // menu de sélection des stats
+<b class="nc">&nbsp;            String[] options = {</b>
+&nbsp;                &quot;1. Réservations payées sur une période&quot;,
+&nbsp;                &quot;2. Réservations non payées en cours&quot;,
+&nbsp;                &quot;3. Dépense moyenne par client&quot;,
+&nbsp;                &quot;4. Nombre moyen de circuits par client&quot;,
+&nbsp;                &quot;5. Répartition des ventes sur un mois&quot;
+&nbsp;            };
+&nbsp;
+<b class="nc">&nbsp;            int choix = JOptionPane.showOptionDialog(parent,</b>
+&nbsp;                    &quot;Quelles informations voulez-vous avoir?&quot;,
+&nbsp;                    &quot;Statistiques&quot;,
+&nbsp;                    JOptionPane.DEFAULT_OPTION,
+&nbsp;                    JOptionPane.QUESTION_MESSAGE,
+&nbsp;                    null,
+&nbsp;                    options,
+&nbsp;                    options[0]);
+&nbsp;
+<b class="nc">&nbsp;            if (choix == -1) return null; // Annulation</b>
+&nbsp;
+<b class="nc">&nbsp;            choix++;//parce que choix entre 0 et 4 sinon avec le JOptionPane</b>
+&nbsp;
+<b class="nc">&nbsp;            if (choix == 1) {</b>
+&nbsp;                // réservations payées
+<b class="nc">&nbsp;                resultat=reservations_payees(resultat,parent,conn);</b>
+&nbsp;
+<b class="nc">&nbsp;            } else if (choix == 2) {</b>
+&nbsp;                // réservations non payées en cours
+<b class="nc">&nbsp;                resultat = resa_pas_payees_en_cours(resultat,conn);</b>
+<b class="nc">&nbsp;            } else if (choix == 3) {</b>
+&nbsp;                // dépense moyenne par client
+<b class="nc">&nbsp;                resultat = depense_moyenne(resultat,parent,conn);</b>
+&nbsp;
+<b class="nc">&nbsp;            } else if (choix == 4) {</b>
+&nbsp;                // nombre moyen de circuits par client
+<b class="nc">&nbsp;                resultat = nombre_circuit_client(resultat, parent, conn);</b>
+<b class="nc">&nbsp;            } else if (choix == 5) {</b>
+&nbsp;                // répartition des ventes sur un mois
+<b class="nc">&nbsp;                resultat = repartition_vente_un_mois(resultat,parent,conn);</b>
+&nbsp;            }
+&nbsp;
+&nbsp;        } catch (SQLException e) {
+<b class="nc">&nbsp;            resultat.append(&quot;Erreur lors de la récupération des statistiques:\n&quot;).append(e.getMessage());</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        return resultat.toString();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

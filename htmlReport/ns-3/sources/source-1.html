@@ -1,0 +1,418 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FenetreCircuit</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">view</a>
+</div>
+
+<h1>Coverage Summary for Class: FenetreCircuit (view)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FenetreCircuit</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/181)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package view;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.sql.Connection;
+&nbsp;import java.util.ArrayList;
+&nbsp;import gestionnaire.GestionCircuits;
+&nbsp;import model.Circuit;
+&nbsp;import model.Personne;
+&nbsp;import model.Client;
+&nbsp;
+&nbsp;public class FenetreCircuit extends JPanel {
+&nbsp;    private FenetrePrincipale fenetrePrincipale;
+&nbsp;    private JTextField champDateDepart;
+&nbsp;    private JTextField champDateArrivee;
+&nbsp;    private JTextField champPaysDepart;
+&nbsp;    private JTextField champVilleDepart;
+&nbsp;    private JTextField champPaysArrivee;
+&nbsp;    private JTextField champVilleArrivee;
+&nbsp;    private JTextField champNbPersonnes;
+&nbsp;    private JList&lt;String&gt; listeCircuits;
+&nbsp;    private JTextArea areaDetails;
+&nbsp;    private ArrayList&lt;Circuit&gt; circuitsResultats;
+&nbsp;    private JButton btnReserver;
+&nbsp;
+<b class="nc">&nbsp;    public FenetreCircuit(FenetrePrincipale fenetrePrincipale, Connection co) {</b>
+<b class="nc">&nbsp;        this.fenetrePrincipale = fenetrePrincipale;</b>
+<b class="nc">&nbsp;        this.circuitsResultats = new ArrayList&lt;&gt;();</b>
+<b class="nc">&nbsp;        setLayout(new BorderLayout());</b>
+<b class="nc">&nbsp;        setBackground(new Color(240, 248, 255));</b>
+&nbsp;        
+<b class="nc">&nbsp;        creerInterface(co);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void creerInterface(Connection co) {
+&nbsp;        // Titre
+<b class="nc">&nbsp;        JLabel titre = new JLabel(&quot;RECHERCHE DE CIRCUITS&quot;);</b>
+<b class="nc">&nbsp;        titre.setFont(new Font(&quot;Arial&quot;, Font.BOLD, 20));</b>
+<b class="nc">&nbsp;        titre.setHorizontalAlignment(JLabel.CENTER);</b>
+<b class="nc">&nbsp;        add(titre, BorderLayout.NORTH);</b>
+&nbsp;        
+&nbsp;        // Formulaire de filtres
+<b class="nc">&nbsp;        JPanel panelFiltres = new JPanel(new GridLayout(4, 4, 10, 10));</b>
+<b class="nc">&nbsp;        panelFiltres.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));</b>
+<b class="nc">&nbsp;        panelFiltres.setBackground(new Color(240, 248, 255));</b>
+&nbsp;        
+<b class="nc">&nbsp;        champDateDepart = new JTextField();</b>
+<b class="nc">&nbsp;        champDateArrivee = new JTextField();</b>
+<b class="nc">&nbsp;        champPaysDepart = new JTextField();</b>
+<b class="nc">&nbsp;        champVilleDepart = new JTextField();</b>
+<b class="nc">&nbsp;        champPaysArrivee = new JTextField();</b>
+<b class="nc">&nbsp;        champVilleArrivee = new JTextField();</b>
+<b class="nc">&nbsp;        champNbPersonnes = new JTextField();</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelFiltres.add(new JLabel(&quot;Date départ (yyyy-MM-dd) :&quot;));</b>
+<b class="nc">&nbsp;        panelFiltres.add(champDateDepart);</b>
+<b class="nc">&nbsp;        panelFiltres.add(new JLabel(&quot;Pays départ :&quot;));</b>
+<b class="nc">&nbsp;        panelFiltres.add(champPaysDepart);</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelFiltres.add(new JLabel(&quot;Date arrivée (yyyy-MM-dd) :&quot;));</b>
+<b class="nc">&nbsp;        panelFiltres.add(champDateArrivee);</b>
+<b class="nc">&nbsp;        panelFiltres.add(new JLabel(&quot;Ville départ :&quot;));</b>
+<b class="nc">&nbsp;        panelFiltres.add(champVilleDepart);</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelFiltres.add(new JLabel(&quot;Pays arrivée :&quot;));</b>
+<b class="nc">&nbsp;        panelFiltres.add(champPaysArrivee);</b>
+<b class="nc">&nbsp;        panelFiltres.add(new JLabel(&quot;Ville arrivée :&quot;));</b>
+<b class="nc">&nbsp;        panelFiltres.add(champVilleArrivee);</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelFiltres.add(new JLabel(&quot;Nb personnes :&quot;));</b>
+<b class="nc">&nbsp;        panelFiltres.add(champNbPersonnes);</b>
+&nbsp;        
+<b class="nc">&nbsp;        JPanel panelCenter = new JPanel(new GridLayout(1, 2, 10, 10));</b>
+<b class="nc">&nbsp;        panelCenter.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));</b>
+&nbsp;        
+&nbsp;        // Panneau gauche : filtres et liste de circuits
+<b class="nc">&nbsp;        JPanel panelGauche = new JPanel(new BorderLayout());</b>
+<b class="nc">&nbsp;        panelGauche.add(panelFiltres, BorderLayout.NORTH);</b>
+&nbsp;        
+&nbsp;        // Liste des circuits
+<b class="nc">&nbsp;        listeCircuits = new JList&lt;&gt;();</b>
+<b class="nc">&nbsp;        listeCircuits.setFont(new Font(&quot;Arial&quot;, Font.PLAIN, 12));</b>
+<b class="nc">&nbsp;        listeCircuits.addListSelectionListener(e -&gt; {</b>
+<b class="nc">&nbsp;            afficherDetailsCircuitSelectionne();</b>
+<b class="nc">&nbsp;            mettreAJourBoutonReserver();</b>
+&nbsp;        });
+<b class="nc">&nbsp;        JScrollPane scrollListe = new JScrollPane(listeCircuits);</b>
+<b class="nc">&nbsp;        panelGauche.add(scrollListe, BorderLayout.CENTER);</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelCenter.add(panelGauche);</b>
+&nbsp;        
+&nbsp;        // Panneau droit : détails du circuit
+<b class="nc">&nbsp;        areaDetails = new JTextArea();</b>
+<b class="nc">&nbsp;        areaDetails.setEditable(false);</b>
+<b class="nc">&nbsp;        areaDetails.setFont(new Font(&quot;Arial&quot;, Font.PLAIN, 12));</b>
+<b class="nc">&nbsp;        areaDetails.setText(&quot;Sélectionnez un circuit pour voir ses détails&quot;);</b>
+<b class="nc">&nbsp;        JScrollPane scrollDetails = new JScrollPane(areaDetails);</b>
+<b class="nc">&nbsp;        panelCenter.add(scrollDetails);</b>
+&nbsp;        
+<b class="nc">&nbsp;        add(panelCenter, BorderLayout.CENTER);</b>
+&nbsp;        
+&nbsp;        // Boutons
+<b class="nc">&nbsp;        JPanel panelBoutons = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));</b>
+<b class="nc">&nbsp;        panelBoutons.setBackground(new Color(240, 248, 255));</b>
+&nbsp;        
+<b class="nc">&nbsp;        JButton btnRechercher = new JButton(&quot;Rechercher&quot;);</b>
+<b class="nc">&nbsp;        JButton btnReinitialiser = new JButton(&quot;Réinitialiser&quot;);</b>
+<b class="nc">&nbsp;        JButton btnVoirDetails = new JButton(&quot;Voir les détails complets&quot;);</b>
+<b class="nc">&nbsp;        btnReserver = new JButton(&quot;Réserver&quot;);</b>
+<b class="nc">&nbsp;        btnReserver.setVisible(false);  // Masquer au départ</b>
+<b class="nc">&nbsp;        JButton btnRetour = new JButton(&quot;Retour&quot;);</b>
+&nbsp;        
+<b class="nc">&nbsp;        btnRechercher.addActionListener(e -&gt; effectuerRecherche(co));</b>
+<b class="nc">&nbsp;        btnReinitialiser.addActionListener(e -&gt; reinitialiserFiltres());</b>
+<b class="nc">&nbsp;        btnVoirDetails.addActionListener(e -&gt; ouvrirDetailsComplets());</b>
+<b class="nc">&nbsp;        btnReserver.addActionListener(e -&gt; reserverCircuit(co));</b>
+<b class="nc">&nbsp;        btnRetour.addActionListener(e -&gt; fenetrePrincipale.afficherPanel(&quot;ACCUEIL&quot;));</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelBoutons.add(btnRechercher);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnReinitialiser);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnVoirDetails);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnReserver);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnRetour);</b>
+<b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void effectuerRecherche(Connection co) {
+<b class="nc">&nbsp;        String dateDepart = champDateDepart.getText().trim();</b>
+<b class="nc">&nbsp;        String dateArrivee = champDateArrivee.getText().trim();</b>
+<b class="nc">&nbsp;        String paysDepart = champPaysDepart.getText().trim();</b>
+<b class="nc">&nbsp;        String villeDepart = champVilleDepart.getText().trim();</b>
+<b class="nc">&nbsp;        String paysArrivee = champPaysArrivee.getText().trim();</b>
+<b class="nc">&nbsp;        String villeArrivee = champVilleArrivee.getText().trim();</b>
+<b class="nc">&nbsp;        String nbPersonnesStr = champNbPersonnes.getText().trim();</b>
+&nbsp;        
+<b class="nc">&nbsp;        int nbPersonnes = 0;</b>
+<b class="nc">&nbsp;        if (!nbPersonnesStr.isEmpty()) {</b>
+&nbsp;            try {
+<b class="nc">&nbsp;                nbPersonnes = Integer.parseInt(nbPersonnesStr);</b>
+&nbsp;            } catch (NumberFormatException e) {
+<b class="nc">&nbsp;                JOptionPane.showMessageDialog(this, &quot;Nombre de personnes invalide!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;                return;
+&nbsp;            }
+&nbsp;        }
+&nbsp;        
+&nbsp;        try {
+<b class="nc">&nbsp;            circuitsResultats = GestionCircuits.filtrage_circuitsGUI(dateDepart, dateArrivee, paysDepart, villeDepart, paysArrivee, villeArrivee, nbPersonnes, co, this);</b>
+<b class="nc">&nbsp;            afficherListeCircuits();</b>
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Erreur lors de la recherche: &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void afficherListeCircuits() {
+<b class="nc">&nbsp;        if (circuitsResultats.isEmpty()) {</b>
+<b class="nc">&nbsp;            String[] vide = {&quot;Aucun circuit trouvé&quot;};</b>
+<b class="nc">&nbsp;            listeCircuits.setListData(vide);</b>
+<b class="nc">&nbsp;            areaDetails.setText(&quot;Aucun circuit ne correspond à vos critères.&quot;);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            String[] items = new String[circuitsResultats.size()];</b>
+<b class="nc">&nbsp;            for (int i = 0; i &lt; circuitsResultats.size(); i++) {</b>
+<b class="nc">&nbsp;                Circuit c = circuitsResultats.get(i);</b>
+<b class="nc">&nbsp;                items[i] = String.format(&quot;ID: %d | %s → %s | %s | %d€&quot;,</b>
+<b class="nc">&nbsp;                    c.getId_circuit(),</b>
+<b class="nc">&nbsp;                    c.getVille_depart().getNom(),</b>
+<b class="nc">&nbsp;                    c.getVille_arrivee().getNom(),</b>
+<b class="nc">&nbsp;                    c.getDate_depart(),</b>
+<b class="nc">&nbsp;                    c.getPrix_personne()</b>
+&nbsp;                );
+&nbsp;            }
+<b class="nc">&nbsp;            listeCircuits.setListData(items);</b>
+<b class="nc">&nbsp;            areaDetails.setText(&quot;Sélectionnez un circuit pour voir ses détails&quot;);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void afficherDetailsCircuitSelectionne() {
+<b class="nc">&nbsp;        int index = listeCircuits.getSelectedIndex();</b>
+<b class="nc">&nbsp;        if (index &gt;= 0 &amp;&amp; index &lt; circuitsResultats.size()) {</b>
+<b class="nc">&nbsp;            Circuit c = circuitsResultats.get(index);</b>
+<b class="nc">&nbsp;            StringBuilder sb = new StringBuilder();</b>
+<b class="nc">&nbsp;            sb.append(&quot;=== DÉTAILS DU CIRCUIT #&quot;).append(c.getId_circuit()).append(&quot; ===\n\n&quot;);</b>
+<b class="nc">&nbsp;            sb.append(&quot;Départ: &quot;).append(c.getVille_depart().getNom())</b>
+<b class="nc">&nbsp;                .append(&quot; (&quot;).append(c.getVille_depart().getPays()).append(&quot;)\n&quot;);</b>
+<b class="nc">&nbsp;            sb.append(&quot;Arrivée: &quot;).append(c.getVille_arrivee().getNom())</b>
+<b class="nc">&nbsp;                .append(&quot; (&quot;).append(c.getVille_arrivee().getPays()).append(&quot;)\n\n&quot;);</b>
+<b class="nc">&nbsp;            sb.append(&quot;Date départ: &quot;).append(c.getDate_depart()).append(&quot;\n&quot;);</b>
+<b class="nc">&nbsp;            sb.append(&quot;Date arrivée: &quot;).append(c.getDate_arrivee()).append(&quot;\n\n&quot;);</b>
+<b class="nc">&nbsp;            sb.append(&quot;Places disponibles: &quot;).append(c.getNb_place()).append(&quot;\n&quot;);</b>
+<b class="nc">&nbsp;            sb.append(&quot;Prix par personne: &quot;).append(c.getPrix_personne()).append(&quot;€\n&quot;);</b>
+<b class="nc">&nbsp;            sb.append(&quot;Nombre de journées: &quot;).append(c.getSuite_deplacements().size()).append(&quot;\n&quot;);</b>
+<b class="nc">&nbsp;            areaDetails.setText(sb.toString());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void mettreAJourBoutonReserver() {
+<b class="nc">&nbsp;        int selectedIndex = listeCircuits.getSelectedIndex();</b>
+<b class="nc">&nbsp;        btnReserver.setVisible(selectedIndex &gt;= 0);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void reserverCircuit(Connection co) {
+<b class="nc">&nbsp;        int selectedIndex = listeCircuits.getSelectedIndex();</b>
+<b class="nc">&nbsp;        if (selectedIndex &gt;= 0 &amp;&amp; selectedIndex &lt; circuitsResultats.size()) {</b>
+&nbsp;            // Vérifier si l&#39;utilisateur est connecté
+<b class="nc">&nbsp;            Personne utilisateur = fenetrePrincipale.getUtilisateur();</b>
+<b class="nc">&nbsp;            if (utilisateur == null) {</b>
+<b class="nc">&nbsp;                int option = JOptionPane.showConfirmDialog(this, </b>
+&nbsp;                    &quot;Vous devez être connecté pour réserver un circuit.\nVoulez-vous vous connecter ?&quot;, 
+&nbsp;                    &quot;Connexion requise&quot;, 
+&nbsp;                    JOptionPane.YES_NO_OPTION,
+&nbsp;                    JOptionPane.INFORMATION_MESSAGE);
+<b class="nc">&nbsp;                if (option == JOptionPane.YES_OPTION) {</b>
+<b class="nc">&nbsp;                    fenetrePrincipale.afficherPanel(&quot;CONNEXION&quot;);</b>
+&nbsp;                }
+&nbsp;                return;
+&nbsp;            }
+&nbsp;            
+&nbsp;            // Vérifier que l&#39;utilisateur est un Client (pas un Agent)
+<b class="nc">&nbsp;            if (!(utilisateur instanceof Client)) {</b>
+<b class="nc">&nbsp;                JOptionPane.showMessageDialog(this, </b>
+&nbsp;                    &quot;Vous devez être connecté en tant que client pour réserver un circuit.\n&quot; +
+&nbsp;                    &quot;Veuillez vous déconnecter et vous reconnecter avec un compte client.&quot;, 
+&nbsp;                    &quot;Accès refusé&quot;, 
+&nbsp;                    JOptionPane.WARNING_MESSAGE);
+&nbsp;                return;
+&nbsp;            }
+&nbsp;            
+&nbsp;            // L&#39;utilisateur est un client connecté, ouvrir la fenêtre de réservation
+<b class="nc">&nbsp;            Circuit circuitSelectionne = circuitsResultats.get(selectedIndex);</b>
+<b class="nc">&nbsp;            FenetreReservationCircuit fenetre = new FenetreReservationCircuit((JFrame) SwingUtilities.getWindowAncestor(this), utilisateur, circuitSelectionne, co);</b>
+<b class="nc">&nbsp;            fenetre.setVisible(true);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void ouvrirDetailsComplets() {
+<b class="nc">&nbsp;        int index = listeCircuits.getSelectedIndex();</b>
+<b class="nc">&nbsp;        if (index &gt;= 0 &amp;&amp; index &lt; circuitsResultats.size()) {</b>
+<b class="nc">&nbsp;            Circuit c = circuitsResultats.get(index);</b>
+<b class="nc">&nbsp;            JDialog dialogDetails = new JDialog();</b>
+<b class="nc">&nbsp;            dialogDetails.setTitle(&quot;Détails Circuit #&quot; + c.getId_circuit());</b>
+<b class="nc">&nbsp;            dialogDetails.setSize(600, 500);</b>
+<b class="nc">&nbsp;            dialogDetails.setLocationRelativeTo(fenetrePrincipale);</b>
+<b class="nc">&nbsp;            dialogDetails.setModal(true);</b>
+&nbsp;            
+<b class="nc">&nbsp;            JTextArea areaDetailsComplets = new JTextArea();</b>
+<b class="nc">&nbsp;            areaDetailsComplets.setEditable(false);</b>
+<b class="nc">&nbsp;            areaDetailsComplets.setFont(new Font(&quot;Arial&quot;, Font.PLAIN, 12));</b>
+<b class="nc">&nbsp;            areaDetailsComplets.setText(genererDetailsComplets(c));</b>
+&nbsp;            
+<b class="nc">&nbsp;            dialogDetails.add(new JScrollPane(areaDetailsComplets), BorderLayout.CENTER);</b>
+&nbsp;            
+<b class="nc">&nbsp;            JPanel panelBoutonsDialog = new JPanel();</b>
+<b class="nc">&nbsp;            JButton btnFermer = new JButton(&quot;Fermer&quot;);</b>
+<b class="nc">&nbsp;            btnFermer.addActionListener(e -&gt; dialogDetails.dispose());</b>
+<b class="nc">&nbsp;            panelBoutonsDialog.add(btnFermer);</b>
+<b class="nc">&nbsp;            dialogDetails.add(panelBoutonsDialog, BorderLayout.SOUTH);</b>
+&nbsp;            
+<b class="nc">&nbsp;            dialogDetails.setVisible(true);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Veuillez sélectionner un circuit&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;    
+&nbsp;    private String genererDetailsComplets(Circuit c) {
+<b class="nc">&nbsp;        StringBuilder sb = new StringBuilder();</b>
+<b class="nc">&nbsp;        sb.append(&quot;=== DÉTAILS COMPLETS DU CIRCUIT #&quot;).append(c.getId_circuit()).append(&quot; ===\n\n&quot;);</b>
+<b class="nc">&nbsp;        sb.append(&quot;INFORMATIONS GÉNÉRALES\n&quot;);</b>
+<b class="nc">&nbsp;        sb.append(&quot;======================\n&quot;);</b>
+<b class="nc">&nbsp;        sb.append(&quot;Départ: &quot;).append(c.getVille_depart().getNom())</b>
+<b class="nc">&nbsp;            .append(&quot; (&quot;).append(c.getVille_depart().getPays()).append(&quot;)\n&quot;);</b>
+<b class="nc">&nbsp;        sb.append(&quot;Arrivée: &quot;).append(c.getVille_arrivee().getNom())</b>
+<b class="nc">&nbsp;            .append(&quot; (&quot;).append(c.getVille_arrivee().getPays()).append(&quot;)\n&quot;);</b>
+<b class="nc">&nbsp;        sb.append(&quot;Date départ: &quot;).append(c.getDate_depart()).append(&quot;\n&quot;);</b>
+<b class="nc">&nbsp;        sb.append(&quot;Date arrivée: &quot;).append(c.getDate_arrivee()).append(&quot;\n&quot;);</b>
+<b class="nc">&nbsp;        sb.append(&quot;Places disponibles: &quot;).append(c.getNb_place()).append(&quot;\n&quot;);</b>
+<b class="nc">&nbsp;        sb.append(&quot;Prix par personne: &quot;).append(c.getPrix_personne()).append(&quot;€\n\n&quot;);</b>
+&nbsp;        
+<b class="nc">&nbsp;        sb.append(&quot;JOURNÉES DU CIRCUIT\n&quot;);</b>
+<b class="nc">&nbsp;        sb.append(&quot;==================\n&quot;);</b>
+<b class="nc">&nbsp;        for (int i = 0; i &lt; c.getSuite_deplacements().size(); i++) {</b>
+<b class="nc">&nbsp;            sb.append(&quot;\nJournée &quot;).append(i + 1).append(&quot;:\n&quot;);</b>
+<b class="nc">&nbsp;            sb.append(&quot;  Départ: &quot;).append(c.getSuite_deplacements().get(i).getVille_depart().getNom())</b>
+<b class="nc">&nbsp;                .append(&quot; à &quot;).append(c.getSuite_deplacements().get(i).getDate_depart()).append(&quot;\n&quot;);</b>
+<b class="nc">&nbsp;            sb.append(&quot;  Arrivée: &quot;).append(c.getSuite_deplacements().get(i).getVille_arrivee().getNom())</b>
+<b class="nc">&nbsp;                .append(&quot; à &quot;).append(c.getSuite_deplacements().get(i).getDate_arrivee()).append(&quot;\n&quot;);</b>
+&nbsp;        }
+&nbsp;        
+<b class="nc">&nbsp;        return sb.toString();</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    private void reinitialiserFiltres() {
+<b class="nc">&nbsp;        champDateDepart.setText(&quot;&quot;);</b>
+<b class="nc">&nbsp;        champDateArrivee.setText(&quot;&quot;);</b>
+<b class="nc">&nbsp;        champPaysDepart.setText(&quot;&quot;);</b>
+<b class="nc">&nbsp;        champVilleDepart.setText(&quot;&quot;);</b>
+<b class="nc">&nbsp;        champPaysArrivee.setText(&quot;&quot;);</b>
+<b class="nc">&nbsp;        champVilleArrivee.setText(&quot;&quot;);</b>
+<b class="nc">&nbsp;        champNbPersonnes.setText(&quot;&quot;);</b>
+<b class="nc">&nbsp;        areaDetails.setText(&quot;Sélectionnez un circuit pour voir ses détails&quot;);</b>
+<b class="nc">&nbsp;        listeCircuits.setListData(new String[0]);</b>
+<b class="nc">&nbsp;        circuitsResultats.clear();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

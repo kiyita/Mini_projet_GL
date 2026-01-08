@@ -1,0 +1,437 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FenetrePrincipale</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">view</a>
+</div>
+
+<h1>Coverage Summary for Class: FenetrePrincipale (view)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FenetrePrincipale</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/146)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">FenetrePrincipale$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/19)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/150)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package view;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.sql.Connection;
+&nbsp;import java.sql.SQLException;
+&nbsp;
+&nbsp;import gestionnaire.GestionBDD;
+&nbsp;import gestionnaire.GestionCircuits;
+&nbsp;import model.Personne;
+&nbsp;import model.Client;
+&nbsp;import model.Agent;
+&nbsp;import gestionnaire.SystemeComptes;
+&nbsp;
+&nbsp;public class FenetrePrincipale extends JFrame {
+&nbsp;    private CardLayout cardLayout;
+&nbsp;    private JPanel panelContainer;
+&nbsp;    private Personne utilisateurConnecte;
+&nbsp;    private JLabel labelUtilisateur;
+&nbsp;    private JLabel sousTitre;
+&nbsp;    private JPanel panelBoutons;
+&nbsp;    private JPanel panelAccueil;
+&nbsp;    private FenetreReservations panelReservations;
+&nbsp;    
+<b class="nc">&nbsp;    public FenetrePrincipale(Connection co) {</b>
+&nbsp;
+&nbsp;        //des qu&#39;on ouvre l&#39;application :
+<b class="nc">&nbsp;        GestionCircuits.supprimer_circuits_passes(this,co);</b>
+&nbsp;
+<b class="nc">&nbsp;        setTitle(&quot;YuumiTour Operator&quot;);</b>
+<b class="nc">&nbsp;        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</b>
+<b class="nc">&nbsp;        setSize(800, 600);</b>
+<b class="nc">&nbsp;        setLocationRelativeTo(null);</b>
+&nbsp;        
+&nbsp;        // pour que la bdd se ferme un jour
+<b class="nc">&nbsp;        addWindowListener(new java.awt.event.WindowAdapter() {</b>
+&nbsp;            @Override
+&nbsp;            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+&nbsp;                try {
+<b class="nc">&nbsp;                    GestionBDD.closeConnection();</b>
+&nbsp;                } catch (SQLException e) {
+<b class="nc">&nbsp;                    System.err.println(&quot;Erreur lors de la fermeture de la connexion&quot;);</b>
+<b class="nc">&nbsp;                    e.printStackTrace();</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        });
+&nbsp;
+&nbsp;        // Créer le CardLayout pour switcher entre panels
+<b class="nc">&nbsp;        cardLayout = new CardLayout();</b>
+<b class="nc">&nbsp;        panelContainer = new JPanel(cardLayout);</b>
+&nbsp;        
+&nbsp;        // Ajouter le panel d&#39;accueil
+<b class="nc">&nbsp;        panelAccueil = creerPanelAccueil();</b>
+<b class="nc">&nbsp;        panelContainer.add(panelAccueil, &quot;ACCUEIL&quot;);</b>
+<b class="nc">&nbsp;        FenetreConnexion panelConnexion = new FenetreConnexion(this, co);</b>
+<b class="nc">&nbsp;        panelContainer.add(panelConnexion, &quot;CONNEXION&quot;);</b>
+<b class="nc">&nbsp;        FenetreInscription panelInscription = new FenetreInscription(this, co);</b>
+<b class="nc">&nbsp;        panelContainer.add(panelInscription, &quot;INSCRIPTION&quot;);</b>
+<b class="nc">&nbsp;        FenetreCircuit panelCircuits = new FenetreCircuit(this, co);</b>
+<b class="nc">&nbsp;        panelContainer.add(panelCircuits, &quot;CIRCUITS&quot;);</b>
+<b class="nc">&nbsp;        panelReservations = new FenetreReservations(this, co);</b>
+<b class="nc">&nbsp;        panelContainer.add(panelReservations, &quot;RESERVATIONS&quot;);</b>
+&nbsp;        
+<b class="nc">&nbsp;        add(panelContainer);</b>
+&nbsp;        
+&nbsp;        // Initialiser l&#39;affichage avec les boutons non connecté
+<b class="nc">&nbsp;        mettreAJourAffichageUtilisateur(co);</b>
+&nbsp;        
+<b class="nc">&nbsp;        setVisible(true);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    private JPanel creerPanelAccueil() {
+<b class="nc">&nbsp;        JPanel panel = new JPanel(new BorderLayout());</b>
+<b class="nc">&nbsp;        panel.setBackground(new Color(240, 248, 255));</b>
+&nbsp;
+&nbsp;        // Panel du haut avec l&#39;info utilisateur
+<b class="nc">&nbsp;        JPanel panelHaut = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 10));</b>
+<b class="nc">&nbsp;        panelHaut.setBackground(new Color(200, 220, 255));</b>
+<b class="nc">&nbsp;        labelUtilisateur = new JLabel(&quot;Non connecté&quot;);</b>
+<b class="nc">&nbsp;        labelUtilisateur.setFont(new Font(&quot;Arial&quot;, Font.PLAIN, 12));</b>
+<b class="nc">&nbsp;        panelHaut.add(labelUtilisateur);</b>
+<b class="nc">&nbsp;        panel.add(panelHaut, BorderLayout.NORTH);</b>
+&nbsp;
+&nbsp;        // Panel titre + label utilisateur
+<b class="nc">&nbsp;        JPanel panelTitre = new JPanel(new GridLayout(2, 1));</b>
+<b class="nc">&nbsp;        panelTitre.setBackground(new Color(240, 248, 255));</b>
+&nbsp;
+<b class="nc">&nbsp;        JLabel titre = new JLabel(&quot;BIENVENUE SUR YUUMITOUR OPERATOR&quot;);</b>
+<b class="nc">&nbsp;        titre.setFont(new Font(&quot;Arial&quot;, Font.BOLD, 24));</b>
+<b class="nc">&nbsp;        titre.setHorizontalAlignment(JLabel.CENTER);</b>
+&nbsp;
+<b class="nc">&nbsp;        sousTitre = new JLabel(&quot;Non connecté&quot;);</b>
+<b class="nc">&nbsp;        sousTitre.setFont(new Font(&quot;Arial&quot;, Font.PLAIN, 14));</b>
+<b class="nc">&nbsp;        sousTitre.setHorizontalAlignment(JLabel.CENTER);</b>
+&nbsp;
+<b class="nc">&nbsp;        panelTitre.add(titre);</b>
+<b class="nc">&nbsp;        panelTitre.add(sousTitre);</b>
+<b class="nc">&nbsp;        panel.add(panelTitre, BorderLayout.PAGE_START);</b>
+&nbsp;
+&nbsp;        // Container pour les boutons
+<b class="nc">&nbsp;        panelBoutons = new JPanel();</b>
+<b class="nc">&nbsp;        panel.add(panelBoutons, BorderLayout.CENTER);</b>
+&nbsp;
+<b class="nc">&nbsp;        return panel;</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Créer les boutons pour un utilisateur non connecté
+&nbsp;    private void creerBoutonsNonConnecte() {
+<b class="nc">&nbsp;        panelBoutons.removeAll();</b>
+<b class="nc">&nbsp;        panelBoutons.setLayout(new GridLayout(4, 1, 10, 10));</b>
+<b class="nc">&nbsp;        panelBoutons.setBorder(BorderFactory.createEmptyBorder(20, 100, 20, 100));</b>
+<b class="nc">&nbsp;        panelBoutons.setBackground(new Color(240, 248, 255));</b>
+&nbsp;
+<b class="nc">&nbsp;        JButton btnCircuits = new JButton(&quot;Rechercher un circuit&quot;);</b>
+<b class="nc">&nbsp;        JButton btnConnexion = new JButton(&quot;Se connecter&quot;);</b>
+<b class="nc">&nbsp;        JButton btnInscription = new JButton(&quot;S&#39;inscrire&quot;);</b>
+<b class="nc">&nbsp;        JButton btnQuitter = new JButton(&quot;Quitter l&#39;application&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        btnCircuits.addActionListener(e -&gt; afficherPanel(&quot;CIRCUITS&quot;));</b>
+<b class="nc">&nbsp;        btnConnexion.addActionListener(e -&gt; afficherPanel(&quot;CONNEXION&quot;));</b>
+<b class="nc">&nbsp;        btnInscription.addActionListener(e -&gt; afficherPanel(&quot;INSCRIPTION&quot;));</b>
+<b class="nc">&nbsp;        btnQuitter.addActionListener(e -&gt; System.exit(0));</b>
+&nbsp;
+<b class="nc">&nbsp;        panelBoutons.add(btnCircuits);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnConnexion);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnInscription);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnQuitter);</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelBoutons.revalidate();</b>
+<b class="nc">&nbsp;        panelBoutons.repaint();</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Créer les boutons pour un agent
+&nbsp;    private void creerBoutonsAgent(Connection co) {
+<b class="nc">&nbsp;        panelBoutons.removeAll();</b>
+<b class="nc">&nbsp;        panelBoutons.setLayout(new GridLayout(7, 1, 10, 10));</b>
+<b class="nc">&nbsp;        panelBoutons.setBorder(BorderFactory.createEmptyBorder(20, 100, 20, 100));</b>
+<b class="nc">&nbsp;        panelBoutons.setBackground(new Color(240, 248, 255));</b>
+&nbsp;
+<b class="nc">&nbsp;        JButton btnCircuits = new JButton(&quot;Rechercher un circuit&quot;);</b>
+<b class="nc">&nbsp;        JButton btnDeconnexion = new JButton(&quot;Se déconnecter&quot;);</b>
+<b class="nc">&nbsp;        JButton btnCreer = new JButton(&quot;Créer un circuit&quot;);</b>
+<b class="nc">&nbsp;        JButton btnModifier = new JButton(&quot;Modifier un circuit&quot;);</b>
+<b class="nc">&nbsp;        JButton btnSupprimer = new JButton(&quot;Supprimer un circuit&quot;);</b>
+<b class="nc">&nbsp;        JButton btnStats = new JButton(&quot;Regarder les statistiques&quot;);</b>
+<b class="nc">&nbsp;        JButton btnQuitter = new JButton(&quot;Quitter l&#39;application&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        btnCircuits.addActionListener(e -&gt; afficherPanel(&quot;CIRCUITS&quot;));</b>
+<b class="nc">&nbsp;        btnDeconnexion.addActionListener(e -&gt; deconnecter(co));</b>
+<b class="nc">&nbsp;        btnCreer.addActionListener(e -&gt; ouvrirCreationCircuit(co));</b>
+<b class="nc">&nbsp;        btnModifier.addActionListener(e -&gt; ouvrirModificationCircuit(co));</b>
+<b class="nc">&nbsp;        btnSupprimer.addActionListener(e -&gt; ouvrirSuppressionCircuit(co));</b>
+<b class="nc">&nbsp;        btnStats.addActionListener(e -&gt; ouvrirStatistiques(co));</b>
+<b class="nc">&nbsp;        btnQuitter.addActionListener(e -&gt; System.exit(0));</b>
+&nbsp;
+<b class="nc">&nbsp;        panelBoutons.add(btnCircuits);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnDeconnexion);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnCreer);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnModifier);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnSupprimer);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnStats);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnQuitter);</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelBoutons.revalidate();</b>
+<b class="nc">&nbsp;        panelBoutons.repaint();</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Créer les boutons pour un client
+&nbsp;    private void creerBoutonsClient(Connection co) {
+<b class="nc">&nbsp;        panelBoutons.removeAll();</b>
+<b class="nc">&nbsp;        panelBoutons.setLayout(new GridLayout(5, 1, 10, 10));</b>
+<b class="nc">&nbsp;        panelBoutons.setBorder(BorderFactory.createEmptyBorder(20, 100, 20, 100));</b>
+<b class="nc">&nbsp;        panelBoutons.setBackground(new Color(240, 248, 255));</b>
+&nbsp;
+<b class="nc">&nbsp;        JButton btnCircuits = new JButton(&quot;Rechercher un circuit&quot;);</b>
+<b class="nc">&nbsp;        JButton btnDeconnexion = new JButton(&quot;Se déconnecter&quot;);</b>
+<b class="nc">&nbsp;        JButton btnReservations = new JButton(&quot;Voir mes réservations&quot;);</b>
+<b class="nc">&nbsp;        JButton btnQuitter = new JButton(&quot;Quitter l&#39;application&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        btnCircuits.addActionListener(e -&gt; afficherPanel(&quot;CIRCUITS&quot;));</b>
+<b class="nc">&nbsp;        btnDeconnexion.addActionListener(e -&gt; deconnecter(co));</b>
+<b class="nc">&nbsp;        btnReservations.addActionListener(e -&gt; ouvrirReservations(co));</b>
+<b class="nc">&nbsp;        btnQuitter.addActionListener(e -&gt; System.exit(0));</b>
+&nbsp;
+<b class="nc">&nbsp;        panelBoutons.add(btnCircuits);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnDeconnexion);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnReservations);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnQuitter);</b>
+&nbsp;        
+<b class="nc">&nbsp;        panelBoutons.revalidate();</b>
+<b class="nc">&nbsp;        panelBoutons.repaint();</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Ouvrir la création de circuit
+&nbsp;    private void ouvrirCreationCircuit(Connection co) {
+<b class="nc">&nbsp;        FenetreCreationCircuit dialog = new FenetreCreationCircuit(this, co);</b>
+<b class="nc">&nbsp;        dialog.setVisible(true);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Ouvrir la modification de circuit
+&nbsp;    private void ouvrirModificationCircuit(Connection co) {
+<b class="nc">&nbsp;        FenetreModificationCircuit dialog = new FenetreModificationCircuit(this, co);</b>
+<b class="nc">&nbsp;        dialog.setVisible(true);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Ouvrir la suppression de circuit
+&nbsp;    private void ouvrirSuppressionCircuit(Connection co) {
+<b class="nc">&nbsp;        FenetreSuppressionCircuit dialog = new FenetreSuppressionCircuit(this, co);</b>
+<b class="nc">&nbsp;        dialog.setVisible(true);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Ouvrir les statistiques
+&nbsp;    private void ouvrirStatistiques(Connection co) {
+<b class="nc">&nbsp;        FenetreStatistiques dialog = new FenetreStatistiques(this, this, co);</b>
+<b class="nc">&nbsp;        dialog.setVisible(true);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Ouvrir les réservations
+&nbsp;    private void ouvrirReservations(Connection co) {
+<b class="nc">&nbsp;        if (utilisateurConnecte instanceof Client) {</b>
+<b class="nc">&nbsp;            panelReservations.chargerReservations(co);</b>
+<b class="nc">&nbsp;            afficherPanel(&quot;RESERVATIONS&quot;);</b>
+&nbsp;        } else {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Vous devez être client pour accéder à vos réservations!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Méthode pour afficher un panel spécifique
+&nbsp;    public void afficherPanel(String nomPanel) {
+<b class="nc">&nbsp;        cardLayout.show(panelContainer, nomPanel);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Méthode pour ajouter un panel
+&nbsp;    public void ajouterPanel(String nom, JPanel panel) {
+<b class="nc">&nbsp;        panelContainer.add(panel, nom);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Méthode pour obtenir l&#39;utilisateur connecté
+&nbsp;    public Personne getUtilisateur() {
+<b class="nc">&nbsp;        return utilisateurConnecte;</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Méthode pour définir l&#39;utilisateur connecté et mettre à jour l&#39;affichage
+&nbsp;    public void setUtilisateur(Personne utilisateur, Connection co) {
+<b class="nc">&nbsp;        this.utilisateurConnecte = utilisateur;</b>
+<b class="nc">&nbsp;        mettreAJourAffichageUtilisateur(co);</b>
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Mettre à jour l&#39;affichage en fonction de l&#39;utilisateur connecté
+&nbsp;    private void mettreAJourAffichageUtilisateur(Connection co) {
+<b class="nc">&nbsp;        if (utilisateurConnecte == null) {</b>
+<b class="nc">&nbsp;            labelUtilisateur.setText(&quot;Non connecté&quot;);</b>
+<b class="nc">&nbsp;            sousTitre.setText(&quot;Non connecté&quot;);</b>
+<b class="nc">&nbsp;            creerBoutonsNonConnecte();</b>
+<b class="nc">&nbsp;        } else if (utilisateurConnecte instanceof Client) {</b>
+<b class="nc">&nbsp;            Client client = (Client) utilisateurConnecte;</b>
+<b class="nc">&nbsp;            labelUtilisateur.setText(&quot;Bonjour &quot; + client.getPrenom() + &quot; (&quot; + client.getId_client() + &quot;)&quot;);</b>
+<b class="nc">&nbsp;            sousTitre.setText(&quot;Bonjour &quot; + client.getPrenom() + &quot; (&quot; + client.getId_client() + &quot;)&quot;);</b>
+<b class="nc">&nbsp;            creerBoutonsClient(co);</b>
+<b class="nc">&nbsp;        } else if (utilisateurConnecte instanceof Agent) {</b>
+<b class="nc">&nbsp;            Agent agent = (Agent) utilisateurConnecte;</b>
+<b class="nc">&nbsp;            labelUtilisateur.setText(&quot;Bonjour &quot; + agent.getPrenom() + &quot; (&quot; + agent.getId_agent() + &quot;)&quot;);</b>
+<b class="nc">&nbsp;            sousTitre.setText(&quot;Bonjour &quot; + agent.getPrenom() + &quot; (&quot; + agent.getId_agent() + &quot;)&quot;);</b>
+<b class="nc">&nbsp;            creerBoutonsAgent(co);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;    
+&nbsp;    // Déconnecter l&#39;utilisateur
+&nbsp;    private void deconnecter(Connection co) {
+&nbsp;        // Appeler la méthode métier de SystemeComptes
+<b class="nc">&nbsp;        SystemeComptes.deconnexionGUI();</b>
+<b class="nc">&nbsp;        utilisateurConnecte = null;</b>
+<b class="nc">&nbsp;        mettreAJourAffichageUtilisateur(co);</b>
+<b class="nc">&nbsp;        afficherPanel(&quot;ACCUEIL&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void main(String[] args) {
+&nbsp;        try{
+<b class="nc">&nbsp;            Connection co = GestionBDD.getConnection();</b>
+<b class="nc">&nbsp;            SwingUtilities.invokeLater(() -&gt; new FenetrePrincipale(co));</b>
+&nbsp;        } catch (SQLException e) {
+<b class="nc">&nbsp;            System.out.println(&quot;Impossible d&#39;établir la connexion avec la base de données&quot;);</b>
+<b class="nc">&nbsp;            throw new RuntimeException(e);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

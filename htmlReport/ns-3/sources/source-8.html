@@ -1,0 +1,244 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FenetreModificationCircuit</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">view</a>
+</div>
+
+<h1>Coverage Summary for Class: FenetreModificationCircuit (view)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FenetreModificationCircuit</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/57)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package view;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.sql.Connection;
+&nbsp;import java.time.LocalDate;
+&nbsp;import java.util.ArrayList;
+&nbsp;import gestionnaire.GestionCircuits;
+&nbsp;import model.Circuit;
+&nbsp;import model.DeplacementJournalier;
+&nbsp;
+&nbsp;public class FenetreModificationCircuit extends JDialog {
+&nbsp;    private JComboBox&lt;String&gt; comboCircuits;
+&nbsp;    private JComboBox&lt;String&gt; comboJournees;
+<b class="nc">&nbsp;    private int id_circuit_selectionne = -1;</b>
+<b class="nc">&nbsp;    private boolean validee = false;</b>
+&nbsp;
+&nbsp;    public FenetreModificationCircuit(JFrame parent, Connection co) {
+<b class="nc">&nbsp;        super(parent, &quot;Modification d&#39;un circuit&quot;, true);</b>
+<b class="nc">&nbsp;        setSize(500, 300);</b>
+<b class="nc">&nbsp;        setLocationRelativeTo(parent);</b>
+<b class="nc">&nbsp;        creerInterface(co);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void creerInterface(Connection co) {
+<b class="nc">&nbsp;        JPanel panel = new JPanel(new GridLayout(3, 2, 10, 10));</b>
+<b class="nc">&nbsp;        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));</b>
+&nbsp;
+<b class="nc">&nbsp;        panel.add(new JLabel(&quot;Sélectionnez le circuit :&quot;));</b>
+<b class="nc">&nbsp;        comboCircuits = new JComboBox&lt;&gt;();</b>
+<b class="nc">&nbsp;        chargerCircuits(co);</b>
+<b class="nc">&nbsp;        comboCircuits.addActionListener(e -&gt; {</b>
+<b class="nc">&nbsp;            String selected = (String) comboCircuits.getSelectedItem();</b>
+<b class="nc">&nbsp;            if (selected != null) {</b>
+&nbsp;                try {
+<b class="nc">&nbsp;                    id_circuit_selectionne = Integer.parseInt(selected.split(&quot; &quot;)[1]);</b>
+<b class="nc">&nbsp;                    chargerJournees(co);</b>
+&nbsp;                } catch (NumberFormatException | ArrayIndexOutOfBoundsException ex) {
+<b class="nc">&nbsp;                    JOptionPane.showMessageDialog(this, &quot;Erreur lors de la sélection du circuit: &quot; + ex.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        });
+<b class="nc">&nbsp;        panel.add(comboCircuits);</b>
+&nbsp;
+<b class="nc">&nbsp;        panel.add(new JLabel(&quot;Sélectionnez la journée à modifier :&quot;));</b>
+<b class="nc">&nbsp;        comboJournees = new JComboBox&lt;&gt;();</b>
+<b class="nc">&nbsp;        panel.add(comboJournees);</b>
+&nbsp;
+<b class="nc">&nbsp;        JPanel panelBoutons = new JPanel(new FlowLayout());</b>
+<b class="nc">&nbsp;        JButton btnValider = new JButton(&quot;Modifier&quot;);</b>
+<b class="nc">&nbsp;        JButton btnAnnuler = new JButton(&quot;Annuler&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        btnValider.addActionListener(e -&gt; valider(co));</b>
+<b class="nc">&nbsp;        btnAnnuler.addActionListener(e -&gt; annuler());</b>
+&nbsp;
+<b class="nc">&nbsp;        panelBoutons.add(btnValider);</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnAnnuler);</b>
+&nbsp;
+<b class="nc">&nbsp;        add(panel, BorderLayout.CENTER);</b>
+<b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void chargerCircuits(Connection co) {
+<b class="nc">&nbsp;        ArrayList&lt;Circuit&gt; circuits = GestionCircuits.obtenirTousLesCircuitsGUI(co);</b>
+<b class="nc">&nbsp;        for (Circuit circuit : circuits) {</b>
+<b class="nc">&nbsp;            String item = &quot;ID: &quot; + circuit.getId_circuit() + &quot; | &quot; +</b>
+<b class="nc">&nbsp;                    circuit.getVille_depart().getNom() + &quot; -&gt; &quot; + circuit.getVille_arrivee().getNom();</b>
+<b class="nc">&nbsp;            comboCircuits.addItem(item);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void chargerJournees(Connection co) {
+&nbsp;        try {
+<b class="nc">&nbsp;            comboJournees.removeAllItems();</b>
+<b class="nc">&nbsp;            ArrayList&lt;Integer&gt; journees = GestionCircuits.obtenirJourneesCircuitGUI(id_circuit_selectionne, co);</b>
+<b class="nc">&nbsp;            for (Integer journee : journees) {</b>
+<b class="nc">&nbsp;                comboJournees.addItem(&quot;Journée &quot; + journee);</b>
+&nbsp;            }
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Erreur lors du chargement des journées: &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void valider(Connection co) {
+<b class="nc">&nbsp;        if (id_circuit_selectionne == -1 || comboJournees.getSelectedIndex() == -1) {</b>
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Veuillez sélectionner un circuit et une journée!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;
+&nbsp;        try {
+<b class="nc">&nbsp;            int num_journee_selectionnee = comboJournees.getSelectedIndex() + 1;</b>
+&nbsp;            
+&nbsp;            // Récupérer la date de la journée depuis la base de données
+<b class="nc">&nbsp;            LocalDate date_journee = GestionCircuits.obtenirDateJourneeGUI(id_circuit_selectionne, num_journee_selectionnee, co, this);</b>
+&nbsp;            
+&nbsp;            // Vérifier que la journée a bien été trouvée
+<b class="nc">&nbsp;            if (date_journee == null) {</b>
+&nbsp;                return;
+&nbsp;            }
+&nbsp;
+&nbsp;            // Ouvrir un dialog pour modifier la journée
+<b class="nc">&nbsp;            FenetreCreationJournee dialogModifJournee = new FenetreCreationJournee(this, num_journee_selectionnee, date_journee, co);</b>
+<b class="nc">&nbsp;            if (dialogModifJournee.estValidee()) {</b>
+<b class="nc">&nbsp;                DeplacementJournalier nouveauDeplacement = dialogModifJournee.getDeplacementCreee();</b>
+&nbsp;
+&nbsp;                // Appeler la méthode métier de GestionCircuits
+<b class="nc">&nbsp;                if (GestionCircuits.modification_circuitGUI(id_circuit_selectionne, num_journee_selectionnee, nouveauDeplacement, co, this)) {</b>
+<b class="nc">&nbsp;                    JOptionPane.showMessageDialog(this, &quot;Journée modifiée avec succès!&quot;, &quot;Succès&quot;, JOptionPane.INFORMATION_MESSAGE);</b>
+<b class="nc">&nbsp;                    validee = true;</b>
+<b class="nc">&nbsp;                    setVisible(false);</b>
+&nbsp;                } else {
+<b class="nc">&nbsp;                    JOptionPane.showMessageDialog(this, &quot;Erreur lors de la modification!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        } catch (Exception e) {
+<b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Erreur: &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void annuler() {
+<b class="nc">&nbsp;        validee = false;</b>
+<b class="nc">&nbsp;        setVisible(false);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean estValidee() {
+<b class="nc">&nbsp;        return validee;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

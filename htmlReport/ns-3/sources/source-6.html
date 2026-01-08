@@ -1,0 +1,197 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FenetreDetailsJournalier</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">view</a>
+</div>
+
+<h1>Coverage Summary for Class: FenetreDetailsJournalier (view)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FenetreDetailsJournalier</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/43)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package view;
+&nbsp;
+&nbsp;import javax.swing.*;
+&nbsp;import java.awt.*;
+&nbsp;import java.sql.Connection;
+&nbsp;import java.sql.PreparedStatement;
+&nbsp;import java.sql.ResultSet;
+&nbsp;import java.sql.SQLException;
+&nbsp;
+&nbsp;public class FenetreDetailsJournalier extends JDialog {
+&nbsp;    private int id_journee;
+&nbsp;
+&nbsp;    public FenetreDetailsJournalier(JFrame parent, int id_journee) {
+<b class="nc">&nbsp;        super(parent, &quot;Détails Journée&quot;, true);</b>
+<b class="nc">&nbsp;        this.id_journee = id_journee;</b>
+<b class="nc">&nbsp;        setSize(600, 400);</b>
+<b class="nc">&nbsp;        setLocationRelativeTo(parent);</b>
+<b class="nc">&nbsp;        creerInterface();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void creerInterface() {
+<b class="nc">&nbsp;        JTextArea textArea = new JTextArea();</b>
+<b class="nc">&nbsp;        textArea.setEditable(false);</b>
+<b class="nc">&nbsp;        textArea.setFont(new Font(&quot;Arial&quot;, Font.PLAIN, 12));</b>
+<b class="nc">&nbsp;        textArea.setText(afficherDetailsJournee());</b>
+&nbsp;
+<b class="nc">&nbsp;        add(new JScrollPane(textArea), BorderLayout.CENTER);</b>
+&nbsp;
+<b class="nc">&nbsp;        JPanel panelBoutons = new JPanel(new FlowLayout());</b>
+<b class="nc">&nbsp;        JButton btnFermer = new JButton(&quot;Fermer&quot;);</b>
+<b class="nc">&nbsp;        btnFermer.addActionListener(e -&gt; setVisible(false));</b>
+<b class="nc">&nbsp;        panelBoutons.add(btnFermer);</b>
+<b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private String afficherDetailsJournee() {
+<b class="nc">&nbsp;        StringBuilder sb = new StringBuilder();</b>
+&nbsp;        try {
+<b class="nc">&nbsp;            gestionnaire.GestionBDD gestionBDD = new gestionnaire.GestionBDD();</b>
+<b class="nc">&nbsp;            Connection conn = gestionnaire.GestionBDD.getConnection();</b>
+&nbsp;
+<b class="nc">&nbsp;            String displaceQuery = &quot;SELECT num_journee, heure_depart, ville_depart, heure_arrivee, ville_arrivee &quot; +</b>
+&nbsp;                    &quot;FROM deplacementjournalier WHERE id_journee = ?&quot;;
+&nbsp;
+<b class="nc">&nbsp;            PreparedStatement displaceStmt = conn.prepareStatement(displaceQuery);</b>
+<b class="nc">&nbsp;            displaceStmt.setInt(1, id_journee);</b>
+<b class="nc">&nbsp;            ResultSet displaceRs = displaceStmt.executeQuery();</b>
+&nbsp;
+<b class="nc">&nbsp;            if (displaceRs.next()) {</b>
+<b class="nc">&nbsp;                sb.append(&quot;\n=== DÉTAILS DE LA JOURNÉE &quot;).append(displaceRs.getInt(&quot;num_journee&quot;)).append(&quot; ===\n\n&quot;);</b>
+<b class="nc">&nbsp;                sb.append(&quot;Départ: &quot;).append(displaceRs.getString(&quot;heure_depart&quot;)).append(&quot; de &quot;).append(displaceRs.getString(&quot;ville_depart&quot;)).append(&quot;\n&quot;);</b>
+<b class="nc">&nbsp;                sb.append(&quot;Arrivée: &quot;).append(displaceRs.getString(&quot;heure_arrivee&quot;)).append(&quot; à &quot;).append(displaceRs.getString(&quot;ville_arrivee&quot;)).append(&quot;\n&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;                String hotelDepartQuery = &quot;SELECT hotel.nom_ville, nom_hotel, nb_etoiles FROM hotel JOIN Ville ON hotel.nom_ville = Ville.hotel_nom_ville WHERE Ville.nom = ?&quot;;</b>
+<b class="nc">&nbsp;                PreparedStatement hotelDepartStmt = conn.prepareStatement(hotelDepartQuery);</b>
+<b class="nc">&nbsp;                hotelDepartStmt.setString(1, displaceRs.getString(&quot;ville_depart&quot;));</b>
+<b class="nc">&nbsp;                ResultSet hotelDepartRs = hotelDepartStmt.executeQuery();</b>
+&nbsp;
+<b class="nc">&nbsp;                sb.append(&quot;\nHôtels à &quot;).append(displaceRs.getString(&quot;ville_depart&quot;)).append(&quot;:\n&quot;);</b>
+<b class="nc">&nbsp;                while (hotelDepartRs.next()) {</b>
+<b class="nc">&nbsp;                    sb.append(&quot;  - &quot;).append(hotelDepartRs.getString(&quot;nom_hotel&quot;)).append(&quot; (&quot;).append(hotelDepartRs.getInt(&quot;nb_etoiles&quot;)).append(&quot;★)\n&quot;);</b>
+&nbsp;                }
+&nbsp;
+<b class="nc">&nbsp;                String hotelArriveeQuery = &quot;SELECT hotel.nom_ville, nom_hotel, nb_etoiles FROM hotel JOIN Ville ON hotel.nom_ville = Ville.hotel_nom_ville WHERE Ville.nom = ?&quot;;</b>
+<b class="nc">&nbsp;                PreparedStatement hotelArriveeStmt = conn.prepareStatement(hotelArriveeQuery);</b>
+<b class="nc">&nbsp;                hotelArriveeStmt.setString(1, displaceRs.getString(&quot;ville_arrivee&quot;));</b>
+<b class="nc">&nbsp;                ResultSet hotelArriveeRs = hotelArriveeStmt.executeQuery();</b>
+&nbsp;
+<b class="nc">&nbsp;                sb.append(&quot;\nHôtels à &quot;).append(displaceRs.getString(&quot;ville_arrivee&quot;)).append(&quot;:\n&quot;);</b>
+<b class="nc">&nbsp;                while (hotelArriveeRs.next()) {</b>
+<b class="nc">&nbsp;                    sb.append(&quot;  - &quot;).append(hotelArriveeRs.getString(&quot;nom_hotel&quot;)).append(&quot; (&quot;).append(hotelArriveeRs.getInt(&quot;nb_etoiles&quot;)).append(&quot;★)\n&quot;);</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;        } catch (SQLException e) {
+<b class="nc">&nbsp;            sb.append(&quot;Erreur lors de l&#39;affichage des détails de la journée\n&quot;);</b>
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return sb.toString();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

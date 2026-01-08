@@ -1,0 +1,182 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > GestionBDD</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">gestionnaire</a>
+</div>
+
+<h1>Coverage Summary for Class: GestionBDD (gestionnaire)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">GestionBDD</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (2/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    12,5%
+  </span>
+  <span class="absValue">
+    (1/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    55,6%
+  </span>
+  <span class="absValue">
+    (5/9)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package gestionnaire;
+&nbsp;import java.sql.Connection;
+&nbsp;import java.sql.DriverManager;
+&nbsp;import java.sql.SQLException;
+&nbsp;
+&nbsp;/**
+&nbsp; * Classe permettant de gérer la connexion et la déconnexion à la base de données
+&nbsp; */
+<b class="nc">&nbsp;public class GestionBDD {</b>
+&nbsp;    private static final String HOST = &quot;localhost&quot;;
+&nbsp;    private static final int PORT = 3306;
+&nbsp;    private static final String DB_NAME = &quot;rouchouze_bihet_projet_gl&quot;;
+&nbsp;    private static final String DB_NAME_TEST = &quot;rouchouze_bihet_projet_gl_test&quot;;
+&nbsp;    private static final String USER = &quot;yuumi_top&quot;;
+&nbsp;    private static final String PASSWORD = &quot;UwU&quot;;
+&nbsp;    private static final String URL =
+&nbsp;            &quot;jdbc:mysql://&quot; + HOST + &quot;:&quot; + PORT + &quot;/&quot; + DB_NAME +
+&nbsp;                    &quot;?allowPublicKeyRetrieval=true&amp;useSSL=false&amp;serverTimezone=UTC&quot;;
+<b class="fc">&nbsp;    private static Connection connexion = null;</b>
+&nbsp;
+&nbsp;    //base de donnees speciale pour effectuer les tests
+&nbsp;    private static final String URL_TEST =
+&nbsp;            &quot;jdbc:mysql://&quot; + HOST + &quot;:&quot; + PORT + &quot;/&quot; + DB_NAME_TEST +
+&nbsp;                    &quot;?allowPublicKeyRetrieval=true&amp;useSSL=false&amp;serverTimezone=UTC&quot;;
+<b class="fc">&nbsp;    private static Connection connexionTest = null;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet la création de la connexion à la base de données MySQL si elle n&#39;existe pas déjà, renvoie
+&nbsp;     * la connexion existante sinon
+&nbsp;     * @return connexion à la base de données
+&nbsp;     * @throws SQLException en cas d&#39;échec à la connexion à la base de données
+&nbsp;     */
+&nbsp;    public static Connection getConnection() throws SQLException {
+<b class="pc">&nbsp;        if (connexion == null || connexion.isClosed()) {</b>
+<b class="fc">&nbsp;            connexion = DriverManager.getConnection(URL, USER, PASSWORD);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return connexion;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Permet de fermer la connexion à la base de données
+&nbsp;     * @throws SQLException en cas d&#39;échec de la fermeture de la connexion à la base de données
+&nbsp;     */
+&nbsp;    public static void closeConnection() throws SQLException {
+<b class="nc">&nbsp;        if (connexion != null &amp;&amp; !connexion.isClosed()) {</b>
+<b class="nc">&nbsp;            connexion.close();</b>
+<b class="nc">&nbsp;            connexion = null;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;/*
+&nbsp;    //base de donnees speciale pour effectuer les tests
+&nbsp;    public static Connection getConnectionTest() throws SQLException {
+&nbsp;        if (connexionTest == null || connexionTest.isClosed()) {
+&nbsp;            connexionTest = DriverManager.getConnection(URL_TEST, USER, PASSWORD);
+&nbsp;        }
+&nbsp;        return connexionTest;
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void closeConnectionTest() throws SQLException {
+&nbsp;        if (connexionTest != null &amp;&amp; !connexionTest.isClosed()) {
+&nbsp;            connexionTest.close();
+&nbsp;            connexionTest = null;
+&nbsp;        }
+&nbsp;    }*/
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-01-08 20:47</div>
+</div>
+</body>
+</html>

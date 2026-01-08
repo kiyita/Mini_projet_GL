@@ -135,8 +135,8 @@ public class SystemeComptes {
                           "c.id_circuit, c.ville_depart, c.ville_arrivee, c.date_depart, c.prix_personne " +
                           "FROM reservation r " +
                           "JOIN circuit c ON r.circuit = c.id_circuit " +
-                          "WHERE r.client = ? " +
-                          "ORDER BY r.date_reservation DESC";
+                          "WHERE r.client = ? AND DATE(c.date_depart) >= DATE_ADD(CURDATE(), INTERVAL 1 DAY) " +
+                          "ORDER BY c.date_depart ASC";
 
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setString(1, id_client);

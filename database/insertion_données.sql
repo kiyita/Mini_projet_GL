@@ -2,12 +2,16 @@
 
 USE `ROUCHOUZE_BIHET_PROJET_GL`;
 
+SET FOREIGN_KEY_CHECKS = 0;
+
 TRUNCATE TABLE DeplacementJournalier;
 TRUNCATE TABLE Reservation;
 TRUNCATE TABLE Ville;
 TRUNCATE TABLE Hotel;
 TRUNCATE TABLE Circuit;
 TRUNCATE TABLE Personne;
+
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- ================================================
 -- TABLE Hotel

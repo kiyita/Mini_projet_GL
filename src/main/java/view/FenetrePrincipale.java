@@ -27,6 +27,19 @@ public class FenetrePrincipale extends JFrame {
         setSize(800, 600);
         setLocationRelativeTo(null);
         
+        // pour que la bdd se ferme un jour
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                try {
+                    GestionBDD.closeConnection();
+                } catch (SQLException e) {
+                    System.err.println("Erreur lors de la fermeture de la connexion");
+                    e.printStackTrace();
+                }
+            }
+        });
+        
         // Créer le CardLayout pour switcher entre panels
         cardLayout = new CardLayout();
         panelContainer = new JPanel(cardLayout);
@@ -260,7 +273,6 @@ public class FenetrePrincipale extends JFrame {
         try{
             Connection co = GestionBDD.getConnection();
             SwingUtilities.invokeLater(() -> new FenetrePrincipale(co));
-            GestionBDD.closeConnection();
         } catch (SQLException e) {
             System.out.println("Impossible d'établir la connexion avec la base de données");
             throw new RuntimeException(e);

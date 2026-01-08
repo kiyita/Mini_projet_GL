@@ -18,7 +18,6 @@ public class Main {
             Connection co = GestionBDD.getConnection();
             // Lancer l'interface graphique au lieu du menu texte
             SwingUtilities.invokeLater(() -> new view.FenetrePrincipale(co));
-            GestionBDD.closeConnection();
         } catch (SQLException e) {
             System.out.println("Impossible d'établir la connexion avec la base de données");
             throw new RuntimeException(e);

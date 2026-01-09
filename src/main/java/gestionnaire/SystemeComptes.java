@@ -348,13 +348,13 @@ public class SystemeComptes {
         String periode = "";
 
         if (mois == 0 && annee == 0) {
-            String requete1 = "select count(*) from Reservation where statut = 1;";
+            String requete1 = "select count(*) from reservation where statut = 1;";
             PreparedStatement ps1 = conn.prepareStatement(requete1);
             ResultSet rs1 = ps1.executeQuery();
             rs1.next();
             nb_reservations_payees = rs1.getInt(1);
 
-            String requete2 = "select count(*) from Reservation;";
+            String requete2 = "select count(*) from reservation;";
             PreparedStatement ps2 = conn.prepareStatement(requete2);
             ResultSet rs2 = ps2.executeQuery();
             rs2.next();
@@ -362,7 +362,7 @@ public class SystemeComptes {
             periode = "Depuis la création du site";
 
         } else if (mois != 0 && annee != 0) {
-            String requete1 = "select count(*) from Reservation where statut = 1 and MONTH(date_reservation)=? and YEAR(date_reservation)=?;";
+            String requete1 = "select count(*) from reservation where statut = 1 and MONTH(date_reservation)=? and YEAR(date_reservation)=?;";
             PreparedStatement ps1 = conn.prepareStatement(requete1);
             ps1.setInt(1, mois);
             ps1.setInt(2, annee);
@@ -370,7 +370,7 @@ public class SystemeComptes {
             rs1.next();
             nb_reservations_payees = rs1.getInt(1);
 
-            String requete2 = "select count(*) from Reservation where MONTH(date_reservation)=? and YEAR(date_reservation)=?;";
+            String requete2 = "select count(*) from reservation where MONTH(date_reservation)=? and YEAR(date_reservation)=?;";
             PreparedStatement ps2 = conn.prepareStatement(requete2);
             ps2.setInt(1, mois);
             ps2.setInt(2, annee);
@@ -380,14 +380,14 @@ public class SystemeComptes {
             periode = "Pendant le mois " + mois + "/" + annee;
 
         } else {
-            String requete1 = "select count(*) from Reservation where statut = 1 and YEAR(date_reservation)=?;";
+            String requete1 = "select count(*) from reservation where statut = 1 and YEAR(date_reservation)=?;";
             PreparedStatement ps1 = conn.prepareStatement(requete1);
             ps1.setInt(1, annee);
             ResultSet rs1 = ps1.executeQuery();
             rs1.next();
             nb_reservations_payees = rs1.getInt(1);
 
-            String requete2 = "select count(*) from Reservation where YEAR(date_reservation)=?;";
+            String requete2 = "select count(*) from reservation where YEAR(date_reservation)=?;";
             PreparedStatement ps2 = conn.prepareStatement(requete2);
             ps2.setInt(1, annee);
             ResultSet rs2 = ps2.executeQuery();
@@ -449,7 +449,7 @@ public class SystemeComptes {
         String periode = "";
 
         if (mois == 0 && annee == 0) {
-            String requete = "select sum(prix_personne)/(select count(*) from Personne) from reservation join circuit on reservation.circuit = circuit.id_circuit;";
+            String requete = "select sum(prix_personne)/(select count(*) from personne) from reservation join circuit on reservation.circuit = circuit.id_circuit;";
             PreparedStatement ps = conn.prepareStatement(requete);
             ResultSet rs = ps.executeQuery();
             rs.next();
@@ -457,7 +457,7 @@ public class SystemeComptes {
             periode = "Depuis la création du site";
 
         } else if (mois == 0 && annee != 0) {
-            String requete = "select sum(prix_personne)/(select count(*) from Personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=?;";
+            String requete = "select sum(prix_personne)/(select count(*) from personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=?;";
             PreparedStatement ps = conn.prepareStatement(requete);
             ps.setInt(1, annee);
             ResultSet rs = ps.executeQuery();
@@ -466,7 +466,7 @@ public class SystemeComptes {
             periode = "Pendant l'année " + annee;
 
         } else {
-            String requete = "select sum(prix_personne)/(select count(*) from Personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=? and month(date_reservation)=?;";
+            String requete = "select sum(prix_personne)/(select count(*) from personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=? and month(date_reservation)=?;";
             PreparedStatement ps = conn.prepareStatement(requete);
             ps.setInt(1, annee);
             ps.setInt(2, mois);
@@ -573,7 +573,7 @@ public class SystemeComptes {
             date_fin = annee_str + '-' + mois_str + "-30";
         }
 
-        String requete = "SELECT date_reservation, id_circuit FROM Reservation JOIN Circuit ON reservation.circuit = circuit.id_circuit WHERE date_reservation BETWEEN ? AND ? order BY date_reservation;";
+        String requete = "SELECT date_reservation, id_circuit FROM reservation JOIN circuit ON reservation.circuit = circuit.id_circuit WHERE date_reservation BETWEEN ? AND ? order BY date_reservation;";
         PreparedStatement ps = conn.prepareStatement(requete);
         ps.setString(1, date_debut);
         ps.setString(2, date_fin);

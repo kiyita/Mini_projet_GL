@@ -244,8 +244,8 @@ class SystemeComptesTest {
                 mocked.when(() -> SystemeComptes.anneeGUI(parent, 5)).thenReturn(2025);
 
                 //par rapport aux requetes qu'on fait dans la vraie fonction
-                when(co.prepareStatement(startsWith("select count(*) from Reservation where statut = 1"))).thenReturn(st);
-                when(co.prepareStatement(startsWith("select count(*) from Reservation where MONTH"))).thenReturn(st2);
+                when(co.prepareStatement(startsWith("select count(*) from reservation where statut = 1"))).thenReturn(st);
+                when(co.prepareStatement(startsWith("select count(*) from reservation where MONTH"))).thenReturn(st2);
                 when(st.executeQuery()).thenReturn(rs);
                 when(st2.executeQuery()).thenReturn(rs2);
                 when(rs.next()).thenReturn(true);

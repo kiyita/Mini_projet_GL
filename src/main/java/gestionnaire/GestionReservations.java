@@ -40,7 +40,7 @@ public class GestionReservations {
             try {
 
                 //on recupere le nombre de places associees au circuit
-                String requete1 = "select nb_place from Circuit where id_circuit=?;";
+                String requete1 = "select nb_place from circuit where id_circuit=?;";
                 PreparedStatement ps1 = conn.prepareStatement(requete1);
                 ps1.setInt(1, id_circuit);
                 ResultSet rs1 = ps1.executeQuery();
@@ -51,7 +51,7 @@ public class GestionReservations {
                 en fait l'attribut nombre de place qui est dans la table circuit evolue au fil du temps,
                 c'est pas le nombre de place qu'on a au debut
                 //on recupere le nombre de places deja prises pour le circuit
-                String requete2 = "select sum(nb_places_reservees) from Circuit join reservation on circuit.id_circuit = reservation.circuit where id_circuit=?;";
+                String requete2 = "select sum(nb_places_reservees) from circuit join reservation on circuit.id_circuit = reservation.circuit where id_circuit=?;";
                 PreparedStatement ps2 = conn.prepareStatement(requete2);
                 ps2.setInt(1, id_circuit);
                 ResultSet rs2 = ps2.executeQuery();
@@ -96,7 +96,7 @@ public class GestionReservations {
 
                     //procedure de paiement
                     //combien le circuit coute pour une personne
-                    String requete3 = "select prix_personne from Circuit where id_circuit=?;";
+                    String requete3 = "select prix_personne from circuit where id_circuit=?;";
                     PreparedStatement ps3 = conn.prepareStatement(requete3);
                     ps3.setInt(1, id_circuit);
                     ResultSet rs3 = ps3.executeQuery();
@@ -271,7 +271,7 @@ public class GestionReservations {
         try {
 
 
-            String requete = "select id_reservation from Reservation where client = ? and statut=0;";
+            String requete = "select id_reservation from reservation where client = ? and statut=0;";
             PreparedStatement ps = conn.prepareStatement(requete);
             ps.setString(1, id_client);
             ResultSet rs = ps.executeQuery();
@@ -282,7 +282,7 @@ public class GestionReservations {
             while (rs.next()) {
                 int id = rs.getInt("id_reservation");
 
-                String requete2 = "select date_depart, montant_restant from Reservation join circuit on circuit.id_circuit= reservation.circuit where id_reservation=?;";
+                String requete2 = "select date_depart, montant_restant from reservation join circuit on circuit.id_circuit= reservation.circuit where id_reservation=?;";
                 PreparedStatement ps2 = conn.prepareStatement(requete2);
                 ps2.setInt(1, id);
                 ResultSet rs2 = ps2.executeQuery();

@@ -7,12 +7,12 @@ import java.sql.SQLException;
  * Classe permettant de gérer la connexion et la déconnexion à la base de données
  */
 public class GestionBDD {
-    private static final String HOST = "localhost";
-    private static final int PORT = 3306;
-    private static final String DB_NAME = "rouchouze_bihet_projet_gl";
+    private static final String HOST = System.getenv().getOrDefault("DB_HOST", "127.0.0.1");
+    private static final String PORT = System.getenv().getOrDefault("DB_PORT", "3307");
+    private static final String DB_NAME = "ROUCHOUZE_BIHET_PROJET_GL";
     private static final String DB_NAME_TEST = "rouchouze_bihet_projet_gl_test";
     private static final String USER = "yuumi_top";
-    private static final String PASSWORD = "UwU";
+    private static final String PASSWORD = "yuumi_top";
     private static final String URL =
             "jdbc:mysql://" + HOST + ":" + PORT + "/" + DB_NAME +
                     "?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";

@@ -73,7 +73,18 @@ Si MySQL n’utilise pas le port `3306`, il faut le modifier dans `GestionBDD.ja
 
 ---
 
-## Lancer l’exécutable
+## Exécutable
+
+## Créer l'exécutable
+
+Dans IntelliJ :
+ - File/Project Structure/artifacts
+ - Créer un artéfact JAR du projet avec le module et les dépendances
+ - Build/Build artifact
+ - Choisir l'artéfact voulu pour obtenir l'exécutable
+ - Il se crée dans out/artefacts/...
+
+## Lancer l'exécutable
 
 ### Avec GraalVM (marche sous Linux à l'ENSSAT et sur machines personnelles sous Windows)
 

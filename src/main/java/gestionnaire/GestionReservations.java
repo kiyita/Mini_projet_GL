@@ -35,7 +35,8 @@ public class GestionReservations {
         //il me faut id_circuit, id client, nb de places reservees à demander
         //statut pas payé de base, date de réservation est aujourd'hui
 
-        if (p instanceof Client c) {
+        if (p instanceof Client) {
+            Client c = (Client) p;
 
             try {
 
@@ -204,7 +205,8 @@ public class GestionReservations {
      */
     public static boolean paiement_restantGUI(int id_reservation, Personne p, Connection co) {
         //méthode GUI pour gérer le paiement du reste du montant
-        if (p instanceof Client c) {
+        if (p instanceof Client) {
+            Client c = (Client) p;
             try {
 
 
@@ -423,7 +425,8 @@ public class GestionReservations {
      */
     public static boolean annuler_reservationGUI(int id_reservation, Personne p,  Connection co) {
         //méthode GUI pour annuler une réservation
-        if (p instanceof Client c){
+        if (p instanceof Client){
+            Client c = (Client) p;
             try {
 
 

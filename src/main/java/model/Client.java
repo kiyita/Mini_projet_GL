@@ -27,7 +27,8 @@ public class Client extends Personne {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Client client)) return false;
+        if (!(o instanceof Client)) return false;
+        Client client = (Client) o;
         if (!super.equals(o)) return false;
         return id_client == client.id_client;
     }

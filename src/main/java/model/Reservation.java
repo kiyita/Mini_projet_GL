@@ -77,7 +77,8 @@ public class Reservation {
 
     @Override
     public boolean equals(Object o) {//on ne teste pas la date de la reservation
-        if (!(o instanceof Reservation that)) return false;
+        if (!(o instanceof Reservation)) return false;
+        Reservation that = (Reservation) o;
         return num_reservation == that.num_reservation && Objects.equals(statut, that.statut) && Objects.equals(circuit, that.circuit) && Objects.equals(client, that.client) ;
     }
 

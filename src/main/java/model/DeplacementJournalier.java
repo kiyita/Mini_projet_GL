@@ -89,7 +89,8 @@ public class DeplacementJournalier {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof DeplacementJournalier that)) return false;
+        if (!(o instanceof DeplacementJournalier)) return false;
+        DeplacementJournalier that = (DeplacementJournalier) o;
         return num_journee == that.num_journee && Objects.equals(date_depart, that.date_depart) && Objects.equals(date_arrivee, that.date_arrivee) && Objects.equals(ville_depart, that.ville_depart) && Objects.equals(ville_arrivee, that.ville_arrivee) && Objects.equals(id_journee, that.id_journee);
     }
 

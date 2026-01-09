@@ -63,7 +63,8 @@ public class Hotel {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Hotel hotel)) return false;
+        if (!(o instanceof Hotel)) return false;
+        Hotel hotel = (Hotel) o;
         return nb_etoiles == hotel.nb_etoiles && Objects.equals(nom_ville, hotel.nom_ville) && Objects.equals(nom_hotel, hotel.nom_hotel);
     }
 

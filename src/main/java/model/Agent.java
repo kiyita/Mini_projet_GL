@@ -28,7 +28,8 @@ public class Agent extends Personne {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Agent agent)) return false;
+        if (!(o instanceof Agent)) return false;
+        Agent agent = (Agent) o;
         if (!super.equals(o)) return false;
         return id_agent == agent.id_agent;
     }

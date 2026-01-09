@@ -112,7 +112,8 @@ public class Circuit {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Circuit circuit)) return false;
+        if (!(o instanceof Circuit)) return false;
+        Circuit circuit = (Circuit) o;
         return nb_place == circuit.nb_place && Objects.equals(ville_depart, circuit.ville_depart) && Objects.equals(ville_arrivee, circuit.ville_arrivee) && Objects.equals(suite_deplacements, circuit.suite_deplacements) && Objects.equals(date_depart, circuit.date_depart) && Objects.equals(date_arrivee, circuit.date_arrivee) && Objects.equals(id_circuit, circuit.id_circuit)&& Objects.equals(prix_personne, circuit.prix_personne);
     }
 

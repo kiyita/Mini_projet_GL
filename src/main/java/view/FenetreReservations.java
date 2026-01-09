@@ -11,12 +11,20 @@ import model.Personne;
 import model.Reservation;
 import model.Client;
 
+/**
+ * Classe d'affichage pour les réservations
+ */
 public class FenetreReservations extends JPanel {
     private FenetrePrincipale fenetrePrincipale;
     private JTable tableReservations;
     private ArrayList<Reservation> reservations;
     private JButton btnPayer;
 
+    /**
+     *
+     * @param fenetrePrincipale
+     * @param co
+     */
     public FenetreReservations(FenetrePrincipale fenetrePrincipale, Connection co) {
         this.fenetrePrincipale = fenetrePrincipale;
         this.reservations = new ArrayList<>();
@@ -25,7 +33,11 @@ public class FenetreReservations extends JPanel {
         
         creerInterface(co);
     }
-    
+
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         // Titre
         JLabel titre = new JLabel("MES RÉSERVATIONS");
@@ -71,7 +83,11 @@ public class FenetreReservations extends JPanel {
         panelBoutons.add(btnRetour);
         add(panelBoutons, BorderLayout.SOUTH);
     }
-    
+
+    /**
+     *
+     * @param co
+     */
     public void chargerReservations(Connection co) {
         if (fenetrePrincipale.getUtilisateur() instanceof Client) {
             Client client = (Client) fenetrePrincipale.getUtilisateur();
@@ -80,7 +96,10 @@ public class FenetreReservations extends JPanel {
             afficherReservations();
         }
     }
-    
+
+    /**
+     *
+     */
     private void afficherReservations() {
         DefaultTableModel modele = (DefaultTableModel) tableReservations.getModel();
         modele.setRowCount(0);
@@ -101,7 +120,10 @@ public class FenetreReservations extends JPanel {
             modele.setRowCount(0);
         }
     }
-    
+
+    /**
+     *
+     */
     private void mettreAJourBoutonPayer() {
         int selectedRow = tableReservations.getSelectedRow();
         if (selectedRow >= 0 && selectedRow < reservations.size()) {
@@ -112,7 +134,12 @@ public class FenetreReservations extends JPanel {
             btnPayer.setEnabled(false);
         }
     }
-    
+
+    /**
+     *
+     * @param p
+     * @param co
+     */
     private void payerAcompte(Personne p, Connection co) {
         int selectedRow = tableReservations.getSelectedRow();
         if (selectedRow == -1) {
@@ -135,7 +162,12 @@ public class FenetreReservations extends JPanel {
             chargerReservations(co);
         }
     }
-    
+
+    /**
+     *
+     * @param p
+     * @param co
+     */
     private void annulerReservation(Personne p, Connection co) {
         int selectedRow = tableReservations.getSelectedRow();
         if (selectedRow == -1) {

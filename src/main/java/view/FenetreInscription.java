@@ -9,6 +9,9 @@ import model.Agent;
 import model.Client;
 import model.Personne;
 
+/**
+ * Classe d'affichage pour les inscriptions
+ */
 public class FenetreInscription extends JPanel {
     private FenetrePrincipale fenetrePrincipale;
     private JTextField champNom;
@@ -18,6 +21,11 @@ public class FenetreInscription extends JPanel {
     private JPasswordField champMotDePasse;
     private JComboBox<String> comboType;
 
+    /**
+     *
+     * @param fenetrePrincipale
+     * @param co
+     */
     public FenetreInscription(FenetrePrincipale fenetrePrincipale, Connection co) {
         this.fenetrePrincipale = fenetrePrincipale;
         setLayout(new BorderLayout());
@@ -26,6 +34,10 @@ public class FenetreInscription extends JPanel {
         creerInterface(co);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         // Titre
         JLabel titre = new JLabel("INSCRIPTION");
@@ -75,6 +87,10 @@ public class FenetreInscription extends JPanel {
         add(panelBoutons, BorderLayout.SOUTH);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void traiterInscription(Connection co) {
         String nom = champNom.getText();
         String prenom = champPrenom.getText();

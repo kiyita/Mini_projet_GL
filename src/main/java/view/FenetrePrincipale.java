@@ -12,6 +12,9 @@ import model.Client;
 import model.Agent;
 import gestionnaire.SystemeComptes;
 
+/**
+ * Classe d'affichage principale
+ */
 public class FenetrePrincipale extends JFrame {
     private CardLayout cardLayout;
     private JPanel panelContainer;
@@ -21,7 +24,11 @@ public class FenetrePrincipale extends JFrame {
     private JPanel panelBoutons;
     private JPanel panelAccueil;
     private FenetreReservations panelReservations;
-    
+
+    /**
+     *
+     * @param co
+     */
     public FenetrePrincipale(Connection co) {
 
         //des qu'on ouvre l'application :
@@ -68,7 +75,11 @@ public class FenetrePrincipale extends JFrame {
         
         setVisible(true);
     }
-    
+
+    /**
+     *
+     * @return
+     */
     private JPanel creerPanelAccueil() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(new Color(240, 248, 255));
@@ -105,6 +116,10 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Créer les boutons pour un utilisateur non connecté
+
+    /**
+     *
+     */
     private void creerBoutonsNonConnecte() {
         panelBoutons.removeAll();
         panelBoutons.setLayout(new GridLayout(4, 1, 10, 10));
@@ -131,6 +146,11 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Créer les boutons pour un agent
+
+    /**
+     *
+     * @param co
+     */
     private void creerBoutonsAgent(Connection co) {
         panelBoutons.removeAll();
         panelBoutons.setLayout(new GridLayout(7, 1, 10, 10));
@@ -166,6 +186,11 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Créer les boutons pour un client
+
+    /**
+     *
+     * @param co
+     */
     private void creerBoutonsClient(Connection co) {
         panelBoutons.removeAll();
         panelBoutons.setLayout(new GridLayout(5, 1, 10, 10));
@@ -192,30 +217,55 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Ouvrir la création de circuit
+
+    /**
+     *
+     * @param co
+     */
     private void ouvrirCreationCircuit(Connection co) {
         FenetreCreationCircuit dialog = new FenetreCreationCircuit(this, co);
         dialog.setVisible(true);
     }
     
     // Ouvrir la modification de circuit
+
+    /**
+     *
+     * @param co
+     */
     private void ouvrirModificationCircuit(Connection co) {
         FenetreModificationCircuit dialog = new FenetreModificationCircuit(this, co);
         dialog.setVisible(true);
     }
     
     // Ouvrir la suppression de circuit
+
+    /**
+     *
+     * @param co
+     */
     private void ouvrirSuppressionCircuit(Connection co) {
         FenetreSuppressionCircuit dialog = new FenetreSuppressionCircuit(this, co);
         dialog.setVisible(true);
     }
     
     // Ouvrir les statistiques
+
+    /**
+     *
+     * @param co
+     */
     private void ouvrirStatistiques(Connection co) {
         FenetreStatistiques dialog = new FenetreStatistiques(this, this, co);
         dialog.setVisible(true);
     }
     
     // Ouvrir les réservations
+
+    /**
+     *
+     * @param co
+     */
     private void ouvrirReservations(Connection co) {
         if (utilisateurConnecte instanceof Client) {
             panelReservations.chargerReservations(co);
@@ -226,27 +276,54 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Méthode pour afficher un panel spécifique
+
+    /**
+     *
+     * @param nomPanel
+     */
     public void afficherPanel(String nomPanel) {
         cardLayout.show(panelContainer, nomPanel);
     }
     
     // Méthode pour ajouter un panel
+
+    /**
+     *
+     * @param nom
+     * @param panel
+     */
     public void ajouterPanel(String nom, JPanel panel) {
         panelContainer.add(panel, nom);
     }
     
     // Méthode pour obtenir l'utilisateur connecté
+
+    /**
+     *
+     * @return
+     */
     public Personne getUtilisateur() {
         return utilisateurConnecte;
     }
     
     // Méthode pour définir l'utilisateur connecté et mettre à jour l'affichage
+
+    /**
+     *
+     * @param utilisateur
+     * @param co
+     */
     public void setUtilisateur(Personne utilisateur, Connection co) {
         this.utilisateurConnecte = utilisateur;
         mettreAJourAffichageUtilisateur(co);
     }
     
     // Mettre à jour l'affichage en fonction de l'utilisateur connecté
+
+    /**
+     *
+     * @param co
+     */
     private void mettreAJourAffichageUtilisateur(Connection co) {
         if (utilisateurConnecte == null) {
             labelUtilisateur.setText("Non connecté");
@@ -266,6 +343,11 @@ public class FenetrePrincipale extends JFrame {
     }
     
     // Déconnecter l'utilisateur
+
+    /**
+     *
+     * @param co
+     */
     private void deconnecter(Connection co) {
         // Appeler la méthode métier de SystemeComptes
         SystemeComptes.deconnexionGUI();
@@ -274,6 +356,10 @@ public class FenetrePrincipale extends JFrame {
         afficherPanel("ACCUEIL");
     }
 
+    /**
+     *
+     * @param args
+     */
     public static void main(String[] args) {
         try{
             Connection co = GestionBDD.getConnection();

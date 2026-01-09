@@ -8,6 +8,9 @@ import gestionnaire.GestionReservations;
 import model.Circuit;
 import model.Personne;
 
+/**
+ * Classe d'affichage pour les réservations des circuits
+ */
 public class FenetreReservationCircuit extends JDialog {
     private Personne utilisateur;
     private Circuit circuit;
@@ -15,6 +18,13 @@ public class FenetreReservationCircuit extends JDialog {
     private JLabel labelPlacesDisponibles;
     private JLabel labelPrix;
 
+    /**
+     *
+     * @param parent
+     * @param utilisateur
+     * @param circuit
+     * @param co
+     */
     public FenetreReservationCircuit(JFrame parent, Personne utilisateur, Circuit circuit, Connection co) {
         super(parent, "Réserver un circuit", true);
         this.utilisateur = utilisateur;
@@ -24,6 +34,10 @@ public class FenetreReservationCircuit extends JDialog {
         creerInterface(co);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
@@ -68,6 +82,10 @@ public class FenetreReservationCircuit extends JDialog {
         add(panel);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void confirmerReservation(Connection co) {
         try {
             // Appeler la méthode GUI de GestionReservations

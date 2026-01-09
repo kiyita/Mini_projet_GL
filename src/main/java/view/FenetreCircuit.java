@@ -9,6 +9,9 @@ import model.Circuit;
 import model.Personne;
 import model.Client;
 
+/**
+ * Classe d'affichage pour les circuits
+ */
 public class FenetreCircuit extends JPanel {
     private FenetrePrincipale fenetrePrincipale;
     private JTextField champDateDepart;
@@ -23,6 +26,11 @@ public class FenetreCircuit extends JPanel {
     private ArrayList<Circuit> circuitsResultats;
     private JButton btnReserver;
 
+    /**
+     *
+     * @param fenetrePrincipale
+     * @param co
+     */
     public FenetreCircuit(FenetrePrincipale fenetrePrincipale, Connection co) {
         this.fenetrePrincipale = fenetrePrincipale;
         this.circuitsResultats = new ArrayList<>();
@@ -31,7 +39,11 @@ public class FenetreCircuit extends JPanel {
         
         creerInterface(co);
     }
-    
+
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         // Titre
         JLabel titre = new JLabel("RECHERCHE DE CIRCUITS");
@@ -123,7 +135,11 @@ public class FenetreCircuit extends JPanel {
         panelBoutons.add(btnRetour);
         add(panelBoutons, BorderLayout.SOUTH);
     }
-    
+
+    /**
+     *
+     * @param co
+     */
     private void effectuerRecherche(Connection co) {
         String dateDepart = champDateDepart.getText().trim();
         String dateArrivee = champDateArrivee.getText().trim();
@@ -150,7 +166,10 @@ public class FenetreCircuit extends JPanel {
             JOptionPane.showMessageDialog(this, "Erreur lors de la recherche: " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
-    
+
+    /**
+     *
+     */
     private void afficherListeCircuits() {
         if (circuitsResultats.isEmpty()) {
             String[] vide = {"Aucun circuit trouvé"};
@@ -172,7 +191,10 @@ public class FenetreCircuit extends JPanel {
             areaDetails.setText("Sélectionnez un circuit pour voir ses détails");
         }
     }
-    
+
+    /**
+     *
+     */
     private void afficherDetailsCircuitSelectionne() {
         int index = listeCircuits.getSelectedIndex();
         if (index >= 0 && index < circuitsResultats.size()) {
@@ -191,12 +213,19 @@ public class FenetreCircuit extends JPanel {
             areaDetails.setText(sb.toString());
         }
     }
-    
+
+    /**
+     *
+     */
     private void mettreAJourBoutonReserver() {
         int selectedIndex = listeCircuits.getSelectedIndex();
         btnReserver.setVisible(selectedIndex >= 0);
     }
-    
+
+    /**
+     *
+     * @param co
+     */
     private void reserverCircuit(Connection co) {
         int selectedIndex = listeCircuits.getSelectedIndex();
         if (selectedIndex >= 0 && selectedIndex < circuitsResultats.size()) {
@@ -230,7 +259,10 @@ public class FenetreCircuit extends JPanel {
             fenetre.setVisible(true);
         }
     }
-    
+
+    /**
+     *
+     */
     private void ouvrirDetailsComplets() {
         int index = listeCircuits.getSelectedIndex();
         if (index >= 0 && index < circuitsResultats.size()) {
@@ -259,7 +291,12 @@ public class FenetreCircuit extends JPanel {
             JOptionPane.showMessageDialog(this, "Veuillez sélectionner un circuit", "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
-    
+
+    /**
+     *
+     * @param c
+     * @return
+     */
     private String genererDetailsComplets(Circuit c) {
         StringBuilder sb = new StringBuilder();
         sb.append("=== DÉTAILS COMPLETS DU CIRCUIT #").append(c.getId_circuit()).append(" ===\n\n");
@@ -286,7 +323,10 @@ public class FenetreCircuit extends JPanel {
         
         return sb.toString();
     }
-    
+
+    /**
+     *
+     */
     private void reinitialiserFiltres() {
         champDateDepart.setText("");
         champDateArrivee.setText("");

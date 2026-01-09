@@ -7,6 +7,9 @@ import java.sql.Connection;
 import gestionnaire.GestionCircuits;
 import model.Ville;
 
+/**
+ * Classe d'affichage pour les créations
+ */
 public class FenetreCreationVille extends JDialog {
     private JTextField champNom;
     private JTextField champPays;
@@ -15,6 +18,11 @@ public class FenetreCreationVille extends JDialog {
     private Ville villeCreee = null;
     private boolean validee = false;
 
+    /**
+     *
+     * @param parent
+     * @param co
+     */
     public FenetreCreationVille(JDialog parent, Connection co) {
         super(parent, "Création d'une ville", true);
         setSize(450, 300);
@@ -22,6 +30,10 @@ public class FenetreCreationVille extends JDialog {
         creerInterface(co);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         JPanel panelForm = new JPanel(new GridLayout(4, 2, 10, 10));
         panelForm.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -55,6 +67,10 @@ public class FenetreCreationVille extends JDialog {
         setVisible(true);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void valider(Connection co) {
         if (champNom.getText().isEmpty() || champPays.getText().isEmpty() || 
             champNomHotel.getText().isEmpty() || champNbEtoiles.getText().isEmpty()) {
@@ -83,20 +99,35 @@ public class FenetreCreationVille extends JDialog {
         }
     }
 
+    /**
+     *
+     */
     private void annuler() {
         validee = false;
         villeCreee = null;
         setVisible(false);
     }
 
+    /**
+     *
+     * @return
+     */
     public Ville getVilleCreee() {
         return villeCreee;
     }
 
+    /**
+     *
+     * @param nom
+     */
     public void setNomVille(String nom) {
         champNom.setText(nom);
     }
 
+    /**
+     *
+     * @return
+     */
     public boolean estValidee() {
         return validee;
     }

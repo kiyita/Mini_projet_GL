@@ -68,8 +68,7 @@ public abstract class Personne {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Personne)) return false;
-        Personne personne = (Personne) o;
+        if (!(o instanceof Personne personne)) return false;
         return telephone == personne.telephone && Objects.equals(nom, personne.nom) && Objects.equals(prenom, personne.prenom) && Objects.equals(adresse, personne.adresse) && Objects.equals(mdp, personne.mdp);
     }
 

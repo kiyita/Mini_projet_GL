@@ -62,8 +62,7 @@ public class Ville {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Ville)) return false;
-        Ville ville = (Ville) o;
+        if (!(o instanceof Ville ville)) return false;
         return Objects.equals(pays, ville.pays) && Objects.equals(hotel, ville.hotel) &&  Objects.equals(nom, ville.nom);
     }
 

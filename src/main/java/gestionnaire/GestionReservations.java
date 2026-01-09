@@ -361,19 +361,21 @@ public class GestionReservations {
             CallableStatement cs = co.prepareCall(requete_procedure);
             cs.setString(1, id_client);
 
-            cs.execute();
-            ResultSet rs1 = cs.getResultSet();
+            boolean hasResult = cs.execute();
 
 
             StringBuilder messageSuppression = new StringBuilder();
             boolean aReservationsSupprimees = false;
 
-            while (rs1.next()) {
-                int id = rs1.getInt("id_reservation");
-                aReservationsSupprimees = true;
+            if (hasResult) {
+                ResultSet rs1 = cs.getResultSet();
+                while (rs1.next()) {
+                    int id = rs1.getInt("id_reservation");
+                    aReservationsSupprimees = true;
 
-                messageSuppression.append("\n/!\\Votre réservation numéro ").append(id);
-                messageSuppression.append(" a été supprimée car vous n'avez pas payé dans le temps imparti.\n");
+                    messageSuppression.append("\n/!\\Votre réservation numéro ").append(id);
+                    messageSuppression.append(" a été supprimée car vous n'avez pas payé dans le temps imparti.\n");
+                }
             }
 
             if (aReservationsSupprimees) {

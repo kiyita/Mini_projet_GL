@@ -98,6 +98,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import model.Personne;
 &nbsp;import model.Client;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour les circuits
+&nbsp; */
 &nbsp;public class FenetreCircuit extends JPanel {
 &nbsp;    private FenetrePrincipale fenetrePrincipale;
 &nbsp;    private JTextField champDateDepart;
@@ -112,6 +115,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    private ArrayList&lt;Circuit&gt; circuitsResultats;
 &nbsp;    private JButton btnReserver;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param fenetrePrincipale
+&nbsp;     * @param co
+&nbsp;     */
 <b class="nc">&nbsp;    public FenetreCircuit(FenetrePrincipale fenetrePrincipale, Connection co) {</b>
 <b class="nc">&nbsp;        this.fenetrePrincipale = fenetrePrincipale;</b>
 <b class="nc">&nbsp;        this.circuitsResultats = new ArrayList&lt;&gt;();</b>
@@ -120,7 +128,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 &nbsp;        // Titre
 <b class="nc">&nbsp;        JLabel titre = new JLabel(&quot;RECHERCHE DE CIRCUITS&quot;);</b>
@@ -212,7 +224,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        panelBoutons.add(btnRetour);</b>
 <b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void effectuerRecherche(Connection co) {
 <b class="nc">&nbsp;        String dateDepart = champDateDepart.getText().trim();</b>
 <b class="nc">&nbsp;        String dateArrivee = champDateArrivee.getText().trim();</b>
@@ -239,7 +255,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Erreur lors de la recherche: &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void afficherListeCircuits() {
 <b class="nc">&nbsp;        if (circuitsResultats.isEmpty()) {</b>
 <b class="nc">&nbsp;            String[] vide = {&quot;Aucun circuit trouvé&quot;};</b>
@@ -261,7 +280,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            areaDetails.setText(&quot;Sélectionnez un circuit pour voir ses détails&quot;);</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void afficherDetailsCircuitSelectionne() {
 <b class="nc">&nbsp;        int index = listeCircuits.getSelectedIndex();</b>
 <b class="nc">&nbsp;        if (index &gt;= 0 &amp;&amp; index &lt; circuitsResultats.size()) {</b>
@@ -280,12 +302,19 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            areaDetails.setText(sb.toString());</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void mettreAJourBoutonReserver() {
 <b class="nc">&nbsp;        int selectedIndex = listeCircuits.getSelectedIndex();</b>
 <b class="nc">&nbsp;        btnReserver.setVisible(selectedIndex &gt;= 0);</b>
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void reserverCircuit(Connection co) {
 <b class="nc">&nbsp;        int selectedIndex = listeCircuits.getSelectedIndex();</b>
 <b class="nc">&nbsp;        if (selectedIndex &gt;= 0 &amp;&amp; selectedIndex &lt; circuitsResultats.size()) {</b>
@@ -319,7 +348,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            fenetre.setVisible(true);</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void ouvrirDetailsComplets() {
 <b class="nc">&nbsp;        int index = listeCircuits.getSelectedIndex();</b>
 <b class="nc">&nbsp;        if (index &gt;= 0 &amp;&amp; index &lt; circuitsResultats.size()) {</b>
@@ -348,7 +380,12 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Veuillez sélectionner un circuit&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param c
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    private String genererDetailsComplets(Circuit c) {
 <b class="nc">&nbsp;        StringBuilder sb = new StringBuilder();</b>
 <b class="nc">&nbsp;        sb.append(&quot;=== DÉTAILS COMPLETS DU CIRCUIT #&quot;).append(c.getId_circuit()).append(&quot; ===\n\n&quot;);</b>
@@ -375,7 +412,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        
 <b class="nc">&nbsp;        return sb.toString();</b>
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void reinitialiserFiltres() {
 <b class="nc">&nbsp;        champDateDepart.setText(&quot;&quot;);</b>
 <b class="nc">&nbsp;        champDateArrivee.setText(&quot;&quot;);</b>
@@ -412,7 +452,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

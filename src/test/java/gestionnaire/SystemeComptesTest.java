@@ -52,7 +52,7 @@ class SystemeComptesTest {
 
         //fonctionnalites de mockito
         when(co.prepareStatement(anyString())).thenReturn(st);
-        //on cree un preparestatement avec une fausse connection et une string au pif
+        //on cree un preparestatement avec une fausse connection peu importe quel string est donne en param
 
         when(st.executeQuery()).thenReturn(rs);
         //on renvoie le resultset, meme si en vrai ya aucune requete qui a ete faite
@@ -219,8 +219,8 @@ class SystemeComptesTest {
 
     @Test
     void calculer_stats_utilisateurGUI() {
-        //c'est une demande a l'utilisateur donc on ne calcule  rien, on ne fait pas vraiment quelque chose dans le code
-        //doc il n'y a que peu d'interet a tester cette fonction, ce qu'on testerait serait en fait les fonctions swing
+        //c'est une demande a l'utilisateur donc on ne calcule rien, on ne fait pas vraiment quelque chose dans le code
+        //donc il n'y a que peu d'interet a tester cette fonction, ce qu'on testerait serait en fait les fonctions swing
         //que nous n'avons pas developpe nous meme
     }
 
@@ -290,7 +290,7 @@ class SystemeComptesTest {
         when(st.executeQuery()).thenReturn(rs);
         when(rs.next()).thenReturn(true);
 
-        //10 reservations non payes actuellement
+        //10 reservations non payees actuellement
         when(rs.getInt(1)).thenReturn(10);
 
         StringBuilder res = SystemeComptes.resa_pas_payees_en_cours(resultat, co);
@@ -319,7 +319,7 @@ class SystemeComptesTest {
             //pour choisir les resultat des fonction annee et mois
             try (MockedStatic<SystemeComptes> mocked = mockStatic(SystemeComptes.class, CALLS_REAL_METHODS)) {
 
-                //on suppose quon a choisi le mois 5 et lannee 2025
+                //on suppose qu'on a choisi le mois 5 et l'annee 2025
                 mocked.when(() -> SystemeComptes.moisGUI(parent)).thenReturn(5);
                 mocked.when(() -> SystemeComptes.anneeGUI(parent, 5)).thenReturn(2025);
 
@@ -379,7 +379,7 @@ class SystemeComptesTest {
                 when(rs.next()).thenReturn(true);
 
 
-                //en moyenne on commande 3.5 circuit par personne
+                //en moyenne on commande 3.5 circuits par personne
                 when(rs.getFloat(1)).thenReturn((float)3.5);
 
 

@@ -91,6 +91,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;import java.util.Objects;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe modèle pour les villes
+&nbsp; */
 &nbsp;public class Ville {
 &nbsp;    String nom;
 &nbsp;    String pays;
@@ -98,16 +101,31 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;    //CONSTRUCTEURS
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param pays
+&nbsp;     * @param hotel
+&nbsp;     * @param nom
+&nbsp;     */
 <b class="fc">&nbsp;    public Ville(String pays, Hotel hotel,  String nom) {</b>
 <b class="fc">&nbsp;        this.pays = pays;</b>
 <b class="fc">&nbsp;        this.hotel = hotel;</b>
 <b class="fc">&nbsp;        this.nom = nom;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param nom
+&nbsp;     */
 <b class="fc">&nbsp;    public Ville(String nom) {</b>
 <b class="fc">&nbsp;        this.nom = nom;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param nom
+&nbsp;     * @param pays
+&nbsp;     */
 <b class="nc">&nbsp;    public Ville(String nom, String pays) {</b>
 <b class="nc">&nbsp;        this.pays = pays;</b>
 <b class="nc">&nbsp;        this.nom = nom;</b>
@@ -115,31 +133,60 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;    //SETTERS
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param pays
+&nbsp;     */
 &nbsp;    public void setPays(String pays) {
 <b class="fc">&nbsp;        this.pays = pays;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param hotel
+&nbsp;     */
 &nbsp;    public void setHotel(Hotel hotel) {
 <b class="fc">&nbsp;        this.hotel = hotel;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param nom
+&nbsp;     */
 &nbsp;    public void setNom(String nom) {
 <b class="nc">&nbsp;        this.nom = nom;</b>
 &nbsp;    }
 &nbsp;
 &nbsp;    //GETTERS
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public String getPays() {
 <b class="fc">&nbsp;        return pays;</b>
 &nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public Hotel getHotel() {
 <b class="fc">&nbsp;        return hotel;</b>
 &nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 <b class="fc">&nbsp;    public String getNom() {return nom;}</b>
 &nbsp;
 &nbsp;    //METHODES
 &nbsp;
-&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public String toString() {
 <b class="fc">&nbsp;        return &quot;Ville{&quot; +</b>
@@ -149,12 +196,21 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;                &#39;}&#39;;
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param o   the reference object with which to compare.
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public boolean equals(Object o) {
 <b class="pc">&nbsp;        if (!(o instanceof Ville ville)) return false;</b>
 <b class="pc">&nbsp;        return Objects.equals(pays, ville.pays) &amp;&amp; Objects.equals(hotel, ville.hotel) &amp;&amp;  Objects.equals(nom, ville.nom);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public int hashCode() {
 <b class="fc">&nbsp;        return Objects.hash(pays, hotel, nom);</b>
@@ -184,7 +240,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

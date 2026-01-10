@@ -97,6 +97,15 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;    //CONSTRUCTEURS
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param id_client
+&nbsp;     * @param nom
+&nbsp;     * @param prenom
+&nbsp;     * @param adresse
+&nbsp;     * @param telephone
+&nbsp;     * @param mdp
+&nbsp;     */
 &nbsp;    public Client(String id_client, String nom, String prenom, String adresse, int telephone, String mdp) {
 <b class="fc">&nbsp;        super(nom, prenom, adresse, telephone, mdp);</b>
 <b class="fc">&nbsp;        this.id_client = id_client;</b>
@@ -107,13 +116,21 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;    //GETTERS
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public String getId_client() {
 <b class="fc">&nbsp;        return id_client;</b>
 &nbsp;    }
 &nbsp;
 &nbsp;    //METHODES
 &nbsp;
-&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param o   the reference object with which to compare.
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public boolean equals(Object o) {
 <b class="pc">&nbsp;        if (!(o instanceof Client client)) return false;</b>
@@ -121,11 +138,19 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="fc">&nbsp;        return id_client == client.id_client;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public int hashCode() {
 <b class="fc">&nbsp;        return Objects.hash(super.hashCode(), id_client);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public String toString() {
 <b class="fc">&nbsp;        return &quot;Client{&quot; +</b>
@@ -162,7 +187,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

@@ -98,12 +98,20 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import model.Circuit;
 &nbsp;import model.DeplacementJournalier;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour la modification des circuits
+&nbsp; */
 &nbsp;public class FenetreModificationCircuit extends JDialog {
 &nbsp;    private JComboBox&lt;String&gt; comboCircuits;
 &nbsp;    private JComboBox&lt;String&gt; comboJournees;
 <b class="nc">&nbsp;    private int id_circuit_selectionne = -1;</b>
 <b class="nc">&nbsp;    private boolean validee = false;</b>
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param parent
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    public FenetreModificationCircuit(JFrame parent, Connection co) {
 <b class="nc">&nbsp;        super(parent, &quot;Modification d&#39;un circuit&quot;, true);</b>
 <b class="nc">&nbsp;        setSize(500, 300);</b>
@@ -111,6 +119,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 <b class="nc">&nbsp;        JPanel panel = new JPanel(new GridLayout(3, 2, 10, 10));</b>
 <b class="nc">&nbsp;        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));</b>
@@ -149,6 +161,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void chargerCircuits(Connection co) {
 <b class="nc">&nbsp;        ArrayList&lt;Circuit&gt; circuits = GestionCircuits.obtenirTousLesCircuitsGUI(co);</b>
 <b class="nc">&nbsp;        for (Circuit circuit : circuits) {</b>
@@ -158,6 +174,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        }
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void chargerJournees(Connection co) {
 &nbsp;        try {
 <b class="nc">&nbsp;            comboJournees.removeAllItems();</b>
@@ -170,6 +190,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        }
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void valider(Connection co) {
 <b class="nc">&nbsp;        if (id_circuit_selectionne == -1 || comboJournees.getSelectedIndex() == -1) {</b>
 <b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Veuillez sélectionner un circuit et une journée!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
@@ -206,11 +230,18 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        }
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void annuler() {
 <b class="nc">&nbsp;        validee = false;</b>
 <b class="nc">&nbsp;        setVisible(false);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public boolean estValidee() {
 <b class="nc">&nbsp;        return validee;</b>
 &nbsp;    }
@@ -238,7 +269,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

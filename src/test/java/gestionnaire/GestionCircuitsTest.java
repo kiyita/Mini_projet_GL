@@ -2,14 +2,11 @@ package gestionnaire;
 
 
 import model.*;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.Mockito.*;
 import org.mockito.Mock;
-import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.stubbing.OngoingStubbing;
 
 
 import javax.swing.*;
@@ -47,7 +44,7 @@ class GestionCircuitsTest {
     @Test
     void filtrage_circuits() throws SQLException{
 
-        //le select sur les circuit
+        //le select sur les circuits
         when(co.prepareStatement(startsWith("SELECT DISTINCT"))).thenReturn(st);
         //le select sur les depalcements jouraliers
         when(co.prepareStatement(startsWith("SELECT * FROM deplacementjournalier"))).thenReturn(st2);
@@ -56,7 +53,7 @@ class GestionCircuitsTest {
         when(st2.executeQuery()).thenReturn(rs2);
 
         //ce qu'on veut obtenir de la requete de circuit
-        //1 seule ligne, odnc un suel circuit qui existe d'apres les criteres donnes
+        //1 seule ligne, donc un seul circuit qui existe d'apres les criteres donnes
         when(rs.next()).thenReturn(true, false);
 
 
@@ -76,7 +73,7 @@ class GestionCircuitsTest {
 
 
 
-        //pour les depalcements journaleirs, yen a que 1 qi fait paris lyon ducoup
+        //pour les depalcements journaleirs, yen a que 1 qui fait paris lyon ducoup
         when(rs2.next()).thenReturn(true, false);
 
         when(rs2.getInt("num_journee")).thenReturn(1);
@@ -111,7 +108,7 @@ class GestionCircuitsTest {
 
         when(st.getGeneratedKeys()).thenReturn(rs);
         when(rs.next()).thenReturn(true);
-        //en gros la cle priamire generee par le code c'est 666
+        //en gros la cle primaire generee par le code c'est 666
         when(rs.getInt(1)).thenReturn(666);
 
 
@@ -134,7 +131,7 @@ class GestionCircuitsTest {
                 new Ville("Lyon"),
                 new Ville("La Crau")));
 
-        //on cree un circuit avce les 2 jours de deplacements du dessus et le prix c'est 666 sous et ya 20 places
+        //on cree un circuit avec les 2 jours de deplacements du dessus et le prix c'est 666 sous et ya 20 places
         boolean result = GestionCircuits.creation_circuitGUI(20, 666, deplacements, co, null);
 
 
@@ -144,7 +141,7 @@ class GestionCircuitsTest {
         verify(st).executeUpdate();
         verify(st).getGeneratedKeys();
 
-        //et les 2 insert de depalcement journaliers aussi
+        //et les 2 insert de deplacements journaliers aussi
         verify(st2, times(2)).executeUpdate();
 
     }
@@ -157,16 +154,16 @@ class GestionCircuitsTest {
         when(co.prepareStatement(startsWith("DELETE FROM deplacementjournalier"))).thenReturn(st);
         when(co.prepareStatement(startsWith("DELETE FROM circuit"))).thenReturn(st2);
 
-        //on surppime 1 ligne e tca marche
+        //on supprime 1 ligne et ca marche
         when(st2.executeUpdate()).thenReturn(1);
 
-        //on surrpime le circuit d'id 666
+        //on supprime le circuit d'id 666
         boolean result = GestionCircuits.suppression_circuitGUI(666, co, null);
 
         assertTrue(result);
 
-        //on verifie qu'on a bien donne les bons param et que ca c'est execute
-        //d'abord les depalcemebts hournaliers
+        //on verifie qu'on a bien donne les bons param et que ca s'est execute
+        //d'abord les deplacements journaliers
         verify(st).setInt(1, 666);
         verify(st).executeUpdate();
         //puis le circuit
@@ -178,7 +175,7 @@ class GestionCircuitsTest {
         //et dans le cas ou la suppresionn a pas marche, genre si le circuit 999 existe pas par exemple
         when(co.prepareStatement(anyString())).thenReturn(st, st2);
 
-        //pour dire ca a pas amrche
+        //pour dire ca a pas marche
         when(st2.executeUpdate()).thenReturn(0);
 
         boolean result2 = GestionCircuits.suppression_circuitGUI(999, co, null);
@@ -189,7 +186,7 @@ class GestionCircuitsTest {
 
     @Test
     void modification_circuitGUI() throws SQLException{
-        //1 seul depalcement jiuranlier dans le circuit donc on arrive dans les 2 if de la methode de base
+        //1 seul deplacement jouranlier dans le circuit donc on arrive dans les 2 if de la methode de base
         //a savoir le dep qu'on modif c'est a la fois le 1e et le dernier dep du circuit
 
         //st pour le 1e update qu'on fait
@@ -217,14 +214,14 @@ class GestionCircuitsTest {
         //on modifie la 1e journee du circuit 666
         boolean result = GestionCircuits.modification_circuitGUI(666, 1, nouveau, co, null);
 
-        //ca amarche comme on veut
+        //ca a marche comme on veut
         assertTrue(result);
 
         //on a bien effectue le 1e update
         verify(st).executeUpdate();
-        //on a bie neffectue le sleect
+        //on a bien effectue le select
         verify(st2).executeQuery();
-        //on a bie nfait les 2 update de ville_depart et ville_arrivee
+        //on a bien fait les 2 update de ville_depart et ville_arrivee
         verify(st3).executeUpdate();
         verify(st4).executeUpdate();
 
@@ -289,7 +286,7 @@ class GestionCircuitsTest {
         when(co.prepareStatement(anyString())).thenReturn(st);
         when(st.executeQuery()).thenReturn(rs);
 
-        //si on veyt 2 lignes de resultat, genre ya 2 circuits
+        //si on veut 2 lignes de resultat, genre ya 2 circuits
         when(rs.next()).thenReturn(true, true, false);
 
         when(rs.getInt("id_circuit")).thenReturn(1, 2);
@@ -335,7 +332,7 @@ class GestionCircuitsTest {
         when(co.prepareStatement(anyString())).thenReturn(st);
         when(st.executeQuery()).thenReturn(rs);
 
-        //imaginons qu'on a 2 jorunees
+        //imaginons qu'on a 2 journees
         when(rs.next()).thenReturn(true, true, false);
         when(rs.getInt("num_journee")).thenReturn(1, 2);
 

@@ -93,6 +93,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import java.time.LocalDateTime;
 &nbsp;import java.util.Objects;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe modèle pour les déplacements journaliers
+&nbsp; */
 &nbsp;public class DeplacementJournalier {
 &nbsp;    int id_journee;
 &nbsp;    int num_journee;
@@ -101,6 +104,15 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    Ville ville_depart;
 &nbsp;    Ville ville_arrivee;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param id_journee
+&nbsp;     * @param num_journee
+&nbsp;     * @param date_depart
+&nbsp;     * @param date_arrivee
+&nbsp;     * @param ville_depart
+&nbsp;     * @param ville_arrivee
+&nbsp;     */
 <b class="fc">&nbsp;    public DeplacementJournalier(int id_journee, int num_journee, LocalDateTime date_depart, LocalDateTime date_arrivee, Ville ville_depart, Ville ville_arrivee) {</b>
 <b class="fc">&nbsp;        this.id_journee = id_journee;</b>
 <b class="fc">&nbsp;        this.num_journee = num_journee;</b>
@@ -112,58 +124,110 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;    //SETTERS
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param id_journee
+&nbsp;     */
 &nbsp;    public void setId_journee(int id_journee) {
 <b class="fc">&nbsp;        this.id_journee = id_journee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param num_journee
+&nbsp;     */
 &nbsp;    public void setNum_journee(int num_journee) {
 <b class="fc">&nbsp;        this.num_journee = num_journee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param date_arrivee
+&nbsp;     */
 &nbsp;    public void setDate_arrivee(LocalDateTime date_arrivee) {
 <b class="fc">&nbsp;        this.date_arrivee = date_arrivee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param date_depart
+&nbsp;     */
 &nbsp;    public void setDate_depart(LocalDateTime date_depart) {
 <b class="fc">&nbsp;        this.date_depart = date_depart;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param ville_arrivee
+&nbsp;     */
 &nbsp;    public void setVille_arrivee(Ville ville_arrivee) {
 <b class="fc">&nbsp;        this.ville_arrivee = ville_arrivee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param ville_depart
+&nbsp;     */
 &nbsp;    public void setVille_depart(Ville ville_depart) {
 <b class="fc">&nbsp;        this.ville_depart = ville_depart;</b>
 &nbsp;    }
 &nbsp;
 &nbsp;    //GETTERS
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public int getId_journee() {
 <b class="fc">&nbsp;        return id_journee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public int getNum_journee() {
 <b class="fc">&nbsp;        return num_journee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public LocalDateTime getDate_arrivee() {
 <b class="fc">&nbsp;        return date_arrivee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public LocalDateTime getDate_depart() {
 <b class="fc">&nbsp;        return date_depart;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public Ville getVille_arrivee() {
 <b class="fc">&nbsp;        return ville_arrivee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public Ville getVille_depart() {
 <b class="fc">&nbsp;        return ville_depart;</b>
 &nbsp;    }
 &nbsp;
 &nbsp;    //METHODES
 &nbsp;
-&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public String toString() {
 <b class="fc">&nbsp;        return &quot;DeplacementJournalier{&quot; +</b>
@@ -176,12 +240,21 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;                &#39;}&#39;;
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param o   the reference object with which to compare.
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public boolean equals(Object o) {
 <b class="pc">&nbsp;        if (!(o instanceof DeplacementJournalier that)) return false;</b>
 <b class="pc">&nbsp;        return num_journee == that.num_journee &amp;&amp; Objects.equals(date_depart, that.date_depart) &amp;&amp; Objects.equals(date_arrivee, that.date_arrivee) &amp;&amp; Objects.equals(ville_depart, that.ville_depart) &amp;&amp; Objects.equals(ville_arrivee, that.ville_arrivee) &amp;&amp; Objects.equals(id_journee, that.id_journee);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public int hashCode() {
 <b class="fc">&nbsp;        return Objects.hash(id_journee, num_journee, date_depart, date_arrivee, ville_depart, ville_arrivee);</b>
@@ -210,7 +283,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

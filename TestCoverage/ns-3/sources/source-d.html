@@ -96,11 +96,19 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import gestionnaire.GestionCircuits;
 &nbsp;import model.Circuit;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour la suppression des circuits
+&nbsp; */
 &nbsp;public class FenetreSuppressionCircuit extends JDialog {
 &nbsp;    private JComboBox&lt;String&gt; comboCircuits;
 <b class="nc">&nbsp;    private int id_circuit_selectionne = -1;</b>
 <b class="nc">&nbsp;    private boolean validee = false;</b>
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param parent
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    public FenetreSuppressionCircuit(JFrame parent, Connection co) {
 <b class="nc">&nbsp;        super(parent, &quot;Suppression d&#39;un circuit&quot;, true);</b>
 <b class="nc">&nbsp;        setSize(450, 250);</b>
@@ -108,6 +116,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 <b class="nc">&nbsp;        JPanel panel = new JPanel(new GridLayout(2, 1, 10, 10));</b>
 <b class="nc">&nbsp;        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));</b>
@@ -142,6 +154,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void chargerCircuits(Connection co) {
 &nbsp;        try {
 <b class="nc">&nbsp;            ArrayList&lt;Circuit&gt; circuits = GestionCircuits.obtenirTousLesCircuitsGUI(co);</b>
@@ -156,6 +172,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        }
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void valider(Connection co) {
 <b class="nc">&nbsp;        if (id_circuit_selectionne == -1) {</b>
 <b class="nc">&nbsp;            JOptionPane.showMessageDialog(this, &quot;Veuillez sélectionner un circuit!&quot;, &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
@@ -179,11 +199,18 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        }
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void annuler() {
 <b class="nc">&nbsp;        validee = false;</b>
 <b class="nc">&nbsp;        setVisible(false);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public boolean estValidee() {
 <b class="nc">&nbsp;        return validee;</b>
 &nbsp;    }
@@ -211,7 +238,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

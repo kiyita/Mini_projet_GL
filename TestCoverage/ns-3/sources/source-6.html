@@ -96,9 +96,17 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import java.sql.ResultSet;
 &nbsp;import java.sql.SQLException;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour les détails des déplacements journaliers
+&nbsp; */
 &nbsp;public class FenetreDetailsJournalier extends JDialog {
 &nbsp;    private int id_journee;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param parent
+&nbsp;     * @param id_journee
+&nbsp;     */
 &nbsp;    public FenetreDetailsJournalier(JFrame parent, int id_journee) {
 <b class="nc">&nbsp;        super(parent, &quot;Détails Journée&quot;, true);</b>
 <b class="nc">&nbsp;        this.id_journee = id_journee;</b>
@@ -107,6 +115,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        creerInterface();</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void creerInterface() {
 <b class="nc">&nbsp;        JTextArea textArea = new JTextArea();</b>
 <b class="nc">&nbsp;        textArea.setEditable(false);</b>
@@ -122,6 +133,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    private String afficherDetailsJournee() {
 <b class="nc">&nbsp;        StringBuilder sb = new StringBuilder();</b>
 &nbsp;        try {
@@ -191,7 +206,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

@@ -110,9 +110,6 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;
 &nbsp;
-&nbsp;    //METHODES
-&nbsp;
-&nbsp;
 &nbsp;    /**
 &nbsp;     * Permet à un utilisateur qui existe déjà dans la base de données de se connecter à l&#39;application
 &nbsp;      * @param id_client identifiant de l&#39;utilisateur qui veut se connecter
@@ -437,13 +434,13 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        String periode = &quot;&quot;;</b>
 &nbsp;
 <b class="nc">&nbsp;        if (mois == 0 &amp;&amp; annee == 0) {</b>
-<b class="nc">&nbsp;            String requete1 = &quot;select count(*) from Reservation where statut = 1;&quot;;</b>
+<b class="nc">&nbsp;            String requete1 = &quot;select count(*) from reservation where statut = 1;&quot;;</b>
 <b class="nc">&nbsp;            PreparedStatement ps1 = conn.prepareStatement(requete1);</b>
 <b class="nc">&nbsp;            ResultSet rs1 = ps1.executeQuery();</b>
 <b class="nc">&nbsp;            rs1.next();</b>
 <b class="nc">&nbsp;            nb_reservations_payees = rs1.getInt(1);</b>
 &nbsp;
-<b class="nc">&nbsp;            String requete2 = &quot;select count(*) from Reservation;&quot;;</b>
+<b class="nc">&nbsp;            String requete2 = &quot;select count(*) from reservation;&quot;;</b>
 <b class="nc">&nbsp;            PreparedStatement ps2 = conn.prepareStatement(requete2);</b>
 <b class="nc">&nbsp;            ResultSet rs2 = ps2.executeQuery();</b>
 <b class="nc">&nbsp;            rs2.next();</b>
@@ -451,7 +448,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            periode = &quot;Depuis la création du site&quot;;</b>
 &nbsp;
 <b class="nc">&nbsp;        } else if (mois != 0 &amp;&amp; annee != 0) {</b>
-<b class="nc">&nbsp;            String requete1 = &quot;select count(*) from Reservation where statut = 1 and MONTH(date_reservation)=? and YEAR(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            String requete1 = &quot;select count(*) from reservation where statut = 1 and MONTH(date_reservation)=? and YEAR(date_reservation)=?;&quot;;</b>
 <b class="nc">&nbsp;            PreparedStatement ps1 = conn.prepareStatement(requete1);</b>
 <b class="nc">&nbsp;            ps1.setInt(1, mois);</b>
 <b class="nc">&nbsp;            ps1.setInt(2, annee);</b>
@@ -459,7 +456,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            rs1.next();</b>
 <b class="nc">&nbsp;            nb_reservations_payees = rs1.getInt(1);</b>
 &nbsp;
-<b class="nc">&nbsp;            String requete2 = &quot;select count(*) from Reservation where MONTH(date_reservation)=? and YEAR(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            String requete2 = &quot;select count(*) from reservation where MONTH(date_reservation)=? and YEAR(date_reservation)=?;&quot;;</b>
 <b class="nc">&nbsp;            PreparedStatement ps2 = conn.prepareStatement(requete2);</b>
 <b class="nc">&nbsp;            ps2.setInt(1, mois);</b>
 <b class="nc">&nbsp;            ps2.setInt(2, annee);</b>
@@ -469,14 +466,14 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            periode = &quot;Pendant le mois &quot; + mois + &quot;/&quot; + annee;</b>
 &nbsp;
 &nbsp;        } else {
-<b class="nc">&nbsp;            String requete1 = &quot;select count(*) from Reservation where statut = 1 and YEAR(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            String requete1 = &quot;select count(*) from reservation where statut = 1 and YEAR(date_reservation)=?;&quot;;</b>
 <b class="nc">&nbsp;            PreparedStatement ps1 = conn.prepareStatement(requete1);</b>
 <b class="nc">&nbsp;            ps1.setInt(1, annee);</b>
 <b class="nc">&nbsp;            ResultSet rs1 = ps1.executeQuery();</b>
 <b class="nc">&nbsp;            rs1.next();</b>
 <b class="nc">&nbsp;            nb_reservations_payees = rs1.getInt(1);</b>
 &nbsp;
-<b class="nc">&nbsp;            String requete2 = &quot;select count(*) from Reservation where YEAR(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            String requete2 = &quot;select count(*) from reservation where YEAR(date_reservation)=?;&quot;;</b>
 <b class="nc">&nbsp;            PreparedStatement ps2 = conn.prepareStatement(requete2);</b>
 <b class="nc">&nbsp;            ps2.setInt(1, annee);</b>
 <b class="nc">&nbsp;            ResultSet rs2 = ps2.executeQuery();</b>
@@ -538,7 +535,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        String periode = &quot;&quot;;</b>
 &nbsp;
 <b class="nc">&nbsp;        if (mois == 0 &amp;&amp; annee == 0) {</b>
-<b class="nc">&nbsp;            String requete = &quot;select sum(prix_personne)/(select count(*) from Personne) from reservation join circuit on reservation.circuit = circuit.id_circuit;&quot;;</b>
+<b class="nc">&nbsp;            String requete = &quot;select sum(prix_personne)/(select count(*) from personne) from reservation join circuit on reservation.circuit = circuit.id_circuit;&quot;;</b>
 <b class="nc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
 <b class="nc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
 <b class="nc">&nbsp;            rs.next();</b>
@@ -546,7 +543,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            periode = &quot;Depuis la création du site&quot;;</b>
 &nbsp;
 <b class="nc">&nbsp;        } else if (mois == 0 &amp;&amp; annee != 0) {</b>
-<b class="nc">&nbsp;            String requete = &quot;select sum(prix_personne)/(select count(*) from Personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            String requete = &quot;select sum(prix_personne)/(select count(*) from personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=?;&quot;;</b>
 <b class="nc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
 <b class="nc">&nbsp;            ps.setInt(1, annee);</b>
 <b class="nc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
@@ -555,7 +552,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            periode = &quot;Pendant l&#39;année &quot; + annee;</b>
 &nbsp;
 &nbsp;        } else {
-<b class="nc">&nbsp;            String requete = &quot;select sum(prix_personne)/(select count(*) from Personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=? and month(date_reservation)=?;&quot;;</b>
+<b class="nc">&nbsp;            String requete = &quot;select sum(prix_personne)/(select count(*) from personne) from reservation join circuit on reservation.circuit = circuit.id_circuit where year(date_reservation)=? and month(date_reservation)=?;&quot;;</b>
 <b class="nc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
 <b class="nc">&nbsp;            ps.setInt(1, annee);</b>
 <b class="nc">&nbsp;            ps.setInt(2, mois);</b>
@@ -662,7 +659,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            date_fin = annee_str + &#39;-&#39; + mois_str + &quot;-30&quot;;</b>
 &nbsp;        }
 &nbsp;
-<b class="nc">&nbsp;        String requete = &quot;SELECT date_reservation, id_circuit FROM Reservation JOIN Circuit ON reservation.circuit = circuit.id_circuit WHERE date_reservation BETWEEN ? AND ? order BY date_reservation;&quot;;</b>
+<b class="nc">&nbsp;        String requete = &quot;SELECT date_reservation, id_circuit FROM reservation JOIN circuit ON reservation.circuit = circuit.id_circuit WHERE date_reservation BETWEEN ? AND ? order BY date_reservation;&quot;;</b>
 <b class="nc">&nbsp;        PreparedStatement ps = conn.prepareStatement(requete);</b>
 <b class="nc">&nbsp;        ps.setString(1, date_debut);</b>
 <b class="nc">&nbsp;        ps.setString(2, date_fin);</b>
@@ -768,7 +765,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

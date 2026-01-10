@@ -21,9 +21,6 @@ public class SystemeComptes {
 
 
 
-    //METHODES
-
-
     /**
      * Permet à un utilisateur qui existe déjà dans la base de données de se connecter à l'application
       * @param id_client identifiant de l'utilisateur qui veut se connecter

@@ -64,18 +64,18 @@ Current scope:     <a href="../../index.html">all classes</a>
 </td>
 <td class="coverageStat">
   <span class="percent">
-    52,5%
+    52,4%
   </span>
   <span class="absValue">
-    (21/40)
+    (22/42)
   </span>
 </td>
 <td class="coverageStat">
   <span class="percent">
-    78,1%
+    78,2%
   </span>
   <span class="absValue">
-    (146/187)
+    (147/188)
   </span>
 </td>
 </tr>
@@ -97,7 +97,6 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import java.sql.*;
 &nbsp;import java.time.LocalDate;
 &nbsp;import java.time.temporal.ChronoUnit;
-&nbsp;import java.util.ArrayList;
 &nbsp;
 &nbsp;/**
 &nbsp; * Classe permettant de gérer les réservations avec la création, l&#39;annulation, la suppression des
@@ -121,7 +120,6 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;     */
 &nbsp;    public static boolean procedure_reservationGUI(Personne p, int id_circuit, Connection conn) {
 &nbsp;        //méthode GUI pour gérer la procédure de réservation
-&nbsp;        //il me faut id_circuit, id client, nb de places reservees à demander
 &nbsp;        //statut pas payé de base, date de réservation est aujourd&#39;hui
 &nbsp;
 <b class="pc">&nbsp;        if (p instanceof Client c) {</b>
@@ -129,26 +127,13 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;            try {
 &nbsp;
 &nbsp;                //on recupere le nombre de places associees au circuit
-<b class="fc">&nbsp;                String requete1 = &quot;select nb_place from Circuit where id_circuit=?;&quot;;</b>
+<b class="fc">&nbsp;                String requete1 = &quot;select nb_place from circuit where id_circuit=?;&quot;;</b>
 <b class="fc">&nbsp;                PreparedStatement ps1 = conn.prepareStatement(requete1);</b>
 <b class="fc">&nbsp;                ps1.setInt(1, id_circuit);</b>
 <b class="fc">&nbsp;                ResultSet rs1 = ps1.executeQuery();</b>
 <b class="fc">&nbsp;                rs1.next();</b>
 <b class="fc">&nbsp;                int nb_places_restantes = rs1.getInt(1);</b>
 &nbsp;
-&nbsp;                /*
-&nbsp;                en fait l&#39;attribut nombre de place qui est dans la table circuit evolue au fil du temps,
-&nbsp;                c&#39;est pas le nombre de place qu&#39;on a au debut
-&nbsp;                //on recupere le nombre de places deja prises pour le circuit
-&nbsp;                String requete2 = &quot;select sum(nb_places_reservees) from Circuit join reservation on circuit.id_circuit = reservation.circuit where id_circuit=?;&quot;;
-&nbsp;                PreparedStatement ps2 = conn.prepareStatement(requete2);
-&nbsp;                ps2.setInt(1, id_circuit);
-&nbsp;                ResultSet rs2 = ps2.executeQuery();
-&nbsp;                rs2.next();
-&nbsp;                int nb_places_prises = rs2.getInt(1);*/
-&nbsp;
-&nbsp;                //on regarde combien il reste de places dispo
-&nbsp;                //int nb_places_restantes = nb_places_circuit ;//- nb_places_prises;
 &nbsp;
 <b class="pc">&nbsp;                if (nb_places_restantes != 0) {</b>
 &nbsp;                    //choix du nombre de places voulues
@@ -185,7 +170,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;                    //procedure de paiement
 &nbsp;                    //combien le circuit coute pour une personne
-<b class="fc">&nbsp;                    String requete3 = &quot;select prix_personne from Circuit where id_circuit=?;&quot;;</b>
+<b class="fc">&nbsp;                    String requete3 = &quot;select prix_personne from circuit where id_circuit=?;&quot;;</b>
 <b class="fc">&nbsp;                    PreparedStatement ps3 = conn.prepareStatement(requete3);</b>
 <b class="fc">&nbsp;                    ps3.setInt(1, id_circuit);</b>
 <b class="fc">&nbsp;                    ResultSet rs3 = ps3.executeQuery();</b>
@@ -360,7 +345,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        try {
 &nbsp;
 &nbsp;
-<b class="fc">&nbsp;            String requete = &quot;select id_reservation from Reservation where client = ? and statut=0;&quot;;</b>
+<b class="fc">&nbsp;            String requete = &quot;select id_reservation from reservation where client = ? and statut=0;&quot;;</b>
 <b class="fc">&nbsp;            PreparedStatement ps = conn.prepareStatement(requete);</b>
 <b class="fc">&nbsp;            ps.setString(1, id_client);</b>
 <b class="fc">&nbsp;            ResultSet rs = ps.executeQuery();</b>
@@ -371,7 +356,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="fc">&nbsp;            while (rs.next()) {</b>
 <b class="fc">&nbsp;                int id = rs.getInt(&quot;id_reservation&quot;);</b>
 &nbsp;
-<b class="fc">&nbsp;                String requete2 = &quot;select date_depart, montant_restant from Reservation join circuit on circuit.id_circuit= reservation.circuit where id_reservation=?;&quot;;</b>
+<b class="fc">&nbsp;                String requete2 = &quot;select date_depart, montant_restant from reservation join circuit on circuit.id_circuit= reservation.circuit where id_reservation=?;&quot;;</b>
 <b class="fc">&nbsp;                PreparedStatement ps2 = conn.prepareStatement(requete2);</b>
 <b class="fc">&nbsp;                ps2.setInt(1, id);</b>
 <b class="fc">&nbsp;                ResultSet rs2 = ps2.executeQuery();</b>
@@ -394,44 +379,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            JOptionPane.showMessageDialog(null, &quot;Erreur SQL : &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;/*
-&nbsp;    public static void supprimer_reservation_impayeeGUI(String id_client, Connection co) {
-&nbsp;        //méthode GUI pour supprimer les réservations impayées
-&nbsp;        // a appeler quand un client se connecte pour dire : &quot;ta réservation bidule a été supprimée&quot;
 &nbsp;
-&nbsp;        try {
-&nbsp;
-&nbsp;
-&nbsp;            String requete1 = &quot;select id_reservation from reservation join circuit on circuit.id_circuit=reservation.circuit where statut=0 and TIMESTAMPDIFF(MONTH, now(), date_depart)&lt;1 and client = ?;&quot;;
-&nbsp;            PreparedStatement ps1 = co.prepareStatement(requete1);
-&nbsp;            ps1.setString(1, id_client);
-&nbsp;            ResultSet rs1 = ps1.executeQuery();
-&nbsp;
-&nbsp;            StringBuilder messageSuppression = new StringBuilder();
-&nbsp;            boolean aReservationsSupprimees = false;
-&nbsp;
-&nbsp;            while (rs1.next()) {
-&nbsp;                int id = rs1.getInt(&quot;id_reservation&quot;);
-&nbsp;                aReservationsSupprimees = true;
-&nbsp;
-&nbsp;                String requete2 = &quot;delete from reservation where id_reservation=?;&quot;;
-&nbsp;                PreparedStatement ps2 = co.prepareStatement(requete2);
-&nbsp;                ps2.setInt(1, id);
-&nbsp;                ps2.executeUpdate();
-&nbsp;                
-&nbsp;                messageSuppression.append(&quot;\n/!\\Votre réservation numéro &quot;).append(id);
-&nbsp;                messageSuppression.append(&quot; a été supprimée car vous n&#39;avez pas payé dans le temps imparti.\n&quot;);
-&nbsp;            }
-&nbsp;
-&nbsp;            if (aReservationsSupprimees) {
-&nbsp;                JOptionPane.showMessageDialog(null, messageSuppression.toString(), &quot;Réservations supprimées&quot;, JOptionPane.WARNING_MESSAGE);
-&nbsp;            }
-&nbsp;
-&nbsp;        } catch (SQLException e) {
-&nbsp;            JOptionPane.showMessageDialog(null, &quot;Erreur SQL : &quot; + e.getMessage(), &quot;Erreur&quot;, JOptionPane.ERROR_MESSAGE);
-&nbsp;        }
-&nbsp;    }
-&nbsp;*/
 &nbsp;
 &nbsp;    /**
 &nbsp;     * Permet de supprimer les réservations impayées d&#39;un client en le prévenant
@@ -440,7 +388,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;     */
 &nbsp;    public static void supprimer_reservation_impayeeGUI(String id_client, Connection co) {
 &nbsp;        //méthode GUI pour supprimer les réservations impayées
-&nbsp;        // a appeler quand un client se connecte pour dire : &quot;ta réservation bidule a été supprimée&quot;
+&nbsp;        // a appeler quand un client se connecte pour dire : &quot;ta réservation numero X a été supprimée&quot;
 &nbsp;
 &nbsp;        try {
 &nbsp;
@@ -450,19 +398,21 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="fc">&nbsp;            CallableStatement cs = co.prepareCall(requete_procedure);</b>
 <b class="fc">&nbsp;            cs.setString(1, id_client);</b>
 &nbsp;
-<b class="fc">&nbsp;            cs.execute();</b>
-<b class="fc">&nbsp;            ResultSet rs1 = cs.getResultSet();</b>
+<b class="fc">&nbsp;            boolean hasResult = cs.execute();</b>
 &nbsp;
 &nbsp;
 <b class="fc">&nbsp;            StringBuilder messageSuppression = new StringBuilder();</b>
 <b class="fc">&nbsp;            boolean aReservationsSupprimees = false;</b>
 &nbsp;
-<b class="fc">&nbsp;            while (rs1.next()) {</b>
-<b class="fc">&nbsp;                int id = rs1.getInt(&quot;id_reservation&quot;);</b>
-<b class="fc">&nbsp;                aReservationsSupprimees = true;</b>
+<b class="pc">&nbsp;            if (hasResult) {</b>
+<b class="fc">&nbsp;                ResultSet rs1 = cs.getResultSet();</b>
+<b class="fc">&nbsp;                while (rs1.next()) {</b>
+<b class="fc">&nbsp;                    int id = rs1.getInt(&quot;id_reservation&quot;);</b>
+<b class="fc">&nbsp;                    aReservationsSupprimees = true;</b>
 &nbsp;
-<b class="fc">&nbsp;                messageSuppression.append(&quot;\n/!\\Votre réservation numéro &quot;).append(id);</b>
-<b class="fc">&nbsp;                messageSuppression.append(&quot; a été supprimée car vous n&#39;avez pas payé dans le temps imparti.\n&quot;);</b>
+<b class="fc">&nbsp;                    messageSuppression.append(&quot;\n/!\\Votre réservation numéro &quot;).append(id);</b>
+<b class="fc">&nbsp;                    messageSuppression.append(&quot; a été supprimée car vous n&#39;avez pas payé dans le temps imparti.\n&quot;);</b>
+&nbsp;                }
 &nbsp;            }
 &nbsp;
 <b class="pc">&nbsp;            if (aReservationsSupprimees) {</b>
@@ -475,6 +425,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    }
 &nbsp;
 &nbsp;    /*
+&nbsp;    //s jamais un jour on a besoin de supprimer toutes les reservations impayees sans prevenir, la fonction est ecrite
 &nbsp;    public static void supprimer_reservation_impayeeGUI() {
 &nbsp;        //méthode GUI pour supprimer toutes les réservations impayées
 &nbsp;        //a appeler si on veut faire un gros nettoyage mais le client ne sera pas prévenu que sa réservation a été supprimée
@@ -603,7 +554,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

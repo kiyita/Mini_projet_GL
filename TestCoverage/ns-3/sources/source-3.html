@@ -97,6 +97,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import gestionnaire.GestionCircuits;
 &nbsp;import model.DeplacementJournalier;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour la création des circuits
+&nbsp; */
 &nbsp;public class FenetreCreationCircuit extends JDialog {
 &nbsp;    private JTextField champNbPlaces;
 &nbsp;    private JTextField champPrixPersonne;
@@ -105,6 +108,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    private ArrayList&lt;DeplacementJournalier&gt; liste_deplacements;
 <b class="nc">&nbsp;    private boolean validee = false;</b>
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param parent
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    public FenetreCreationCircuit(JFrame parent, Connection co) {
 <b class="nc">&nbsp;        super(parent, &quot;Création d&#39;un circuit&quot;, true);</b>
 <b class="nc">&nbsp;        this.liste_deplacements = new ArrayList&lt;&gt;();</b>
@@ -113,6 +121,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 <b class="nc">&nbsp;        JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));</b>
 <b class="nc">&nbsp;        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));</b>
@@ -145,6 +157,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void valider(Connection co) {
 <b class="nc">&nbsp;        if (champNbPlaces.getText().isEmpty() || champPrixPersonne.getText().isEmpty() ||</b>
 <b class="nc">&nbsp;                champDateDepart.getText().isEmpty() || champNbJournees.getText().isEmpty()) {</b>
@@ -187,15 +203,26 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        }
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void annuler() {
 <b class="nc">&nbsp;        validee = false;</b>
 <b class="nc">&nbsp;        setVisible(false);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public ArrayList&lt;DeplacementJournalier&gt; getDeplacements() {
 <b class="nc">&nbsp;        return liste_deplacements;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public boolean estValidee() {
 <b class="nc">&nbsp;        return validee;</b>
 &nbsp;    }
@@ -223,7 +250,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

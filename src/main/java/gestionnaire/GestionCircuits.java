@@ -231,7 +231,7 @@ public class GestionCircuits {
                 stmt.execute();
             }
         }catch(SQLException e ){
-            //faut prier pour ne jamais arriver la parce que c'est etrange pour un client de savoir ca
+            //on est cense ne jamais arriver la parce que c'est etrange pour un client de savoir ca
             JOptionPane.showMessageDialog(parent, "Erreur lors de la suppression des circuits passés: " + e.getMessage(), "Erreur SQL", JOptionPane.ERROR_MESSAGE);
         }
 

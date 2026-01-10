@@ -98,6 +98,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import model.Client;
 &nbsp;import model.Personne;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour les inscriptions
+&nbsp; */
 &nbsp;public class FenetreInscription extends JPanel {
 &nbsp;    private FenetrePrincipale fenetrePrincipale;
 &nbsp;    private JTextField champNom;
@@ -107,6 +110,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    private JPasswordField champMotDePasse;
 &nbsp;    private JComboBox&lt;String&gt; comboType;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param fenetrePrincipale
+&nbsp;     * @param co
+&nbsp;     */
 <b class="nc">&nbsp;    public FenetreInscription(FenetrePrincipale fenetrePrincipale, Connection co) {</b>
 <b class="nc">&nbsp;        this.fenetrePrincipale = fenetrePrincipale;</b>
 <b class="nc">&nbsp;        setLayout(new BorderLayout());</b>
@@ -115,6 +123,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 &nbsp;        // Titre
 <b class="nc">&nbsp;        JLabel titre = new JLabel(&quot;INSCRIPTION&quot;);</b>
@@ -164,6 +176,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void traiterInscription(Connection co) {
 <b class="nc">&nbsp;        String nom = champNom.getText();</b>
 <b class="nc">&nbsp;        String prenom = champPrenom.getText();</b>
@@ -232,7 +248,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

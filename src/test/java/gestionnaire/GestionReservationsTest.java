@@ -64,67 +64,57 @@ class GestionReservationsTest {
         // et il paye l'acompte mais pas le reste et tout marche bieng
 
 
-        //try{
 
 
-            Client client = new Client("c1", "Escobato sur l'eau", "Pablo", "quelque part", 666, "oui");
 
-            //pour dire que je vais mock les methodes staiques de Swing
-            try (MockedStatic<JOptionPane> mockPane = mockStatic(JOptionPane.class)) {
+        Client client = new Client("c1", "Escobato sur l'eau", "Pablo", "quelque part", 666, "oui");
 
-
-                //oui c'est 1, 4 puis 3 pour coller avec ce que j'ai fait
-                // dans la fonction d'origine meme si c'est suspect
-                //et ps6 c'est l'equivalent du psUpdate
-                when(co.prepareStatement(anyString())).thenReturn(ps1, ps4, ps3, ps5, ps6);
-
-                when(ps1.executeQuery()).thenReturn(rs);
-                //when(ps2.executeQuery()).thenReturn(rs2);
-                when(ps4.executeQuery()).thenReturn(rs4);
-                when(ps3.executeQuery()).thenReturn(rs3);
-
-                //nombre de place qui restent pour le circuit = 10
-                when(rs.next()).thenReturn(true);
-                when(rs.getInt(1)).thenReturn(10);
-
-                /*
-                //nombre de places qui ont deja ete prises = 5
-                when(rs2.next()).thenReturn(true);
-                when(rs2.getInt(1)).thenReturn(5);*/
-
-                //le nombr ede circuit que le client a deja reserve et completment payes = 0
-                when(rs4.next()).thenReturn(true);
-                when(rs4.getInt(1)).thenReturn(0);
-
-                //le prix par personne pour ce cirucit
-                when(rs3.next()).thenReturn(true);
-                when(rs3.getInt(1)).thenReturn(100);
-
-                //on mock l'interface graphique pour dire tqt ca marche, j'ai ecrit que je voulais 1 place
-                mockPane.when(() -> JOptionPane.showInputDialog(any(), anyString(), anyString())).thenReturn("1");
-
-                //la c'est le moment ou tu dis 'oui je veux bien payer lacompte mais je veuc pas payer tout direct'
-                mockPane.when(() -> JOptionPane.showConfirmDialog(any(), anyString(), anyString(), anyInt(), anyInt()))
-                        .thenReturn(JOptionPane.YES_OPTION)
-                        .thenReturn(JOptionPane.NO_OPTION);
-
-                //pour faire taire le message qui te dit que c'est okayyyyy
-                mockPane.when(() -> JOptionPane.showMessageDialog(any(), anyString(), anyString(), anyInt())).thenAnswer(inv -> null);
-
-                //on reserve le circuit numero 1
-                boolean resultat = GestionReservations.procedure_reservationGUI(client, 1, co);
+        //pour dire que je vais mock les methodes staiques de Swing
+        try (MockedStatic<JOptionPane> mockPane = mockStatic(JOptionPane.class)) {
 
 
-                assertTrue(resultat);
-                //le insert into reservation et la modif sur le nombre de places restantes
-                verify(ps5).executeUpdate();
-                verify(ps6).executeUpdate();
-            }
+            //oui c'est 1, 4 puis 3 pour coller avec ce que j'ai fait
+            // dans la fonction d'origine meme si c'est suspect
+            //et ps6 c'est l'equivalent du psUpdate
+            when(co.prepareStatement(anyString())).thenReturn(ps1, ps4, ps3, ps5, ps6);
 
-        /*}catch (HeadlessException e){
-            //se passe rien mais c'est normal qu'il n'y ai pas de fenetre swing en gros
-        }*/
+            when(ps1.executeQuery()).thenReturn(rs);
+            when(ps4.executeQuery()).thenReturn(rs4);
+            when(ps3.executeQuery()).thenReturn(rs3);
 
+            //nombre de places qui restent pour le circuit = 10
+            when(rs.next()).thenReturn(true);
+            when(rs.getInt(1)).thenReturn(10);
+
+
+            //le nombre de circuits que le client a deja reserve et completement payes = 0
+            when(rs4.next()).thenReturn(true);
+            when(rs4.getInt(1)).thenReturn(0);
+
+            //le prix par personne pour ce cirucit
+            when(rs3.next()).thenReturn(true);
+            when(rs3.getInt(1)).thenReturn(100);
+
+            //on mock l'interface graphique pour dire tqt ca marche, j'ai ecrit que je voulais 1 place
+            mockPane.when(() -> JOptionPane.showInputDialog(any(), anyString(), anyString())).thenReturn("1");
+
+            //la c'est le moment ou tu dis "oui je veux bien payer l'acompte mais je veux pas payer tout direct"
+            mockPane.when(() -> JOptionPane.showConfirmDialog(any(), anyString(), anyString(), anyInt(), anyInt()))
+                    .thenReturn(JOptionPane.YES_OPTION)
+                    .thenReturn(JOptionPane.NO_OPTION);
+
+            //pour faire taire le message qui te dit que c'est okayyyyy
+            mockPane.when(() -> JOptionPane.showMessageDialog(any(), anyString(), anyString(), anyInt())).thenAnswer(inv -> null);
+
+            //on reserve le circuit numero 1
+            boolean resultat = GestionReservations.procedure_reservationGUI(client, 1, co);
+
+
+            assertTrue(resultat);
+            //le insert into reservation et la modif sur le nombre de places restantes
+            verify(ps5).executeUpdate();
+            verify(ps6).executeUpdate();
+        }
 
 
     }
@@ -132,7 +122,7 @@ class GestionReservationsTest {
 
     @Test
     void paiement_restantGUI() throws SQLException {
-        //on suppose que la reservatgion existe bien et qu'il reste 100 sous a payer
+        //on suppose que la reservation existe bien et qu'il reste 100 sous a payer
         //et il reste 2 mois pour payer
         //l'id de reservation c'est 666
 
@@ -161,7 +151,7 @@ class GestionReservationsTest {
 
             //"ca a marche" :
             assertTrue(result);
-            //on a bien fait le update yipee
+            //on a bien fait le update
             verify(ps1).setInt(1, 666);
             verify(ps2).setInt(1, 666);
             verify(ps2).executeUpdate();
@@ -179,7 +169,7 @@ class GestionReservationsTest {
         when(ps1.executeQuery()).thenReturn(rs);
         when(ps2.executeQuery()).thenReturn(rs2);
 
-        //ya une et une seule reservation qui n'est pas apyee et son id c'est 666
+        //ya une et une seule reservation qui n'est pas payee et son id c'est 666
         when(rs.next()).thenReturn(true, false);
         when(rs.getInt("id_reservation")).thenReturn(666);
 
@@ -191,7 +181,7 @@ class GestionReservationsTest {
 
         try (MockedStatic<JOptionPane> mockPane = mockStatic(JOptionPane.class)) {
 
-            //si ya une itnerface qui veut s'afficher bah en fait non
+            //si ya une interface qui veut s'afficher bah en fait non
             mockPane.when(() -> JOptionPane.showMessageDialog(any(), anyString(), anyString(), anyInt())).thenAnswer(inv -> null);
 
 
@@ -210,45 +200,15 @@ class GestionReservationsTest {
 
     }
 
-    /*@Test
-    void supprimer_reservation_impayeeGUI() throws SQLException {
-        //un peu comme le test du dessus, on veut verifier que en back il se passe des choses meme si
-        // en vrai ya rien qui est retourne
-
-        when(co.prepareStatement(anyString())).thenReturn(ps1).thenReturn(ps2);
-        when(ps1.executeQuery()).thenReturn(rs);
-
-        //faut supprimer la reservation 666 qui n'a pas ete paye
-        when(rs.next()).thenReturn(true, false);
-        when(rs.getInt("id_reservation")).thenReturn(666);
-
-        // je veux toujours pas voir de vrai interface swing dans mes tests
-        try (MockedStatic<JOptionPane> mockPane = mockStatic(JOptionPane.class)) {
-
-            //donc je fais taire l'affichage
-            mockPane.when(() -> JOptionPane.showMessageDialog(any(), anyString(), anyString(), anyInt())).thenAnswer(inv -> null);
-
-            //pour etre sur qu'il n'y ai pas d'exception relevee
-            assertDoesNotThrow(() -> GestionReservations.supprimer_reservation_impayeeGUI("c1", co));
-
-            //on verifie qu'on a bien appele le DELETE sur la reservation numero 666
-            verify(ps2).setInt(1, 666);
-            verify(ps2).executeUpdate();
-
-            //on verifie que en vrai le client a bien recu une alerte pour dire que sa reservation a bien ete supprimee
-            mockPane.verify(() -> JOptionPane.showMessageDialog(isNull(), contains("666 a été supprimée"),
-                    eq("Réservations supprimées"), eq(JOptionPane.WARNING_MESSAGE)));
-        }
-    }*/
-
 
 
 
 
     @Test
-    void testSupprimer_reservation_impayeeGUI() throws SQLException {
+    void Supprimer_reservation_impayeeGUI() throws SQLException {
 
         when(co.prepareCall(anyString())).thenReturn(cs);
+        when(cs.execute()).thenReturn(true);
         when(cs.getResultSet()).thenReturn(rs);
 
         //faut supprimer la reservation 666 qui n'a pas ete paye
@@ -269,8 +229,7 @@ class GestionReservationsTest {
             verify(cs).execute();
 
             //on verifie que en vrai le client a bien recu une alerte pour dire que sa reservation a bien ete supprimee
-            mockPane.verify(() -> JOptionPane.showMessageDialog(isNull(), contains("666 a été supprimée"),
-                    eq("Réservations supprimées"), eq(JOptionPane.WARNING_MESSAGE)));
+            mockPane.verify(() -> JOptionPane.showMessageDialog(isNull(), contains("666 a été supprimée"),eq("Réservations supprimées"), eq(JOptionPane.WARNING_MESSAGE)));
         }
 
     }
@@ -285,7 +244,6 @@ class GestionReservationsTest {
         // on met a jour le nombre de places restantes pour le circuit
         when(co.prepareStatement(anyString())).thenReturn(ps1).thenReturn(ps2).thenReturn(ps3);
 
-        // Résultat SELECT info réservation
         when(ps1.executeQuery()).thenReturn(rs);
         when(rs.next()).thenReturn(true);
 
@@ -307,7 +265,7 @@ class GestionReservationsTest {
                     eq(JOptionPane.YES_NO_OPTION), eq(JOptionPane.WARNING_MESSAGE)))
                     .thenReturn(JOptionPane.YES_OPTION);
 
-            //pas affiher
+            //pas afficher
             mockPane.when(() -> JOptionPane.showMessageDialog(any(), anyString(), anyString(), anyInt())).thenAnswer(inv -> null);
 
 

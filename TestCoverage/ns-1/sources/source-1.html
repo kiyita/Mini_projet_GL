@@ -72,10 +72,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 </td>
 <td class="coverageStat">
   <span class="percent">
-    55,6%
+    69,2%
   </span>
   <span class="absValue">
-    (5/9)
+    (9/13)
   </span>
 </td>
 </tr>
@@ -96,19 +96,19 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp; * Classe permettant de gérer la connexion et la déconnexion à la base de données
 &nbsp; */
 <b class="nc">&nbsp;public class GestionBDD {</b>
-&nbsp;    private static final String HOST = &quot;localhost&quot;;
-&nbsp;    private static final int PORT = 3306;
-&nbsp;    private static final String DB_NAME = &quot;rouchouze_bihet_projet_gl&quot;;
+<b class="fc">&nbsp;    private static final String HOST = System.getenv().getOrDefault(&quot;DB_HOST&quot;, &quot;127.0.0.1&quot;);</b>
+<b class="fc">&nbsp;    private static final String PORT = System.getenv().getOrDefault(&quot;DB_PORT&quot;, &quot;3306&quot;);</b>
+&nbsp;    private static final String DB_NAME = &quot;2526_INFO2_ROUCHOUZE_BIHET&quot;;
 &nbsp;    private static final String DB_NAME_TEST = &quot;rouchouze_bihet_projet_gl_test&quot;;
 &nbsp;    private static final String USER = &quot;yuumi_top&quot;;
-&nbsp;    private static final String PASSWORD = &quot;UwU&quot;;
-&nbsp;    private static final String URL =
+&nbsp;    private static final String PASSWORD = &quot;yuumi_top&quot;;
+<b class="fc">&nbsp;    private static final String URL =</b>
 &nbsp;            &quot;jdbc:mysql://&quot; + HOST + &quot;:&quot; + PORT + &quot;/&quot; + DB_NAME +
 &nbsp;                    &quot;?allowPublicKeyRetrieval=true&amp;useSSL=false&amp;serverTimezone=UTC&quot;;
 <b class="fc">&nbsp;    private static Connection connexion = null;</b>
 &nbsp;
 &nbsp;    //base de donnees speciale pour effectuer les tests
-&nbsp;    private static final String URL_TEST =
+<b class="fc">&nbsp;    private static final String URL_TEST =</b>
 &nbsp;            &quot;jdbc:mysql://&quot; + HOST + &quot;:&quot; + PORT + &quot;/&quot; + DB_NAME_TEST +
 &nbsp;                    &quot;?allowPublicKeyRetrieval=true&amp;useSSL=false&amp;serverTimezone=UTC&quot;;
 <b class="fc">&nbsp;    private static Connection connexionTest = null;</b>
@@ -176,7 +176,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

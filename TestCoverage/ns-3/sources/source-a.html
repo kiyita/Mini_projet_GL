@@ -97,6 +97,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import model.Circuit;
 &nbsp;import model.Personne;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour les réservations des circuits
+&nbsp; */
 &nbsp;public class FenetreReservationCircuit extends JDialog {
 &nbsp;    private Personne utilisateur;
 &nbsp;    private Circuit circuit;
@@ -104,6 +107,13 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    private JLabel labelPlacesDisponibles;
 &nbsp;    private JLabel labelPrix;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param parent
+&nbsp;     * @param utilisateur
+&nbsp;     * @param circuit
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    public FenetreReservationCircuit(JFrame parent, Personne utilisateur, Circuit circuit, Connection co) {
 <b class="nc">&nbsp;        super(parent, &quot;Réserver un circuit&quot;, true);</b>
 <b class="nc">&nbsp;        this.utilisateur = utilisateur;</b>
@@ -113,6 +123,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 <b class="nc">&nbsp;        JPanel panel = new JPanel(new BorderLayout());</b>
 <b class="nc">&nbsp;        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));</b>
@@ -157,6 +171,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        add(panel);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void confirmerReservation(Connection co) {
 &nbsp;        try {
 &nbsp;            // Appeler la méthode GUI de GestionReservations
@@ -193,7 +211,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

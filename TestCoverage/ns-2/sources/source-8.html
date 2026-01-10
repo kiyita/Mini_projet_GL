@@ -93,6 +93,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import java.time.LocalDate;
 &nbsp;import java.util.Objects;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe modèle pour les reservations
+&nbsp; */
 &nbsp;public class Reservation {
 &nbsp;    final int num_reservation;
 &nbsp;    boolean statut;
@@ -100,6 +103,13 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    Client client;
 &nbsp;    final LocalDateTime date_reservation;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param num_reservation
+&nbsp;     * @param statut
+&nbsp;     * @param circuit
+&nbsp;     * @param client
+&nbsp;     */
 <b class="fc">&nbsp;    public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client) {</b>
 <b class="fc">&nbsp;        this.num_reservation = num_reservation;</b>
 <b class="fc">&nbsp;        this.statut = statut;</b>
@@ -108,6 +118,14 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="fc">&nbsp;        date_reservation = LocalDateTime.now();</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param num_reservation
+&nbsp;     * @param statut
+&nbsp;     * @param circuit
+&nbsp;     * @param client
+&nbsp;     * @param date_reservation
+&nbsp;     */
 <b class="fc">&nbsp;    public Reservation(int num_reservation, boolean statut, Circuit circuit, Client client, LocalDate date_reservation) {</b>
 <b class="fc">&nbsp;        this.num_reservation = num_reservation;</b>
 <b class="fc">&nbsp;        this.statut = statut;</b>
@@ -118,41 +136,75 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;    //SETTERS
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param circuit
+&nbsp;     */
 &nbsp;    public void setCircuit(Circuit circuit) {
 <b class="fc">&nbsp;        this.circuit = circuit;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param client
+&nbsp;     */
 &nbsp;    public void setClient(Client client) {
 <b class="fc">&nbsp;        this.client = client;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param statut
+&nbsp;     */
 &nbsp;    public void setStatut(boolean statut) {
 <b class="fc">&nbsp;        this.statut = statut;</b>
 &nbsp;    }
 &nbsp;    //GETTERS
 &nbsp;
-&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public Circuit getCircuit() {
 <b class="fc">&nbsp;        return circuit;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public Client getClient() {
 <b class="fc">&nbsp;        return client;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public int getNum_reservation() {
 <b class="fc">&nbsp;        return num_reservation;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public boolean getStatut() {
 <b class="fc">&nbsp;        return statut;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 <b class="fc">&nbsp;    public LocalDateTime getDate_reservation() {return date_reservation;}</b>
 &nbsp;
 &nbsp;    //METHODES
 &nbsp;
-&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public String toString() {
 <b class="fc">&nbsp;        return &quot;Reservation{&quot; +</b>
@@ -164,12 +216,21 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;                &#39;}&#39;;
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param o   the reference object with which to compare.
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public boolean equals(Object o) {//on ne teste pas la date de la reservation
 <b class="pc">&nbsp;        if (!(o instanceof Reservation that)) return false;</b>
 <b class="pc">&nbsp;        return num_reservation == that.num_reservation &amp;&amp; Objects.equals(statut, that.statut) &amp;&amp; Objects.equals(circuit, that.circuit) &amp;&amp; Objects.equals(client, that.client) ;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public int hashCode() {//on ne teste pas la date de la reservation
 &nbsp;
@@ -199,7 +260,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

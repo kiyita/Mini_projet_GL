@@ -100,6 +100,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import model.DeplacementJournalier;
 &nbsp;import model.Ville;
 &nbsp;
+&nbsp;/**
+&nbsp; *
+&nbsp; */
 &nbsp;public class FenetreCreationJournee extends JDialog {
 &nbsp;    private JTextField champVilleDepart;
 &nbsp;    private JTextField champHeureDepart;
@@ -110,6 +113,13 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    private int num_journee;
 &nbsp;    private LocalDate date_journee;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param parent
+&nbsp;     * @param num_journee
+&nbsp;     * @param date_journee
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    public FenetreCreationJournee(JDialog parent, int num_journee, LocalDate date_journee, Connection co) {
 <b class="nc">&nbsp;        super(parent, &quot;Création Journée &quot; + num_journee, true);</b>
 <b class="nc">&nbsp;        this.num_journee = num_journee;</b>
@@ -119,6 +129,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 <b class="nc">&nbsp;        JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));</b>
 <b class="nc">&nbsp;        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));</b>
@@ -152,6 +166,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        setVisible(true);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void valider(Connection co) {
 <b class="nc">&nbsp;        if (champVilleDepart.getText().isEmpty() || champHeureDepart.getText().isEmpty() ||</b>
 <b class="nc">&nbsp;                champVilleArrivee.getText().isEmpty() || champHeureArrivee.getText().isEmpty()) {</b>
@@ -194,6 +212,12 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        }
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param nomVille
+&nbsp;     * @param co
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    private Ville verifierEtChargerVille(String nomVille, Connection co) {
 &nbsp;        // Appeler la méthode métier de GestionCircuits
 <b class="nc">&nbsp;        Ville ville = GestionCircuits.verifierEtChargerVilleGUI(nomVille, co, this);</b>
@@ -218,15 +242,26 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        }
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void annuler() {
 <b class="nc">&nbsp;        validee = false;</b>
 <b class="nc">&nbsp;        setVisible(false);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public DeplacementJournalier getDeplacementCreee() {
 <b class="nc">&nbsp;        return deplacement;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public boolean estValidee() {
 <b class="nc">&nbsp;        return validee;</b>
 &nbsp;    }
@@ -254,7 +289,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

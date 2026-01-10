@@ -8,7 +8,6 @@ import javax.swing.*;
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 
 /**
  * Classe permettant de gérer les réservations avec la création, l'annulation, la suppression des
@@ -32,7 +31,6 @@ public class GestionReservations {
      */
     public static boolean procedure_reservationGUI(Personne p, int id_circuit, Connection conn) {
         //méthode GUI pour gérer la procédure de réservation
-        //il me faut id_circuit, id client, nb de places reservees à demander
         //statut pas payé de base, date de réservation est aujourd'hui
 
         if (p instanceof Client c) {
@@ -47,19 +45,6 @@ public class GestionReservations {
                 rs1.next();
                 int nb_places_restantes = rs1.getInt(1);
 
-                /*
-                en fait l'attribut nombre de place qui est dans la table circuit evolue au fil du temps,
-                c'est pas le nombre de place qu'on a au debut
-                //on recupere le nombre de places deja prises pour le circuit
-                String requete2 = "select sum(nb_places_reservees) from circuit join reservation on circuit.id_circuit = reservation.circuit where id_circuit=?;";
-                PreparedStatement ps2 = conn.prepareStatement(requete2);
-                ps2.setInt(1, id_circuit);
-                ResultSet rs2 = ps2.executeQuery();
-                rs2.next();
-                int nb_places_prises = rs2.getInt(1);*/
-
-                //on regarde combien il reste de places dispo
-                //int nb_places_restantes = nb_places_circuit ;//- nb_places_prises;
 
                 if (nb_places_restantes != 0) {
                     //choix du nombre de places voulues
@@ -305,44 +290,7 @@ public class GestionReservations {
             JOptionPane.showMessageDialog(null, "Erreur SQL : " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
-/*
-    public static void supprimer_reservation_impayeeGUI(String id_client, Connection co) {
-        //méthode GUI pour supprimer les réservations impayées
-        // a appeler quand un client se connecte pour dire : "ta réservation bidule a été supprimée"
 
-        try {
-
-
-            String requete1 = "select id_reservation from reservation join circuit on circuit.id_circuit=reservation.circuit where statut=0 and TIMESTAMPDIFF(MONTH, now(), date_depart)<1 and client = ?;";
-            PreparedStatement ps1 = co.prepareStatement(requete1);
-            ps1.setString(1, id_client);
-            ResultSet rs1 = ps1.executeQuery();
-
-            StringBuilder messageSuppression = new StringBuilder();
-            boolean aReservationsSupprimees = false;
-
-            while (rs1.next()) {
-                int id = rs1.getInt("id_reservation");
-                aReservationsSupprimees = true;
-
-                String requete2 = "delete from reservation where id_reservation=?;";
-                PreparedStatement ps2 = co.prepareStatement(requete2);
-                ps2.setInt(1, id);
-                ps2.executeUpdate();
-                
-                messageSuppression.append("\n/!\\Votre réservation numéro ").append(id);
-                messageSuppression.append(" a été supprimée car vous n'avez pas payé dans le temps imparti.\n");
-            }
-
-            if (aReservationsSupprimees) {
-                JOptionPane.showMessageDialog(null, messageSuppression.toString(), "Réservations supprimées", JOptionPane.WARNING_MESSAGE);
-            }
-
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Erreur SQL : " + e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-*/
 
     /**
      * Permet de supprimer les réservations impayées d'un client en le prévenant
@@ -351,7 +299,7 @@ public class GestionReservations {
      */
     public static void supprimer_reservation_impayeeGUI(String id_client, Connection co) {
         //méthode GUI pour supprimer les réservations impayées
-        // a appeler quand un client se connecte pour dire : "ta réservation bidule a été supprimée"
+        // a appeler quand un client se connecte pour dire : "ta réservation numero X a été supprimée"
 
         try {
 
@@ -388,6 +336,7 @@ public class GestionReservations {
     }
 
     /*
+    //s jamais un jour on a besoin de supprimer toutes les reservations impayees sans prevenir, la fonction est ecrite
     public static void supprimer_reservation_impayeeGUI() {
         //méthode GUI pour supprimer toutes les réservations impayées
         //a appeler si on veut faire un gros nettoyage mais le client ne sera pas prévenu que sa réservation a été supprimée

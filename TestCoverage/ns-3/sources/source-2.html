@@ -98,11 +98,19 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import model.Personne;
 &nbsp;import model.Client;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour la connexion
+&nbsp; */
 &nbsp;public class FenetreConnexion extends JPanel {
 &nbsp;    private FenetrePrincipale fenetrePrincipale;
 &nbsp;    private JTextField champIdentifiant;
 &nbsp;    private JPasswordField champMotDePasse;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param fenetrePrincipale
+&nbsp;     * @param co
+&nbsp;     */
 <b class="nc">&nbsp;    public FenetreConnexion(FenetrePrincipale fenetrePrincipale, Connection co) {</b>
 <b class="nc">&nbsp;        this.fenetrePrincipale = fenetrePrincipale;</b>
 <b class="nc">&nbsp;        setLayout(new BorderLayout());</b>
@@ -110,7 +118,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 &nbsp;        // Titre
 <b class="nc">&nbsp;        JLabel titre = new JLabel(&quot;CONNEXION&quot;);</b>
@@ -147,7 +159,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        panelBoutons.add(btnRetour);</b>
 <b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void traiterConnexion(Connection co) {
 <b class="nc">&nbsp;        String identifiant = champIdentifiant.getText();</b>
 <b class="nc">&nbsp;        String motDePasse = new String(champMotDePasse.getPassword());</b>
@@ -208,7 +224,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

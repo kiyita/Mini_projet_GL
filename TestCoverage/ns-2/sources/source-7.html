@@ -91,6 +91,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;import java.util.Objects;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe modèle pour les personnes (clients et agents)
+&nbsp; */
 &nbsp;public abstract class Personne {
 &nbsp;    String nom;
 &nbsp;    String prenom;
@@ -99,7 +102,14 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    String mdp;
 &nbsp;
 &nbsp;
-&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param nom
+&nbsp;     * @param prenom
+&nbsp;     * @param adresse
+&nbsp;     * @param telephone
+&nbsp;     * @param mdp
+&nbsp;     */
 <b class="fc">&nbsp;    public Personne(String nom, String prenom, String adresse, int telephone, String mdp) {</b>
 <b class="fc">&nbsp;        this.nom = nom;</b>
 <b class="fc">&nbsp;        this.prenom = prenom;</b>
@@ -110,57 +120,104 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;    //GETTERS
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public String getNom() {
 <b class="fc">&nbsp;        return nom;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public String getPrenom() {
 <b class="fc">&nbsp;        return prenom;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public int getTelephone() {
 <b class="fc">&nbsp;        return telephone;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public String getAdresse() {
 <b class="fc">&nbsp;        return adresse;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public String getMdp() {
 <b class="fc">&nbsp;        return mdp;</b>
 &nbsp;    }
 &nbsp;
 &nbsp;    //SETTERS
 &nbsp;
-&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param nom
+&nbsp;     */
 &nbsp;    public void setNom(String nom) {
 <b class="fc">&nbsp;        this.nom = nom;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param prenom
+&nbsp;     */
 &nbsp;    public void setPrenom(String prenom) {
 <b class="fc">&nbsp;        this.prenom = prenom;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param adresse
+&nbsp;     */
 &nbsp;    public void setAdresse(String adresse) {
 <b class="fc">&nbsp;        this.adresse = adresse;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param telephone
+&nbsp;     */
 &nbsp;    public void setTelephone(int telephone) {
 <b class="fc">&nbsp;        this.telephone = telephone;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param mdp
+&nbsp;     */
 &nbsp;    public void setMdp(String mdp) {
 &nbsp;        // faut verifier qu&#39;on n&#39;ai aps d&#39;inertion sql et que le mdp ne comporte pas de &#39; ou de &quot;
 <b class="fc">&nbsp;        this.mdp = Personne.encrytper(mdp);</b>
 &nbsp;    }
 &nbsp;
-&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param o   the reference object with which to compare.
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public boolean equals(Object o) {
 <b class="pc">&nbsp;        if (!(o instanceof Personne personne)) return false;</b>
 <b class="pc">&nbsp;        return telephone == personne.telephone &amp;&amp; Objects.equals(nom, personne.nom) &amp;&amp; Objects.equals(prenom, personne.prenom) &amp;&amp; Objects.equals(adresse, personne.adresse) &amp;&amp; Objects.equals(mdp, personne.mdp);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public int hashCode() {
 <b class="fc">&nbsp;        return Objects.hash(nom, prenom, adresse,  telephone, mdp);</b>
@@ -168,6 +225,12 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;
 &nbsp;    //cryptage presque cesar
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param mdp_a_crypter
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public static String encrytper(String mdp_a_crypter){
 &nbsp;
 &nbsp;        //on decale que les lettres pas les symboles et ca boucle sur les lettre genre z+1 = a
@@ -189,6 +252,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="fc">&nbsp;        return mdp_crypte;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param mdp_a_decrypter
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public static String decrypter(String mdp_a_decrypter){
 &nbsp;
 <b class="nc">&nbsp;        int decalage=10;</b>
@@ -234,7 +302,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

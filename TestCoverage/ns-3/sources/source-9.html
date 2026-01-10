@@ -135,6 +135,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import model.Agent;
 &nbsp;import gestionnaire.SystemeComptes;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage principale
+&nbsp; */
 &nbsp;public class FenetrePrincipale extends JFrame {
 &nbsp;    private CardLayout cardLayout;
 &nbsp;    private JPanel panelContainer;
@@ -144,7 +147,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    private JPanel panelBoutons;
 &nbsp;    private JPanel panelAccueil;
 &nbsp;    private FenetreReservations panelReservations;
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 <b class="nc">&nbsp;    public FenetrePrincipale(Connection co) {</b>
 &nbsp;
 &nbsp;        //des qu&#39;on ouvre l&#39;application :
@@ -191,7 +198,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        
 <b class="nc">&nbsp;        setVisible(true);</b>
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    private JPanel creerPanelAccueil() {
 <b class="nc">&nbsp;        JPanel panel = new JPanel(new BorderLayout());</b>
 <b class="nc">&nbsp;        panel.setBackground(new Color(240, 248, 255));</b>
@@ -228,6 +239,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Créer les boutons pour un utilisateur non connecté
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void creerBoutonsNonConnecte() {
 <b class="nc">&nbsp;        panelBoutons.removeAll();</b>
 <b class="nc">&nbsp;        panelBoutons.setLayout(new GridLayout(4, 1, 10, 10));</b>
@@ -254,6 +269,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Créer les boutons pour un agent
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerBoutonsAgent(Connection co) {
 <b class="nc">&nbsp;        panelBoutons.removeAll();</b>
 <b class="nc">&nbsp;        panelBoutons.setLayout(new GridLayout(7, 1, 10, 10));</b>
@@ -289,6 +309,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Créer les boutons pour un client
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerBoutonsClient(Connection co) {
 <b class="nc">&nbsp;        panelBoutons.removeAll();</b>
 <b class="nc">&nbsp;        panelBoutons.setLayout(new GridLayout(5, 1, 10, 10));</b>
@@ -315,30 +340,55 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Ouvrir la création de circuit
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void ouvrirCreationCircuit(Connection co) {
 <b class="nc">&nbsp;        FenetreCreationCircuit dialog = new FenetreCreationCircuit(this, co);</b>
 <b class="nc">&nbsp;        dialog.setVisible(true);</b>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Ouvrir la modification de circuit
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void ouvrirModificationCircuit(Connection co) {
 <b class="nc">&nbsp;        FenetreModificationCircuit dialog = new FenetreModificationCircuit(this, co);</b>
 <b class="nc">&nbsp;        dialog.setVisible(true);</b>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Ouvrir la suppression de circuit
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void ouvrirSuppressionCircuit(Connection co) {
 <b class="nc">&nbsp;        FenetreSuppressionCircuit dialog = new FenetreSuppressionCircuit(this, co);</b>
 <b class="nc">&nbsp;        dialog.setVisible(true);</b>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Ouvrir les statistiques
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void ouvrirStatistiques(Connection co) {
 <b class="nc">&nbsp;        FenetreStatistiques dialog = new FenetreStatistiques(this, this, co);</b>
 <b class="nc">&nbsp;        dialog.setVisible(true);</b>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Ouvrir les réservations
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void ouvrirReservations(Connection co) {
 <b class="nc">&nbsp;        if (utilisateurConnecte instanceof Client) {</b>
 <b class="nc">&nbsp;            panelReservations.chargerReservations(co);</b>
@@ -349,27 +399,54 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Méthode pour afficher un panel spécifique
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param nomPanel
+&nbsp;     */
 &nbsp;    public void afficherPanel(String nomPanel) {
 <b class="nc">&nbsp;        cardLayout.show(panelContainer, nomPanel);</b>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Méthode pour ajouter un panel
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param nom
+&nbsp;     * @param panel
+&nbsp;     */
 &nbsp;    public void ajouterPanel(String nom, JPanel panel) {
 <b class="nc">&nbsp;        panelContainer.add(panel, nom);</b>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Méthode pour obtenir l&#39;utilisateur connecté
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public Personne getUtilisateur() {
 <b class="nc">&nbsp;        return utilisateurConnecte;</b>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Méthode pour définir l&#39;utilisateur connecté et mettre à jour l&#39;affichage
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param utilisateur
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    public void setUtilisateur(Personne utilisateur, Connection co) {
 <b class="nc">&nbsp;        this.utilisateurConnecte = utilisateur;</b>
 <b class="nc">&nbsp;        mettreAJourAffichageUtilisateur(co);</b>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Mettre à jour l&#39;affichage en fonction de l&#39;utilisateur connecté
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void mettreAJourAffichageUtilisateur(Connection co) {
 <b class="nc">&nbsp;        if (utilisateurConnecte == null) {</b>
 <b class="nc">&nbsp;            labelUtilisateur.setText(&quot;Non connecté&quot;);</b>
@@ -389,6 +466,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    }
 &nbsp;    
 &nbsp;    // Déconnecter l&#39;utilisateur
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void deconnecter(Connection co) {
 &nbsp;        // Appeler la méthode métier de SystemeComptes
 <b class="nc">&nbsp;        SystemeComptes.deconnexionGUI();</b>
@@ -397,6 +479,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        afficherPanel(&quot;ACCUEIL&quot;);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param args
+&nbsp;     */
 &nbsp;    public static void main(String[] args) {
 &nbsp;        try{
 <b class="nc">&nbsp;            Connection co = GestionBDD.getConnection();</b>
@@ -431,7 +517,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

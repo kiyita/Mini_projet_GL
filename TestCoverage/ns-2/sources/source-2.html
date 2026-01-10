@@ -93,6 +93,9 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import java.util.ArrayList;
 &nbsp;import java.util.Objects;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe modèle pour les circuits
+&nbsp; */
 &nbsp;public class Circuit {
 &nbsp;    int id_circuit;
 &nbsp;    Ville ville_depart;
@@ -105,7 +108,17 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;
 &nbsp;    //CONSTRUCTEURS
 &nbsp;
-&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param id_circuit
+&nbsp;     * @param ville_depart
+&nbsp;     * @param ville_arrivee
+&nbsp;     * @param nb_place
+&nbsp;     * @param suite_deplacements
+&nbsp;     * @param date_depart
+&nbsp;     * @param date_arrivee
+&nbsp;     * @param prix_personne
+&nbsp;     */
 <b class="fc">&nbsp;    public Circuit(int id_circuit, Ville ville_depart, Ville ville_arrivee, int nb_place, ArrayList&lt;DeplacementJournalier&gt; suite_deplacements, LocalDateTime date_depart, LocalDateTime date_arrivee,  int prix_personne) {</b>
 <b class="fc">&nbsp;        this.id_circuit = id_circuit;</b>
 <b class="fc">&nbsp;        this.ville_depart = ville_depart;</b>
@@ -118,73 +131,142 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;    }
 &nbsp;
 &nbsp;    //SETTERS
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param id_circuit
+&nbsp;     */
 &nbsp;    public void setId_circuit(int  id_circuit) {
 <b class="nc">&nbsp;        this.id_circuit = id_circuit;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param ville_depart
+&nbsp;     */
 &nbsp;    public void setVille_depart(Ville ville_depart) {
 <b class="fc">&nbsp;        this.ville_depart = ville_depart;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param ville_arrivee
+&nbsp;     */
 &nbsp;    public void setVille_arrivee(Ville ville_arrivee) {
 <b class="fc">&nbsp;        this.ville_arrivee = ville_arrivee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param nb_place
+&nbsp;     */
 &nbsp;    public void setNb_place(int nb_place) {
 <b class="fc">&nbsp;        this.nb_place = nb_place;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param suite_deplacements
+&nbsp;     */
 &nbsp;    public void setSuite_deplacements(ArrayList&lt;DeplacementJournalier&gt; suite_deplacements) {
 <b class="fc">&nbsp;        this.suite_deplacements = suite_deplacements;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param date_depart
+&nbsp;     */
 &nbsp;    public void setDate_depart(LocalDateTime date_depart) {
 <b class="fc">&nbsp;        this.date_depart = date_depart;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param date_arrivee
+&nbsp;     */
 &nbsp;    public void setDate_arrivee(LocalDateTime date_arrivee) {
 <b class="fc">&nbsp;        this.date_arrivee = date_arrivee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param prix_personne
+&nbsp;     */
 <b class="nc">&nbsp;    public void setPrix_personne(int prix_personne) {this.prix_personne = prix_personne;}</b>
 &nbsp;
 &nbsp;
 &nbsp;    //GETTERS
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public int getId_circuit() {
 <b class="fc">&nbsp;        return id_circuit;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public Ville getVille_depart() {
 <b class="fc">&nbsp;        return ville_depart;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public Ville getVille_arrivee() {
 <b class="fc">&nbsp;        return ville_arrivee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public int getNb_place() {
 <b class="fc">&nbsp;        return nb_place;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public ArrayList&lt;DeplacementJournalier&gt; getSuite_deplacements() {
 <b class="fc">&nbsp;        return suite_deplacements;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public LocalDateTime getDate_depart() {
 <b class="fc">&nbsp;        return date_depart;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public LocalDateTime getDate_arrivee() {
 <b class="fc">&nbsp;        return date_arrivee;</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    public int getPrix_personne() {
 <b class="fc">&nbsp;        return prix_personne;</b>
 &nbsp;    }
 &nbsp;
 &nbsp;    //METHODES
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public String toString() {
 <b class="fc">&nbsp;        return &quot;Circuit{&quot; +</b>
@@ -199,12 +281,21 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;                &#39;}&#39;;
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param o   the reference object with which to compare.
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public boolean equals(Object o) {
 <b class="pc">&nbsp;        if (!(o instanceof Circuit circuit)) return false;</b>
 <b class="pc">&nbsp;        return nb_place == circuit.nb_place &amp;&amp; Objects.equals(ville_depart, circuit.ville_depart) &amp;&amp; Objects.equals(ville_arrivee, circuit.ville_arrivee) &amp;&amp; Objects.equals(suite_deplacements, circuit.suite_deplacements) &amp;&amp; Objects.equals(date_depart, circuit.date_depart) &amp;&amp; Objects.equals(date_arrivee, circuit.date_arrivee) &amp;&amp; Objects.equals(id_circuit, circuit.id_circuit)&amp;&amp; Objects.equals(prix_personne, circuit.prix_personne);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @return
+&nbsp;     */
 &nbsp;    @Override
 &nbsp;    public int hashCode() {
 <b class="fc">&nbsp;        return Objects.hash(id_circuit, ville_depart, ville_arrivee, nb_place, suite_deplacements, date_depart, date_arrivee, prix_personne);</b>
@@ -235,7 +326,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

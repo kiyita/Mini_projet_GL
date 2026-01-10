@@ -134,12 +134,20 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import model.Reservation;
 &nbsp;import model.Client;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour les réservations
+&nbsp; */
 &nbsp;public class FenetreReservations extends JPanel {
 &nbsp;    private FenetrePrincipale fenetrePrincipale;
 &nbsp;    private JTable tableReservations;
 &nbsp;    private ArrayList&lt;Reservation&gt; reservations;
 &nbsp;    private JButton btnPayer;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param fenetrePrincipale
+&nbsp;     * @param co
+&nbsp;     */
 <b class="nc">&nbsp;    public FenetreReservations(FenetrePrincipale fenetrePrincipale, Connection co) {</b>
 <b class="nc">&nbsp;        this.fenetrePrincipale = fenetrePrincipale;</b>
 <b class="nc">&nbsp;        this.reservations = new ArrayList&lt;&gt;();</b>
@@ -148,7 +156,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;        
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 &nbsp;        // Titre
 <b class="nc">&nbsp;        JLabel titre = new JLabel(&quot;MES RÉSERVATIONS&quot;);</b>
@@ -194,7 +206,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        panelBoutons.add(btnRetour);</b>
 <b class="nc">&nbsp;        add(panelBoutons, BorderLayout.SOUTH);</b>
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    public void chargerReservations(Connection co) {
 <b class="nc">&nbsp;        if (fenetrePrincipale.getUtilisateur() instanceof Client) {</b>
 <b class="nc">&nbsp;            Client client = (Client) fenetrePrincipale.getUtilisateur();</b>
@@ -203,7 +219,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            afficherReservations();</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void afficherReservations() {
 <b class="nc">&nbsp;        DefaultTableModel modele = (DefaultTableModel) tableReservations.getModel();</b>
 <b class="nc">&nbsp;        modele.setRowCount(0);</b>
@@ -224,7 +243,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            modele.setRowCount(0);</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     */
 &nbsp;    private void mettreAJourBoutonPayer() {
 <b class="nc">&nbsp;        int selectedRow = tableReservations.getSelectedRow();</b>
 <b class="nc">&nbsp;        if (selectedRow &gt;= 0 &amp;&amp; selectedRow &lt; reservations.size()) {</b>
@@ -235,7 +257,12 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            btnPayer.setEnabled(false);</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param p
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void payerAcompte(Personne p, Connection co) {
 <b class="nc">&nbsp;        int selectedRow = tableReservations.getSelectedRow();</b>
 <b class="nc">&nbsp;        if (selectedRow == -1) {</b>
@@ -258,7 +285,12 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;            chargerReservations(co);</b>
 &nbsp;        }
 &nbsp;    }
-&nbsp;    
+&nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param p
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void annulerReservation(Personne p, Connection co) {
 <b class="nc">&nbsp;        int selectedRow = tableReservations.getSelectedRow();</b>
 <b class="nc">&nbsp;        if (selectedRow == -1) {</b>
@@ -299,7 +331,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

@@ -94,9 +94,18 @@ Current scope:     <a href="../../index.html">all classes</a>
 &nbsp;import java.sql.Connection;
 &nbsp;import gestionnaire.SystemeComptes;
 &nbsp;
+&nbsp;/**
+&nbsp; * Classe d&#39;affichage pour les statistiques
+&nbsp; */
 &nbsp;public class FenetreStatistiques extends JDialog {
 &nbsp;    private FenetrePrincipale fenetrePrincipale;
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param parent
+&nbsp;     * @param fenetrePrincipale
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    public FenetreStatistiques(JFrame parent, FenetrePrincipale fenetrePrincipale, Connection co) {
 <b class="nc">&nbsp;        super(parent, &quot;Statistiques YuumiTour&quot;, true);</b>
 <b class="nc">&nbsp;        this.fenetrePrincipale = fenetrePrincipale;</b>
@@ -105,6 +114,10 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        creerInterface(co);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void creerInterface(Connection co) {
 <b class="nc">&nbsp;        JPanel panel = new JPanel(new BorderLayout());</b>
 <b class="nc">&nbsp;        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));</b>
@@ -141,6 +154,11 @@ Current scope:     <a href="../../index.html">all classes</a>
 <b class="nc">&nbsp;        add(panel);</b>
 &nbsp;    }
 &nbsp;
+&nbsp;    /**
+&nbsp;     *
+&nbsp;     * @param textArea
+&nbsp;     * @param co
+&nbsp;     */
 &nbsp;    private void afficherStatistiques(JTextArea textArea, Connection co) {
 <b class="nc">&nbsp;        String stats = SystemeComptes.calculer_stats_utilisateurGUI((JFrame) getParent(), co);</b>
 <b class="nc">&nbsp;        if (stats != null) {</b>
@@ -171,7 +189,7 @@ Current scope:     <a href="../../index.html">all classes</a>
 
 <div class="footer">
     
-    <div style="float:right;">generated on 2026-01-08 20:47</div>
+    <div style="float:right;">generated on 2026-01-10 14:28</div>
 </div>
 </body>
 </html>

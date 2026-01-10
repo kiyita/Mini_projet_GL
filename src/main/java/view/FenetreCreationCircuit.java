@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import gestionnaire.GestionCircuits;
 import model.DeplacementJournalier;
 
+/**
+ * Classe d'affichage pour la création des circuits
+ */
 public class FenetreCreationCircuit extends JDialog {
     private JTextField champNbPlaces;
     private JTextField champPrixPersonne;
@@ -16,6 +19,11 @@ public class FenetreCreationCircuit extends JDialog {
     private ArrayList<DeplacementJournalier> liste_deplacements;
     private boolean validee = false;
 
+    /**
+     *
+     * @param parent
+     * @param co
+     */
     public FenetreCreationCircuit(JFrame parent, Connection co) {
         super(parent, "Création d'un circuit", true);
         this.liste_deplacements = new ArrayList<>();
@@ -24,6 +32,10 @@ public class FenetreCreationCircuit extends JDialog {
         creerInterface(co);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -56,6 +68,10 @@ public class FenetreCreationCircuit extends JDialog {
         add(panelBoutons, BorderLayout.SOUTH);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void valider(Connection co) {
         if (champNbPlaces.getText().isEmpty() || champPrixPersonne.getText().isEmpty() ||
                 champDateDepart.getText().isEmpty() || champNbJournees.getText().isEmpty()) {
@@ -98,15 +114,26 @@ public class FenetreCreationCircuit extends JDialog {
         }
     }
 
+    /**
+     *
+     */
     private void annuler() {
         validee = false;
         setVisible(false);
     }
 
+    /**
+     *
+     * @return
+     */
     public ArrayList<DeplacementJournalier> getDeplacements() {
         return liste_deplacements;
     }
 
+    /**
+     *
+     * @return
+     */
     public boolean estValidee() {
         return validee;
     }

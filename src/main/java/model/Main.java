@@ -13,6 +13,10 @@ import java.sql.SQLException;
 public class Main {
     // Lance l'interface graphique et la bdd
 
+    /**
+     *
+     * @param args
+     */
     public static void main(String[] args) {
         try{
             Connection co = GestionBDD.getConnection();

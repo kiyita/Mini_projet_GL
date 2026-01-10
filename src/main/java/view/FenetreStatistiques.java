@@ -5,9 +5,18 @@ import java.awt.*;
 import java.sql.Connection;
 import gestionnaire.SystemeComptes;
 
+/**
+ * Classe d'affichage pour les statistiques
+ */
 public class FenetreStatistiques extends JDialog {
     private FenetrePrincipale fenetrePrincipale;
 
+    /**
+     *
+     * @param parent
+     * @param fenetrePrincipale
+     * @param co
+     */
     public FenetreStatistiques(JFrame parent, FenetrePrincipale fenetrePrincipale, Connection co) {
         super(parent, "Statistiques YuumiTour", true);
         this.fenetrePrincipale = fenetrePrincipale;
@@ -16,6 +25,10 @@ public class FenetreStatistiques extends JDialog {
         creerInterface(co);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
@@ -52,6 +65,11 @@ public class FenetreStatistiques extends JDialog {
         add(panel);
     }
 
+    /**
+     *
+     * @param textArea
+     * @param co
+     */
     private void afficherStatistiques(JTextArea textArea, Connection co) {
         String stats = SystemeComptes.calculer_stats_utilisateurGUI((JFrame) getParent(), co);
         if (stats != null) {

@@ -7,11 +7,19 @@ import java.util.ArrayList;
 import gestionnaire.GestionCircuits;
 import model.Circuit;
 
+/**
+ * Classe d'affichage pour la suppression des circuits
+ */
 public class FenetreSuppressionCircuit extends JDialog {
     private JComboBox<String> comboCircuits;
     private int id_circuit_selectionne = -1;
     private boolean validee = false;
 
+    /**
+     *
+     * @param parent
+     * @param co
+     */
     public FenetreSuppressionCircuit(JFrame parent, Connection co) {
         super(parent, "Suppression d'un circuit", true);
         setSize(450, 250);
@@ -19,6 +27,10 @@ public class FenetreSuppressionCircuit extends JDialog {
         creerInterface(co);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         JPanel panel = new JPanel(new GridLayout(2, 1, 10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -53,6 +65,10 @@ public class FenetreSuppressionCircuit extends JDialog {
         add(panelBoutons, BorderLayout.SOUTH);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void chargerCircuits(Connection co) {
         try {
             ArrayList<Circuit> circuits = GestionCircuits.obtenirTousLesCircuitsGUI(co);
@@ -67,6 +83,10 @@ public class FenetreSuppressionCircuit extends JDialog {
         }
     }
 
+    /**
+     *
+     * @param co
+     */
     private void valider(Connection co) {
         if (id_circuit_selectionne == -1) {
             JOptionPane.showMessageDialog(this, "Veuillez sélectionner un circuit!", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -90,11 +110,18 @@ public class FenetreSuppressionCircuit extends JDialog {
         }
     }
 
+    /**
+     *
+     */
     private void annuler() {
         validee = false;
         setVisible(false);
     }
 
+    /**
+     *
+     * @return
+     */
     public boolean estValidee() {
         return validee;
     }

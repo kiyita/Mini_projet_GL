@@ -9,11 +9,19 @@ import gestionnaire.GestionReservations;
 import model.Personne;
 import model.Client;
 
+/**
+ * Classe d'affichage pour la connexion
+ */
 public class FenetreConnexion extends JPanel {
     private FenetrePrincipale fenetrePrincipale;
     private JTextField champIdentifiant;
     private JPasswordField champMotDePasse;
 
+    /**
+     *
+     * @param fenetrePrincipale
+     * @param co
+     */
     public FenetreConnexion(FenetrePrincipale fenetrePrincipale, Connection co) {
         this.fenetrePrincipale = fenetrePrincipale;
         setLayout(new BorderLayout());
@@ -21,7 +29,11 @@ public class FenetreConnexion extends JPanel {
         
         creerInterface(co);
     }
-    
+
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         // Titre
         JLabel titre = new JLabel("CONNEXION");
@@ -58,7 +70,11 @@ public class FenetreConnexion extends JPanel {
         panelBoutons.add(btnRetour);
         add(panelBoutons, BorderLayout.SOUTH);
     }
-    
+
+    /**
+     *
+     * @param co
+     */
     private void traiterConnexion(Connection co) {
         String identifiant = champIdentifiant.getText();
         String motDePasse = new String(champMotDePasse.getPassword());

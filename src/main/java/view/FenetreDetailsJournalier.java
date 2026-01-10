@@ -7,9 +7,17 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ * Classe d'affichage pour les détails des déplacements journaliers
+ */
 public class FenetreDetailsJournalier extends JDialog {
     private int id_journee;
 
+    /**
+     *
+     * @param parent
+     * @param id_journee
+     */
     public FenetreDetailsJournalier(JFrame parent, int id_journee) {
         super(parent, "Détails Journée", true);
         this.id_journee = id_journee;
@@ -18,6 +26,9 @@ public class FenetreDetailsJournalier extends JDialog {
         creerInterface();
     }
 
+    /**
+     *
+     */
     private void creerInterface() {
         JTextArea textArea = new JTextArea();
         textArea.setEditable(false);
@@ -33,6 +44,10 @@ public class FenetreDetailsJournalier extends JDialog {
         add(panelBoutons, BorderLayout.SOUTH);
     }
 
+    /**
+     *
+     * @return
+     */
     private String afficherDetailsJournee() {
         StringBuilder sb = new StringBuilder();
         try {

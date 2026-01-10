@@ -11,6 +11,9 @@ import gestionnaire.GestionCircuits;
 import model.DeplacementJournalier;
 import model.Ville;
 
+/**
+ *
+ */
 public class FenetreCreationJournee extends JDialog {
     private JTextField champVilleDepart;
     private JTextField champHeureDepart;
@@ -21,6 +24,13 @@ public class FenetreCreationJournee extends JDialog {
     private int num_journee;
     private LocalDate date_journee;
 
+    /**
+     *
+     * @param parent
+     * @param num_journee
+     * @param date_journee
+     * @param co
+     */
     public FenetreCreationJournee(JDialog parent, int num_journee, LocalDate date_journee, Connection co) {
         super(parent, "Création Journée " + num_journee, true);
         this.num_journee = num_journee;
@@ -30,6 +40,10 @@ public class FenetreCreationJournee extends JDialog {
         creerInterface(co);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void creerInterface(Connection co) {
         JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -63,6 +77,10 @@ public class FenetreCreationJournee extends JDialog {
         setVisible(true);
     }
 
+    /**
+     *
+     * @param co
+     */
     private void valider(Connection co) {
         if (champVilleDepart.getText().isEmpty() || champHeureDepart.getText().isEmpty() ||
                 champVilleArrivee.getText().isEmpty() || champHeureArrivee.getText().isEmpty()) {
@@ -105,6 +123,12 @@ public class FenetreCreationJournee extends JDialog {
         }
     }
 
+    /**
+     *
+     * @param nomVille
+     * @param co
+     * @return
+     */
     private Ville verifierEtChargerVille(String nomVille, Connection co) {
         // Appeler la méthode métier de GestionCircuits
         Ville ville = GestionCircuits.verifierEtChargerVilleGUI(nomVille, co, this);
@@ -129,15 +153,26 @@ public class FenetreCreationJournee extends JDialog {
         }
     }
 
+    /**
+     *
+     */
     private void annuler() {
         validee = false;
         setVisible(false);
     }
 
+    /**
+     *
+     * @return
+     */
     public DeplacementJournalier getDeplacementCreee() {
         return deplacement;
     }
 
+    /**
+     *
+     * @return
+     */
     public boolean estValidee() {
         return validee;
     }

@@ -54,7 +54,7 @@ Dans **MySQL Workbench** :
 
 - **Utilisateur** : `yuumi_top`
 - **Mot de passe** : `yuumi_top`
-- **Base** : `ROUCHOUZE_BIHET_PROJET_GL`
+- **Base** : `2526_INFO2_ROUCHOUZE_BIHET`
 
 Le mot de passe est volontairement identique au nom d’utilisateur
 

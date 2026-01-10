@@ -4,7 +4,7 @@
 -- =========================================
 
 -- Création de la base si elle n'existe pas
-CREATE DATABASE IF NOT EXISTS ROUCHOUZE_BIHET_PROJET_GL
+CREATE DATABASE IF NOT EXISTS 2526_INFO2_ROUCHOUZE_BIHET
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_general_ci;
 
@@ -23,11 +23,11 @@ BY 'yuumi_top';
 
 -- Attribution des droits sur la base
 GRANT ALL PRIVILEGES
-ON ROUCHOUZE_BIHET_PROJET_GL.*
+ON 2526_INFO2_ROUCHOUZE_BIHET.*
 TO 'yuumi_top'@'localhost';
 
 GRANT ALL PRIVILEGES
-ON ROUCHOUZE_BIHET_PROJET_GL.*
+ON 2526_INFO2_ROUCHOUZE_BIHET.*
 TO 'yuumi_top'@'%';
 
 -- Application des changements
